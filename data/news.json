@@ -1,0 +1,23 @@
+[
+    {
+        "id": "news_1",
+        "title": "Annual Function",
+        "date": "March, 2026",
+        "description": "he Annual Function is a highlight of our calendar, showcasing excellence, creativity, and community spirit through awards, performances, and memorable moments.",
+        "image": "Gemini_Generated_Image_hynpgbhynpgbhynp.png"
+    },
+    {
+        "id": "news_2",
+        "title": "Industrial Visit",
+        "date": "NOV 15, 2024",
+        "description": "Mechanical Engineering students visited the Eicher plant for practical exposure.",
+        "image": "https://via.placeholder.com/400x250"
+    },
+    {
+        "id": "news_3",
+        "title": "Swachh Bharat",
+        "date": "OCT 02, 2024",
+        "description": "Students participated in a campus cleaning drive contributing to a greener environment.",
+        "image": "https://via.placeholder.com/400x250"
+    }
+]
