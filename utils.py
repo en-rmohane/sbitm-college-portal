@@ -29,8 +29,10 @@ if not firebase_admin._apps:
             cred = None
 
     if cred:
+        # Construct the most common Firebase RTDB URL format
+        db_url = f'https://{cred.project_id}-default-rtdb.firebaseio.com/'
         firebase_admin.initialize_app(cred, {
-            'databaseURL': f'https://{cred.project_id}-default-rtdb.firebaseio.com/',
+            'databaseURL': db_url,
             'storageBucket': f'{cred.project_id}.appspot.com'
         })
     else:
@@ -45,10 +47,11 @@ def load_json(filename):
         try:
             ref = db.reference(key)
             data = ref.get()
-            if data is not None:
+            # If data is None or an empty list/dict, we might want to fallback if local data exists
+            if data:
                 return data
         except Exception as e:
-            print(f"Firebase read error for {key}: {e}")
+            print(f"Firebase fetch failed for {key}, falling back to local: {e}")
 
     # Fallback to local
     filepath = os.path.join(BASE_DIR, 'data', filename)
