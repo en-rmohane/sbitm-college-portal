@@ -238,7 +238,7 @@ def edit_faculty(id):
 @login_required
 def delete_faculty(id):
     faculty_list = utils.load_json('faculty.json')
-    faculty_list = [f for f in faculty_list if f['id'] != id]
+    faculty_list = [f for f in faculty_list if str(f.get('id')) != str(id)]
     utils.save_json('faculty.json', faculty_list)
     flash('Faculty member deleted.', 'info')
     return redirect(url_for('manage_faculty'))
@@ -280,7 +280,7 @@ def manage_news():
 @login_required
 def delete_news(id):
     news_list = utils.load_json('news.json')
-    news_list = [n for n in news_list if n['id'] != id]
+    news_list = [n for n in news_list if str(n.get('id')) != str(id)]
     utils.save_json('news.json', news_list)
     flash('News item deleted.', 'info')
     return redirect(url_for('manage_news'))
@@ -336,7 +336,7 @@ def manage_announcements():
 @login_required
 def delete_announcement(id):
     announcements = utils.load_json('announcements.json')
-    announcements = [a for a in announcements if a['id'] != id]
+    announcements = [a for a in announcements if str(a.get('id')) != str(id)]
     utils.save_json('announcements.json', announcements)
     flash('Announcement deleted.', 'info')
     return redirect(url_for('manage_announcements'))
@@ -378,7 +378,7 @@ def manage_gallery():
 @login_required
 def delete_gallery(id):
     gallery_list = utils.load_json('gallery.json')
-    gallery_list = [g for g in gallery_list if g['id'] != id]
+    gallery_list = [g for g in gallery_list if str(g.get('id')) != str(id)]
     utils.save_json('gallery.json', gallery_list)
     flash('Image deleted.', 'info')
     return redirect(url_for('manage_gallery'))
@@ -435,7 +435,7 @@ def manage_placements():
 def delete_story(id):
     data = utils.load_json('placements.json')
     if 'stories' in data:
-        data['stories'] = [s for s in data['stories'] if s['id'] != id]
+        data['stories'] = [s for s in data['stories'] if str(s.get('id')) != str(id)]
         utils.save_json('placements.json', data)
         flash('Story deleted.', 'info')
     return redirect(url_for('manage_placements'))
@@ -485,7 +485,7 @@ def manage_leadership():
 @login_required
 def delete_leadership(id):
     leadership_list = utils.load_json('leadership.json')
-    leadership_list = [l for l in leadership_list if l['id'] != id]
+    leadership_list = [l for l in leadership_list if str(l.get('id')) != str(id)]
     utils.save_json('leadership.json', leadership_list)
     flash('Leadership profile deleted.', 'info')
     return redirect(url_for('manage_leadership'))
@@ -663,7 +663,7 @@ def edit_department(dept_id):
 @login_required
 def delete_department(dept_id):
     departments_list = utils.load_json('departments.json')
-    departments_list = [d for d in departments_list if d['id'] != dept_id]
+    departments_list = [d for d in departments_list if str(d.get('id')) != str(dept_id)]
     utils.save_json('departments.json', departments_list)
     flash('Department deleted.', 'info')
     return redirect(url_for('manage_departments'))
@@ -715,7 +715,7 @@ def manage_facilities():
 @login_required
 def delete_facility(id):
     facilities = utils.load_json('facilities.json')
-    facilities = [f for f in facilities if f['id'] != id]
+    facilities = [f for f in facilities if str(f.get('id')) != str(id)]
     utils.save_json('facilities.json', facilities)
     flash('Facility removed.', 'success')
     return redirect(url_for('manage_facilities'))
@@ -760,7 +760,7 @@ def manage_academics():
 @login_required
 def delete_academic_event(id):
     academics_data = utils.load_json('academics.json')
-    academics_data['calendar'] = [e for e in academics_data['calendar'] if e['id'] != id]
+    academics_data['calendar'] = [e for e in academics_data['calendar'] if str(e.get('id')) != str(id)]
     utils.save_json('academics.json', academics_data)
     flash('Event removed from calendar.', 'success')
     return redirect(url_for('manage_academics'))
@@ -769,7 +769,7 @@ def delete_academic_event(id):
 @login_required
 def delete_academic_notice(id):
     academics_data = utils.load_json('academics.json')
-    academics_data['notices'] = [n for n in academics_data['notices'] if n['id'] != id]
+    academics_data['notices'] = [n for n in academics_data['notices'] if str(n.get('id')) != str(id)]
     utils.save_json('academics.json', academics_data)
     flash('Notice removed from feed.', 'success')
     return redirect(url_for('manage_academics'))
@@ -834,7 +834,7 @@ def manage_activities():
 @login_required
 def delete_activity(id):
     activities_list = utils.load_json('activities.json')
-    activities_list = [a for a in activities_list if a['id'] != id]
+    activities_list = [a for a in activities_list if str(a.get('id')) != str(id)]
     utils.save_json('activities.json', activities_list)
     flash('Activity deleted successfully!', 'success')
     return redirect(url_for('manage_activities'))
@@ -883,7 +883,7 @@ def manage_governance():
 @login_required
 def delete_governance(id):
     governance_list = utils.load_json('governance.json')
-    governance_list = [g for g in governance_list if g['id'] != id]
+    governance_list = [g for g in governance_list if str(g.get('id')) != str(id)]
     utils.save_json('governance.json', governance_list)
     flash('Governing body removed successfully.', 'info')
     return redirect(url_for('manage_governance'))

@@ -286,5 +286,82 @@
             "image": "",
             "faculty_id": "ee_hod_1"
         }
+    },
+    {
+        "id": "poly",
+        "name": "Polytechnic (Diploma)",
+        "icon": "fas fa-graduation-cap",
+        "theme_color": "#f59e0b",
+        "text_class": "",
+        "tagline": "\"Skill-Based Technical Excellence\"",
+        "intake": 60,
+        "description": "The Polytechnic department provides diploma courses in various engineering disciplines, focusing on practical skills and direct industrial application. It prepares students for technical roles in the workforce or further engineering studies.",
+        "vision": "To produce skilled and technically sound diploma engineers for the industry.",
+        "mission": "Providing hands-on training and quality technical education at the diploma level.",
+        "labs": [
+            {
+                "name": "General Workshop",
+                "icon": "fas fa-tools",
+                "color": "#f59e0b",
+                "image": "",
+                "description": "Foundational training in carpentry, fitting, and machine operations."
+            },
+            {
+                "name": "Applied Mechanics Lab",
+                "icon": "fas fa-weight",
+                "color": "#f59e0b",
+                "image": "",
+                "description": "Study of forces, friction, and mechanical equilibria."
+            }
+        ],
+        "hod": {
+            "name": "Prof. Nitesh Barde",
+            "role": "Head of Department",
+            "quote": "\"Practical skills are the backbone of engineering excellence.\"",
+            "image": "",
+            "faculty_id": "poly_hod_1"
+        }
+    },
+    {
+        "id": "basic-sciences",
+        "name": "Basic Humanities & Sciences",
+        "icon": "fas fa-microscope",
+        "theme_color": "#64748b",
+        "text_class": "",
+        "tagline": "\"The Foundation of Engineering\"",
+        "intake": "N/A",
+        "description": "The Department of Basic Humanities & Sciences caters to the first-year students of all engineering branches. It includes Physics, Chemistry, Mathematics, and Communication Skills, forming the strong foundation required for advanced engineering studies.",
+        "vision": "To build a strong foundation of basic sciences and humanities for engineering excellence.",
+        "mission": "Integrating scientific logic and professional communication skills into the engineering curriculum.",
+        "labs": [
+            {
+                "name": "Physics Lab",
+                "icon": "fas fa-atom",
+                "color": "#64748b",
+                "image": "",
+                "description": "Experiments related to optics, mechanics, and electronics for first-year students."
+            },
+            {
+                "name": "Chemistry Lab",
+                "icon": "fas fa-flask",
+                "color": "#64748b",
+                "image": "",
+                "description": "Focuses on chemical analysis, water testing, and material properties."
+            },
+            {
+                "name": "Language Lab",
+                "icon": "fas fa-headset",
+                "color": "#64748b",
+                "image": "",
+                "description": "Specialized facility for improving professional communication and soft skills."
+            }
+        ],
+        "hod": {
+            "name": "Prof. V. K. Malvi",
+            "role": "Head of Department",
+            "quote": "\"Great engineering starts with a strong scientific foundation.\"",
+            "image": "",
+            "faculty_id": ""
+        }
     }
 ]
