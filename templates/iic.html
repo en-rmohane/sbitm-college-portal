@@ -1,0 +1,80 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container section-padding">
+    <div class="text-center" style="margin-bottom: 60px;">
+        <span style="color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">Innovation & Entrepreneurship</span>
+        <h1 class="section-title">Institution's Innovation Council (IIC)</h1>
+        <p style="color: var(--text-muted); max-width: 800px; margin: 0 auto;">
+            IIC at SBITM is established under the Ministry of Education's Innovation Cell to foster a culture of innovation and entrepreneurship.
+        </p>
+    </div>
+
+    <!-- IIC Focus Areas -->
+    <div class="grid-3" style="margin-bottom: 60px;">
+        <div class="clean-card text-center">
+            <div class="feature-icon" style="margin: 0 auto 20px; font-size: 2rem; color: var(--primary);">
+                <i class="fas fa-lightbulb"></i>
+            </div>
+            <h4>Ideation</h4>
+            <p style="font-size: 0.9rem;">Encouraging students to transform innovative ideas into viable solutions through hackathons and contests.</p>
+        </div>
+        <div class="clean-card text-center">
+            <div class="feature-icon" style="margin: 0 auto 20px; font-size: 2rem; color: var(--accent);">
+                <i class="fas fa-rocket"></i>
+            </div>
+            <h4>Startup Support</h4>
+            <p style="font-size: 0.9rem;">Providing mentorship and resources for student-led startups and micro-enterprises.</p>
+        </div>
+        <div class="clean-card text-center">
+            <div class="feature-icon" style="margin: 0 auto 20px; font-size: 2rem; color: var(--primary);">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <h4>IPR Awareness</h4>
+            <p style="font-size: 0.9rem;">Conducting workshops on Intellectual Property Rights and patent filing processes.</p>
+        </div>
+    </div>
+
+    <!-- Council Members -->
+    <div class="clean-card animate-on-scroll" style="margin-bottom: 60px; background: var(--bg-light);">
+        <h2 style="margin-bottom: 30px; text-align: center;">IIC Council Members</h2>
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; background: white;">
+                <thead>
+                    <tr style="background: var(--primary); color: white;">
+                        <th style="padding: 15px;">Role</th>
+                        <th style="padding: 15px;">Faculty Name</th>
+                        <th style="padding: 15px;">Department</th>
+                    </tr>
+                </thead>
+                <tbody style="color: var(--text-main);">
+                    <tr>
+                        <td style="padding: 15px; border: 1px solid var(--border); font-weight: 700;">President</td>
+                        <td style="padding: 15px; border: 1px solid var(--border);">Prof. Nilesh Mishra</td>
+                        <td style="padding: 15px; border: 1px solid var(--border);">All Departments</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 15px; border: 1px solid var(--border); font-weight: 700;">Convener</td>
+                        <td style="padding: 15px; border: 1px solid var(--border);">Prof. Kapil Padlak</td>
+                        <td style="padding: 15px; border: 1px solid var(--border);">EX</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 15px; border: 1px solid var(--border); font-weight: 700;">IPI Coordinator</td>
+                        <td style="padding: 15px; border: 1px solid var(--border);">Prof. Hemant Badode</td>
+                        <td style="padding: 15px; border: 1px solid var(--border);">Civil</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- MIC Logos -->
+    <div class="text-center" style="margin-top: 40px; padding: 40px; background: white; border-radius: var(--radius-lg); border: 2px dashed var(--border);">
+        <h4 style="margin-bottom: 20px;">In Association with</h4>
+        <div style="display: flex; justify-content: center; gap: 40px; filter: grayscale(1); opacity: 0.7;">
+            <img src="{{ url_for('static', filename='images/aicte_logo.jpg') }}" alt="AICTE" style="height: 60px;">
+            <!-- Add MIC Logo if available -->
+        </div>
+    </div>
+</div>
+{% endblock %}

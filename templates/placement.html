@@ -239,23 +239,87 @@
     </div>
 </section>
 
-<!-- 7. TPO Section -->
+<!-- 7. TPO & Committee Section -->
 <section class="section-padding bg-light">
     <div class="container animate-on-scroll">
-        <h2 class="section-title text-center">Placement Officer</h2>
-        <div class="clean-card" style="max-width: 800px; margin: 0 auto;">
-            <div class="grid-2" style="align-items: center; gap: 40px;">
-                <div style="text-align: center;">
-                    <div
-                        style="width: 200px; height: 200px; border-radius: 10px; overflow: hidden; margin: 0 auto; box-shadow: var(--shadow-md);">
-                        <img src="{{ url_for('static', filename='images/placement/tpo_head.jpg') }}" alt="TPO Head"
-                            style="width: 100%; height: 100%; object-fit: cover;">
+        <h2 class="section-title text-center">Training & Placement Committee</h2>
+        
+        <div class="grid-2" style="gap: 40px; margin-bottom: 50px;">
+            <!-- Head TPO -->
+            <div class="clean-card">
+                <div class="grid-2" style="align-items: center; gap: 30px; grid-template-columns: 1fr 2fr;">
+                    <div style="text-align: center;">
+                        <div style="width: 150px; height: 150px; border-radius: 50%; overflow: hidden; margin: 0 auto; border: 4px solid white; box-shadow: var(--shadow-md);">
+                            <img src="{{ url_for('static', filename='images/facul.png') }}" alt="TPO Head" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                    </div>
+                    <div>
+                        <h3 style="color: var(--primary); margin-bottom: 5px; font-size: 1.4rem;">Prof. Bhavesh Khasdev</h3>
+                        <p style="color: var(--accent); font-weight: 700; font-size: 0.9rem; text-transform: uppercase;">Head - Training & Placement</p>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 5px;">Assistant Professor, AD</p>
+                        <div style="margin-top: 15px; display: flex; gap: 10px;">
+                            <a href="mailto:tpo@sbitm.edu.in" class="btn btn-sm" style="background: var(--bg-off-white);"><i class="fas fa-envelope"></i></a>
+                            <a href="tel:8770072150" class="btn btn-sm" style="background: var(--bg-off-white);"><i class="fas fa-phone-alt"></i></a>
+                        </div>
                     </div>
                 </div>
-                <div>
-                    <h3 style="color: var(--primary); margin-bottom: 5px;">Prof. Bhavesh Kumar Khasdev</h3>
-                    <p style="color: var(--accent); font-weight: 600; margin-bottom: 20px;">Head - Training & Placement
-                    </p>
+            </div>
+
+            <!-- Message or Objective -->
+            <div style="padding: 20px;">
+                <h4 style="color: var(--primary); margin-bottom: 15px;">Our Objective</h4>
+                <p style="color: var(--text-muted); line-height: 1.7;">
+                    The T&P Cell serves as a facilitator for students to get placements in various companies of repute. We work dedicatedly to build industry-ready professionals through continuous skill development and career counseling.
+                </p>
+            </div>
+        </div>
+
+        <!-- Departmental coordinators table -->
+        <div class="clean-card" style="padding: 0; overflow: hidden;">
+            <div style="background: var(--primary); padding: 15px 30px; color: white;">
+                <h4 style="margin: 0; color: white;">Departmental Placement Coordinators</h4>
+            </div>
+            <div style="padding: 30px; overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="text-align: left; border-bottom: 2px solid var(--bg-off-white);">
+                            <th style="padding: 12px 10px; color: var(--text-muted);">Name</th>
+                            <th style="padding: 12px 10px; color: var(--text-muted);">Role</th>
+                            <th style="padding: 12px 10px; color: var(--text-muted);">Department</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding: 15px 10px; font-weight: 600; color: var(--primary);">Mr. Ashish Gawande</td>
+                            <td style="padding: 15px 10px;"><span style="background: var(--bg-light); padding: 2px 8px; border-radius: 4px; font-size: 0.75rem;">Coordinator</span></td>
+                            <td style="padding: 15px 10px; color: var(--text-muted);">Assistant Professor, AD</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px 10px; font-weight: 600; color: var(--primary);">Mrs. Pramila Gharjale</td>
+                            <td style="padding: 15px 10px;"><span style="background: var(--bg-light); padding: 2px 8px; border-radius: 4px; font-size: 0.75rem;">Coordinator</span></td>
+                            <td style="padding: 15px 10px; color: var(--text-muted);">Assistant Professor, CSE</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px 10px; font-weight: 600; color: var(--primary);">Mr. Shashank Deshmukh</td>
+                            <td style="padding: 15px 10px;"><span style="background: var(--bg-light); padding: 2px 8px; border-radius: 4px; font-size: 0.75rem;">Coordinator</span></td>
+                            <td style="padding: 15px 10px; color: var(--text-muted);">Assistant Professor, CE</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px 10px; font-weight: 600; color: var(--primary);">Mr. Hemant Dawande</td>
+                            <td style="padding: 15px 10px;"><span style="background: var(--bg-light); padding: 2px 8px; border-radius: 4px; font-size: 0.75rem;">Coordinator</span></td>
+                            <td style="padding: 15px 10px; color: var(--text-muted);">Assistant Professor, ME</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px 10px; font-weight: 600; color: var(--primary);">Mr. Anirudha Darudkar</td>
+                            <td style="padding: 15px 10px;"><span style="background: var(--bg-light); padding: 2px 8px; border-radius: 4px; font-size: 0.75rem;">Coordinator</span></td>
+                            <td style="padding: 15px 10px; color: var(--text-muted);">Assistant Professor, ME</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
 
                     <ul style="list-style: none; color: var(--text-main);">
                         <li style="margin-bottom: 10px; display: flex; align-items: center;">

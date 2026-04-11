@@ -50,14 +50,28 @@
     {
         "id": "5d9b47b5-f1c0-4923-8cb4-f5ed1bc46de0",
         "name": "Mr. Shashank Mane",
-        "department": "AI & Data Science",
+        "department": "Computer Science & Engineering",
         "role": "Faculty",
-        "designation": "Assistant Professor",
+        "designation": "Vice-Principal & Assistant Professor, AD",
         "image": "ChatGPT_Image_Jan_13_2026_08_31_24_PM.png",
-        "bio": "Area of Specialization :- VLSI, Artificial Intelligence, Data Science\r\nAcademic History, Research & Awards:\r\n1.\tTaught 20+ subjects\r\n2.\tAround 10 Student PG guided Students\r\nAwarded Gold Medal in M.Tech (VLSI)\r\n3.\tAttended Five International Conferences and Two National Conferences.\r\n4.\tAround 13 International Journals and 3 Scopus Indexed Journals\r\n5.\tAround 10 FDP\u2019s, out of 2 are ATAL FDP.\r\n6.\tAttended 3 Workshops\r\n7.\tThree NPTEL Certification \r\n8.\tInternational Associations of Engineers (IAENG) \u2013 Life Time membership,   Member Number: - 131811.\r\n",
+        "bio": "Area of Specialization :- VLSI, Artificial Intelligence, Data Science\r\nAcademic History, Research & Awards:\r\n1.\tTaught 20+ subjects\r\n2.\tAround 10 Student PG guided Students\r\nAwarded Gold Medal in M.Tech (VLSI)\r\n3.\tAttended Five International Conferences and Two National Conferences.\r\n4.\tAround 13 International Journals and 3 Scopus Indexed Journals\r\n5.\tAround 10 FDP\u00e2\u20ac\u2122s, out of 2 are ATAL FDP.\r\n6.\tAttended 3 Workshops\r\n7.\tThree NPTEL Certification \r\n8.\tInternational Associations of Engineers (IAENG) \u00e2\u20ac\u201c Life Time membership,   Member Number: - 131811.\r\n",
         "experience": "18+ Year",
         "email": "",
-        "qualification": "BE (ETC), M.Tech(VLSI), Phd Pursuing"
+        "qualification": "BE (ETC), M.Tech(VLSI), Phd Pursuing",
+        "specialization": ""
+    },
+    {
+        "id": "principal_001",
+        "name": "Dr. P. J. Shah",
+        "department": "Computer Science & Engineering",
+        "role": "Faculty",
+        "designation": "Principal",
+        "image": "WhatsApp_Image_2026-04-11_at_4.09.05_PM.jpeg",
+        "bio": "Dr. P. J. Shah is a visionary academic leader with extensive experience in engineering education and administration. As the Principal of SBITM, he is dedicated to fostering a culture of academic excellence, research innovation, and holistic student development. Under his leadership, the institution has achieved significant milestones in academic performance and industry collaborations.",
+        "experience": "20+ Years",
+        "email": "principal@sbitm.in",
+        "qualification": "Ph.D., M.Tech",
+        "specialization": ""
     },
     {
         "id": "01b8b3ce-2a8d-456a-bc72-c23677cbbc37",
@@ -113,11 +127,12 @@
         "department": "Computer Science & Engineering",
         "role": "Faculty",
         "designation": "ASSISTANT PROFESSOR",
-        "image": "",
+        "image": "WhatsApp_Image_2026-04-11_at_2.18.27_PM.jpeg",
         "bio": "",
-        "experience": "",
+        "experience": "10+",
         "email": "",
-        "qualification": ""
+        "qualification": "M.TECH",
+        "specialization": ""
     },
     {
         "id": "ff4eb56d-ad9a-454b-9ff1-ff2c71595d74",
@@ -254,5 +269,18 @@
         "email": "",
         "qualification": "Master of technology",
         "specialization": "Structural Engineering"
+    },
+    {
+        "id": "83482664-4abc-472b-b6a0-9f43f63e0564",
+        "name": "JITENDRA BARMASE",
+        "department": "AI & Data Science",
+        "role": "Faculty",
+        "designation": "ASSITANT PROFESSOR",
+        "image": "",
+        "bio": "",
+        "experience": "3+",
+        "email": "",
+        "qualification": "MSC(CS)",
+        "specialization": ""
     }
 ]

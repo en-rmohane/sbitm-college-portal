@@ -1,0 +1,65 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container section-padding">
+    <div class="text-center" style="margin-bottom: 60px;">
+        <span style="color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">Social Responsibility</span>
+        <h1 class="section-title">National Service Scheme (NSS)</h1>
+        <p style="color: var(--text-muted); max-width: 800px; margin: 0 auto;">
+            "Not Me, But You" - The NSS unit at SBITM is dedicated to community service and building character through selfless contribution.
+        </p>
+    </div>
+
+    <!-- NSS Focus -->
+    <div class="grid-2" style="margin-bottom: 60px; align-items: center;">
+        <div class="animate-on-scroll">
+            <h2 style="margin-bottom: 20px;">Unit Highlights</h2>
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin-bottom: 20px; display: flex; gap: 15px;">
+                    <div style="width: 40px; height: 40px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><i class="fas fa-tint"></i></div>
+                    <div>
+                        <h4 style="margin-bottom: 5px;">Blood Donation Camps</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-muted);">Regular organization of camps to support local hospitals and emergency needs.</p>
+                    </div>
+                </li>
+                <li style="margin-bottom: 20px; display: flex; gap: 15px;">
+                    <div style="width: 40px; height: 40px; background: #22c55e; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><i class="fas fa-tree"></i></div>
+                    <div>
+                        <h4 style="margin-bottom: 5px;">Environmental Awareness</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-muted);">Tree plantation drives (Van Mahotsav) and plastic-free campus initiatives.</p>
+                    </div>
+                </li>
+                <li style="margin-bottom: 20px; display: flex; gap: 15px;">
+                    <div style="width: 40px; height: 40px; background: var(--accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><i class="fas fa-hands-helping"></i></div>
+                    <div>
+                        <h4 style="margin-bottom: 5px;">Rural Outreach</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-muted);">Adopting local villages for technical training and literacy awareness programs.</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <div class="clean-card" style="padding: 0; overflow: hidden; height: 400px; position: relative;">
+            <img src="{{ url_for('static', filename='images/college_building.jpg') }}" alt="NSS Camp" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.8;">
+            <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, var(--primary)); padding: 40px; color: white;">
+                <h3 style="color: white; margin: 0;">Unity & Discipline</h3>
+                <p style="font-size: 0.85rem; opacity: 0.8;">Yearly Special Camps in Rural Areas</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- NSS Leaders -->
+    <div class="clean-card animate-on-scroll" style="text-align: center; border-bottom: 5px solid var(--accent);">
+        <h3 style="margin-bottom: 30px;">Program Officers</h3>
+        <div class="grid-2">
+            <div>
+                <h4 style="color: var(--primary); margin-bottom: 5px;">Prof. Nilesh Mishra</h4>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">Program Officer (Unit 1)</p>
+            </div>
+            <div>
+                <h4 style="color: var(--primary); margin-bottom: 5px;">Prof. Pankaj Khemariya</h4>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">Program Officer (Unit 2)</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

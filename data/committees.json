@@ -1,0 +1,282 @@
+{
+    "Administrative & Regulatory": [
+        {
+            "name": "Academic Committee",
+            "members": [
+                {"name": "Dr. P. J. Shah", "post": "Principal", "designation": "Principal"},
+                {"name": "Mr. Shashank Mane", "post": "Vice-Principal", "designation": "Vice-Principal"},
+                {"name": "Mr. Bhavesh Khasdev", "post": "Dean, Academic", "designation": "Dean, Academic"},
+                {"name": "Dr. Pankaj Singh Sisodiya", "post": "HoD", "designation": "HoD, CSE/AI&DS"},
+                {"name": "Mr. Rajesh Barange", "post": "HoD", "designation": "HoD, Mechanical Engg."},
+                {"name": "Mr. Hemant Kumar Badode", "post": "HoD", "designation": "HoD, Civil Engg."},
+                {"name": "Mr. Kapil Padlak", "post": "HoD", "designation": "HoD, Electrical & Electronics Engg."},
+                {"name": "Mr. V. K. Malvi", "post": "HoD", "designation": "HoD, First Year"},
+                {"name": "Mr. Nitesh Barde", "post": "HoD", "designation": "HoD, Polytechnic"}
+            ]
+        },
+        {
+            "name": "Admission Committee",
+            "members": [
+                {"name": "Dr. Pankaj Singh Sisodiya", "post": "Coordinator", "designation": "Assistant Professor, CSE"},
+                {"name": "Mr. Shashank Mane", "post": "Co-coordinator", "designation": "Assistant Professor, AD"},
+                {"name": "Mr. Nilesh Mishra", "post": "Executive member", "designation": "Assistant Professor, AD"},
+                {"name": "Mr. Rakesh Yadav", "post": "Executive member", "designation": "Assistant Professor, ME"}
+            ]
+        },
+        {
+            "name": "Website Maintenance Committee",
+            "members": [
+                {"name": "Mrs. Pramila Gharjale", "post": "Coordinator", "designation": "Assistant Professor, CSE"},
+                {"name": "Mr. Ashish Gawande", "post": "Co-coordinator", "designation": "Assistant Professor, AD"},
+                {"name": "Mr. Alok Nagle", "post": "Executive member", "designation": "Assistant Professor, ME"},
+                {"name": "Mr. Shashank Deshmukh", "post": "Executive member", "designation": "Assistant Professor, CE"},
+                {"name": "Ms. Pushpa Mongarkar", "post": "Executive member", "designation": "Assistant Professor, Poly FY"},
+                {"name": "Ms. Meena Sune", "post": "Executive member", "designation": "Assistant Professor, EX"}
+            ]
+        },
+        {
+            "name": "Maintenance Committee",
+            "members": [
+                {"name": "Mr. Lalit Arya", "post": "Coordinator", "designation": "Assistant Professor, CE"},
+                {"name": "Mr. Ankur Rathore", "post": "Executive member", "designation": "Assistant Professor, CE"},
+                {"name": "Mr. Mahesh Pal", "post": "Executive member", "designation": "Assistant Professor, CE"},
+                {"name": "Mr. Omkar Dhurwey", "post": "Executive member", "designation": "Assistant Professor, ME"},
+                {"name": "Ms. Meena Sune", "post": "Executive member", "designation": "Assistant Professor, EX"},
+                {"name": "Mr. Harchand Bele", "post": "Executive member", "designation": "Workshop Superintendent, ME"}
+            ]
+        },
+        {
+            "name": "AICTE/DTE/RGPV Proposal Committee",
+            "members": [
+                {"name": "Dr. P. J. Shah", "post": "Coordinator", "designation": "Principal"},
+                {"name": "Mr. Shashank Mane", "post": "Co-coordinator", "designation": "Assistant Professor, AD"},
+                {"name": "Dr. Pankaj Singh Sisodiya", "post": "Executive member", "designation": "Assistant Professor, CSE"},
+                {"name": "Mr. Nilesh Mishra", "post": "Executive member", "designation": "Assistant Professor, AD"}
+            ]
+        },
+        {
+            "name": "NAAC Steering Committee",
+            "members": [
+                {"name": "Mr. Shashank Mane", "post": "IQAC Coordinator", "designation": "Vice-Principal"},
+                {"name": "Mr. Bhavesh Khasdev", "post": "Executive member", "designation": "Assistant Professor, AD"},
+                {"name": "Dr. Pankaj Singh Sisodiya", "post": "Executive member", "designation": "Assistant Professor, CSE"},
+                {"name": "Mr. V. K. Malvi", "post": "Executive member", "designation": "Associate Professor, FY"}
+            ]
+        },
+        {
+            "name": "Internal Quality Assurance Cell (IQAC)",
+            "members": [
+                {"name": "Dr. Paresh J Shah", "post": "IQAC Chairman", "designation": "Principal, SBITM, Betul"},
+                {"name": "Prof. V. K. Pandey", "post": "IQAC Member of Management", "designation": "Director, SBITM, Betul"},
+                {"name": "Prof. Shashank Mane", "post": "IQAC Coordinator", "designation": "Assistant Professor & Vice Principal"},
+                {"name": "Prof. Bhavesh Khasdev", "post": "IQAC Co-Coordinator", "designation": "Assistant Professor & Academic Dean"},
+                {"name": "Dr. Pankaj Singh Sisodiya", "post": "IQAC Member", "designation": "HoD, CSE & AI-DS"},
+                {"name": "Prof. Hemant Dawande", "post": "IQAC Member", "designation": "HoD, Mechanical Engineering"},
+                {"name": "Prof. Kapil Padlak", "post": "IQAC Member", "designation": "HoD, Electrical & Electronics Engineering"},
+                {"name": "Prof. Hemant Kumar Badode", "post": "IQAC Member", "designation": "HoD, Civil Engineering"},
+                {"name": "Prof. Nitesh Barde", "post": "IQAC Member", "designation": "HoD, Polytechnic"},
+                {"name": "Dr. Chandrashekhar Meshram", "post": "IQAC Member", "designation": "Local Society Member"},
+                {"name": "Arya Gupta", "post": "IQAC Member", "designation": "Student Member"},
+                {"name": "Mr. Abhishek Soni", "post": "IQAC Member", "designation": "Alumni Member"},
+                {"name": "Mr. Gaurav Singh Kiledar", "post": "IQAC Member", "designation": "Employer / Industrialist"},
+                {"name": "Dr. Prashant V Thakre", "post": "IQAC Member", "designation": "Senior Administrative Officer"}
+            ]
+        },
+        {
+            "name": "Account Section",
+            "members": [
+                {"name": "Mr. A. J. Thakur", "post": "Chairman", "designation": "Associate Professor, EX"},
+                {"name": "Mr. Shashank Mane", "post": "Coordinator", "designation": "Vice-Principal"},
+                {"name": "Mr. Nilesh Mishra", "post": "Executive member", "designation": "Assistant Professor, AD"},
+                {"name": "Mr. Pankaj Waghmare", "post": "Executive member", "designation": "Accountant"},
+                {"name": "Mr. Gurudas Vilaytkar", "post": "Executive member", "designation": "Accountant"}
+            ]
+        }
+    ],
+    "Student Welfare": [
+        {
+            "name": "Anti-Ragging Committee",
+            "members": [
+                {"name": "Dr. P. J. Shah", "post": "Chairman", "designation": "Head of Institution"},
+                {"name": "Mr. Paramjeet Singh Bagga", "post": "Member", "designation": "NGO Representative"},
+                {"name": "Mr. Ajay Lokhande", "post": "Member", "designation": "Local Media"},
+                {"name": "Ms. Meena Sune", "post": "Member", "designation": "Representative of faculty members"},
+                {"name": "Mr. Nitesh Barde", "post": "Member", "designation": "Representative of faculty members"},
+                {"name": "Mr. Gurudas Vilaytkar", "post": "Member", "designation": "Non Teaching staff"}
+            ]
+        },
+        {
+            "name": "Grievance Redressal Committee",
+            "members": [
+                {"name": "Mr. Shashank Mane", "post": "Chairperson", "designation": "Assistant Professor, AD"},
+                {"name": "Mr. Bhavesh Khasdev", "post": "Member (OBC Member)", "designation": "Assistant Professor, AD"},
+                {"name": "Mr. V. K. Malvi", "post": "Member (OBC Member)", "designation": "Associate Professor, FY"},
+                {"name": "Dr. Pankaj Singh Sisodiya", "post": "Member (OBC Member)", "designation": "Assistant Professor, CSE"}
+            ]
+        },
+        {
+            "name": "Women Redressal Committee",
+            "members": [
+                {"name": "Ms. Meena Sune", "post": "Coordinator", "designation": "Assistant Professor, EX"},
+                {"name": "Ms. Sonali Rathore", "post": "Co-coordinator", "designation": "Assistant Professor, AD"},
+                {"name": "Ms. Kanchan Narware", "post": "Executive member", "designation": "Assistant Professor, CSE"},
+                {"name": "Ms. Pushpa Mongarkar", "post": "Executive member", "designation": "Assistant Professor, Poly FY"},
+                {"name": "Ms. Pramila Gharjale", "post": "Executive member", "designation": "Assistant Professor, CSE"},
+                {"name": "Ms. Hansika Nallot", "post": "Executive member", "designation": "Student, CSE"},
+                {"name": "Ms. Nandini Motwani", "post": "Executive member", "designation": "Student, AD"},
+                {"name": "Ms. Arya Gupta", "post": "Executive member", "designation": "Student, CSE"},
+                {"name": "Ms. Apurva Parihar", "post": "Executive member", "designation": "Student, CSE"},
+                {"name": "Ms. Kumkum Parihar", "post": "Executive member", "designation": "Student, CSE"}
+            ]
+        },
+        {
+            "name": "Discipline Committee",
+            "members": [
+                {"name": "Dr. O. P. Rathore", "post": "Coordinator", "designation": "Assistant Professor, FY"},
+                {"name": "Mr. Nilesh Mishra", "post": "Co-coordinator", "designation": "Assistant Professor, AD"},
+                {"name": "Mr. Satish Chadokar", "post": "Executive member", "designation": "Assistant Professor, CSE"},
+                {"name": "Mr. Sandeep Karole", "post": "Executive member", "designation": "Assistant Professor, ME"},
+                {"name": "Ms. Kanchan Narware", "post": "Executive member", "designation": "Assistant Professor, CSE"},
+                {"name": "Mr. Hemant Dawande", "post": "Executive member", "designation": "Assistant Professor, ME"},
+                {"name": "Mr. Nitesh Barde", "post": "Executive member", "designation": "Assistant Professor, Poly ME"},
+                {"name": "Mr. Brajesh Pandey", "post": "Executive member", "designation": "Assistant Professor, CE"}
+            ]
+        },
+        {
+            "name": "Scholarship Committee",
+            "members": [
+                {"name": "Mr. Bhavesh Khasdev", "post": "Coordinator", "designation": "Assistant Professor, AD"},
+                {"name": "Mr. Sourabh Rathore", "post": "Co-coordinator", "designation": "Assistant Professor, CE"}
+            ]
+        },
+        {
+            "name": "NSS Committee",
+            "members": [
+                {"name": "Dr. P. J. Shah", "post": "Patron", "designation": "Principal"},
+                {"name": "Mr. Nilesh Mishra", "post": "Coordinator", "designation": "Assistant Professor, AD"},
+                {"name": "Ms. Meena Sune", "post": "NSS SBITM President", "designation": "Assistant Professor, EX"},
+                {"name": "Mr. Kapil Padlak", "post": "Executive member", "designation": "Assistant Professor, EX"},
+                {"name": "Mr. Mahesh Pal", "post": "Executive member", "designation": "Assistant Professor, CE"},
+                {"name": "Mr. Shashank Deshmukh", "post": "Executive member", "designation": "Assistant Professor, CE"},
+                {"name": "Ms. Sonali Rathore", "post": "Executive member", "designation": "Assistant Professor, AD"},
+                {"name": "Ms. Kanchan Narware", "post": "Executive member", "designation": "Assistant Professor, CSE"}
+            ]
+        }
+    ],
+    "Co-curricular & Skills": [
+        {
+            "name": "Cultural Committee",
+            "members": [
+                {"name": "Mr. Nilesh Mishra", "post": "Dean SRC", "designation": "Assistant Professor, AD"},
+                {"name": "Mr. Lalit Arya", "post": "Coordinator", "designation": "Assistant Professor, CE"},
+                {"name": "Mr. Sourabh Rathore", "post": "Co-coordinator", "designation": "Assistant Professor, CE"},
+                {"name": "Ms. Pushpa Mongarkar", "post": "Executive member", "designation": "Assistant Professor, Poly FY"},
+                {"name": "Mrs. Kanchan Narware", "post": "Executive member", "designation": "Associate Professor, CSE"},
+                {"name": "Ms. Sonali Rathore", "post": "Executive member", "designation": "Assistant Professor, AD"},
+                {"name": "Ms. Meena Sune", "post": "Executive member", "designation": "Assistant Professor, EX"},
+                {"name": "Mr. Ankur Rathore", "post": "Executive member", "designation": "Assistant Professor, CE"},
+                {"name": "Mr. Anirudha Darudkar", "post": "Executive member", "designation": "Assistant Professor, ME"}
+            ]
+        },
+        {
+            "name": "Sports Committee",
+            "members": [
+                {"name": "Mr. Sandeep Karole", "post": "Coordinator", "designation": "Assistant Professor, ME"},
+                {"name": "Mr. Anirudha Darudkar", "post": "Co-coordinator", "designation": "Assistant Professor, ME"},
+                {"name": "Mr. Lalit Arya", "post": "Executive member", "designation": "Assistant Professor, CE"},
+                {"name": "Mr. Ankur Rathore", "post": "Executive member", "designation": "Assistant Professor, CE"},
+                {"name": "Mr. Satish Chadokar", "post": "Executive member", "designation": "Assistant Professor, CSE"},
+                {"name": "Ms. Meena Sune", "post": "Executive member", "designation": "Assistant Professor, EX"},
+                {"name": "Mrs. Sonali Rathore", "post": "Executive member", "designation": "Assistant Professor, AD"}
+            ]
+        },
+        {
+            "name": "Training & Placement Committee",
+            "members": [
+                {"name": "Mr. Bhavesh Khasdev", "post": "Coordinator", "designation": "Assistant Professor, AD"},
+                {"name": "Mr. Ashish Gawande", "post": "Departmental Coordinator", "designation": "Assistant Professor, AD"},
+                {"name": "Mrs. Pramila Gharjale", "post": "Departmental Coordinator", "designation": "Assistant Professor, CSE"},
+                {"name": "Mr. Shashank Deshmukh", "post": "Departmental Coordinator", "designation": "Assistant Professor, CE"},
+                {"name": "Mr. Hemant Dawande", "post": "Departmental Coordinator", "designation": "Assistant Professor, ME"},
+                {"name": "Mr. Anirudha Darudkar", "post": "Departmental Coordinator", "designation": "Assistant Professor, ME"}
+            ]
+        },
+        {
+            "name": "Alumni Association",
+            "members": [
+                {"name": "Mr. Mahesh Pal", "post": "Coordinator", "designation": "Assistant Professor, CE"},
+                {"name": "Mr. Saurabh Rathore", "post": "Co-coordinator", "designation": "Assistant Professor, CE"},
+                {"name": "Mr. Lalit Arya", "post": "Executive member", "designation": "Assistant Professor, CE"},
+                {"name": "Ms. Meena Sune", "post": "Executive member", "designation": "Assistant Professor, EX"},
+                {"name": "Mr. Om Dhurwey", "post": "Executive member", "designation": "Assistant Professor, ME"},
+                {"name": "Mr. Satish Chadokar", "post": "Executive member", "designation": "Assistant Professor, CSE"},
+                {"name": "Mr. Brajesh Pandey", "post": "Executive member", "designation": "Assistant Professor, CE"}
+            ]
+        },
+        {
+            "name": "Research & Development (R & D Committee)",
+            "members": [
+                {"name": "Dr. Pankaj Singh Sisodiya", "post": "Coordinator", "designation": "Assistant Professor, CSE"},
+                {"name": "Mr. Hemant Dawande", "post": "Executive member", "designation": "Assistant Professor, ME"},
+                {"name": "Mr. Hansraj Dhadse", "post": "Executive member", "designation": "Assistant Professor, FY"}
+            ]
+        },
+        {
+            "name": "Parents Meet Committee",
+            "members": [
+                {"name": "Mr. Mahesh Pal", "post": "Coordinator", "designation": "Assistant Professor, CE"},
+                {"name": "Mr. Saurabh Rathore", "post": "Co-coordinator", "designation": "Assistant Professor, CE"},
+                {"name": "Mr. Lalit Arya", "post": "Executive member", "designation": "Assistant Professor, CE"},
+                {"name": "Ms. Meena Sune", "post": "Executive member", "designation": "Assistant Professor, EX"},
+                {"name": "Mr. Om Dhurwey", "post": "Executive member", "designation": "Assistant Professor, ME"},
+                {"name": "Mr. Satish Chadokar", "post": "Executive member", "designation": "Assistant Professor, CSE"},
+                {"name": "Mr. Hariram Kare", "post": "Executive member", "designation": "Industry Person"},
+                {"name": "Mr. Braj Bhushan Pandey", "post": "Executive member", "designation": "Industry Person"}
+            ]
+        }
+    ],
+    "Academic Support": [
+        {
+            "name": "Examination Committee (B.Tech)",
+            "members": [
+                {"name": "Dr. P. J. Shah", "post": "Senior Superintendent", "designation": "Principal"},
+                {"name": "Mr. V. K. Malvi", "post": "Examination Superintendent", "designation": "Associate Professor, FY"},
+                {"name": "Mr. Lalit Arya", "post": "Dy. Examination Superintendent", "designation": "Assistant Professor, CE"},
+                {"name": "Mr. Hemant Badode", "post": "Executive member", "designation": "Assistant Professor, CE"},
+                {"name": "Mr. Satish Chadokar", "post": "Executive member", "designation": "Assistant Professor, CSE"},
+                {"name": "Mr. Rajesh Barange", "post": "Executive member", "designation": "Assistant Professor, ME"},
+                {"name": "Mrs. Sonali Rathore", "post": "Executive member", "designation": "Assistant Professor, AD"},
+                {"name": "Mr. Baliram Yadav", "post": "Assistant", "designation": "Lab Asst. FY"},
+                {"name": "Mr. Om Waghmare", "post": "Assistant", "designation": "Lab Asst, CSE"},
+                {"name": "Mr. Umesh Mohabe", "post": "Peon", "designation": "Library"}
+            ]
+        },
+        {
+            "name": "Examination Committee (Diploma)",
+            "members": [
+                {"name": "Dr. P. J. Shah", "post": "Examination Superintendent", "designation": "Principal"},
+                {"name": "Mr. Nitesh Barde", "post": "Dy. Examination Superintendent", "designation": "Associate Professor, Poly ME"},
+                {"name": "Mr. Mahesh Pal", "post": "Executive member", "designation": "Associate Professor, CE"},
+                {"name": "Mr. Rakesh Yadav", "post": "Executive member", "designation": "Associate Professor, ME"}
+            ]
+        },
+        {
+            "name": "Library Committee",
+            "members": [
+                {"name": "Mr. V. K. Pandey", "post": "Chairman", "designation": "Associate Professor, EX"},
+                {"name": "Mr. Prakash Balapure", "post": "Coordinator", "designation": "Librarian"},
+                {"name": "Mr. Rakesh Yadav", "post": "Executive member", "designation": "Assistant Professor, ME"},
+                {"name": "Mr. Shashank Deshmukh", "post": "Executive member", "designation": "Assistant Professor, CE"}
+            ]
+        },
+        {
+            "name": "Press & Media Committee",
+            "members": [
+                {"name": "Mr. Hansraj Dhadse", "post": "Coordinator", "designation": "Assistant Professor, FY"},
+                {"name": "Mr. Ankit Khasdev", "post": "Co-coordinator", "designation": "Assistant Professor, FY"},
+                {"name": "Ms. Rishu Dangi", "post": "Executive member", "designation": "Assistant Professor, AD"},
+                {"name": "Mrs. Sonali Rathore", "post": "Executive member", "designation": "Assistant Professor, AD"}
+            ]
+        }
+    ]
+}

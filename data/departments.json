@@ -8,14 +8,14 @@
         "tagline": "\"Innovating the Future with Code\"",
         "intake": 90,
         "description": "The Department of Computer Science & Engineering was established to meet the demand for well-qualified computer professionals. The department has highly qualified faculty and strictly adheres to the RGPV curriculum while supplementing it with courses on emerging technologies.",
-        "vision": "To be a center of excellence in providing globally standard education and research.",
-        "mission": "To create technologically competent and ethically responsible computer professionals.",
+        "vision": "To be the front runner in the field of Computer Science & Engineering , to foster the students into globally competent professionals with strong commitment towards sustainable socio-economic development.",
+        "mission": "\u2022To provide adequate academic ambience to facilitate knowledge of fundamental principles & innovative Technologies.\r\n\u2022To cater the real time requirement of industries by incorporating new advancements in high performance computing hardware and software.\r\n",
         "labs": [
             {
                 "name": "Python / AI Lab",
                 "icon": "fab fa-python",
                 "color": "#ffd43b",
-                "image": "cse_ai_lab.jpg",
+                "image": "WhatsApp_Image_2026-04-11_at_1.17.38_PM.jpeg",
                 "description": "Equipped with high-end workstations for Machine Learning and Artificial Intelligence projects. Students learn Python, TensorFlow, and PyTorch."
             },
             {
@@ -26,11 +26,32 @@
                 "description": "Dedicated to database management systems, Oracle, and SQL training. Focused on structured data handling and backend development."
             },
             {
-                "name": "IoT & Networking",
-                "icon": "fas fa-network-wired",
+                "name": "DATA STRUCTURE",
+                "icon": "fas fa-database",
                 "color": "#f43f5e",
-                "image": "cse_iot_lab.jpg",
-                "description": "Equipped with Arduino, Raspberry Pi, and Cisco networking kits to explore the Internet of Things and complex network architectures."
+                "image": "WhatsApp_Image_2026-04-11_at_1.17.34_PM_2.jpeg",
+                "description": "The Data Structures Lab provides practical exposure to fundamental concepts like arrays, linked lists, stacks, queues, trees, and graphs. It helps students develop problem-solving skills and implement efficient algorithms using programming languages such as C/C++."
+            },
+            {
+                "name": "OOPM LAB",
+                "icon": "fas fa-database",
+                "color": "#0ea5e9",
+                "image": "WhatsApp_Image_2026-04-11_at_1.17.34_PM_1.jpeg",
+                "description": "The OOPs Lab focuses on practical implementation of Object-Oriented Programming concepts such as classes, objects, inheritance, polymorphism, encapsulation, and abstraction. It helps students build modular, reusable, and efficient software using languages like C++ and Java."
+            },
+            {
+                "name": "LINUX LAB",
+                "icon": "",
+                "color": "",
+                "image": "WhatsApp_Image_2026-04-11_at_1.17.38_PM.jpeg",
+                "description": "The Linux Lab provides hands-on experience with Linux operating systems, covering commands, shell scripting, file management, and system administration. It helps students develop practical skills for working in real-world server and development environments."
+            },
+            {
+                "name": "OPERATING SYSTEM",
+                "icon": "",
+                "color": "",
+                "image": "WhatsApp_Image_2026-04-11_at_1.17.35_PM.jpeg",
+                "description": "The Operating Systems Lab provides practical knowledge of process management, memory management, file systems, and scheduling algorithms. It helps students understand how operating systems work and develop system-level problem-solving skills."
             }
         ],
         "hod": {
@@ -57,15 +78,43 @@
                 "name": "Machine Learning",
                 "icon": "fas fa-robot",
                 "color": "var(--accent)",
-                "image": "aids_ml_lab.jpg",
+                "image": "WhatsApp_Image_2026-04-11_at_3.31.44_PM.jpeg",
                 "description": "Specialized lab for deep learning and predictive modeling. Features powerful GPU-enabled systems for intensive computing."
             },
             {
                 "name": "Big Data",
                 "icon": "fas fa-chart-line",
                 "color": "var(--accent)",
-                "image": "aids_bigdata_lab.jpg",
+                "image": "WhatsApp_Image_2026-04-11_at_3.30.55_PM_1.jpeg",
                 "description": "Hadoop and Spark based infrastructure for handling massive datasets and distributed computing environments."
+            },
+            {
+                "name": "Data Analytics Lab",
+                "icon": "fas fa-chart-line",
+                "color": "var(--accent)",
+                "image": "WhatsApp_Image_2026-04-11_at_3.30.55_PM.jpeg",
+                "description": "Emphasizes analyzing large datasets to support decision-making and business intelligence."
+            },
+            {
+                "name": "Natural Language Processing (NLP) Lab",
+                "icon": "fas fa-chart-line",
+                "color": "var(--accent)",
+                "image": "WhatsApp_Image_2026-04-11_at_1.17.34_PM_1.jpeg",
+                "description": "Focuses on enabling machines to understand, process, and respond to human language effectively."
+            },
+            {
+                "name": "Data Science Lab",
+                "icon": "fas fa-chart-line",
+                "color": "var(--accent)",
+                "image": "WhatsApp_Image_2026-04-11_at_1.17.35_PM.jpeg",
+                "description": "Covers data analysis, visualization, and interpretation to extract meaningful insights for real-world applications."
+            },
+            {
+                "name": "Deep Learning Lab",
+                "icon": "fas fa-chart-line",
+                "color": "var(--accent)",
+                "image": "WhatsApp_Image_2026-04-11_at_3.30.39_PM.jpeg",
+                "description": "Deals with advanced neural networks and models used in image recognition, speech processing, and AI applications."
             }
         ],
         "hod": {
@@ -134,49 +183,49 @@
                 "name": "Surveying Lab",
                 "icon": "fas fa-map-marked-alt",
                 "color": "#22c55e",
-                "image": "civil_survey_lab.jpg",
+                "image": "WhatsApp_Image_2026-04-11_at_12.50.50_PM.jpeg",
                 "description": "Equipped with Total Stations, Theodolites, and GPS for accurate land measurement and mapping exercises."
             },
             {
                 "name": "Transportation lab",
-                "icon": "fas fa-map-marked-alt",
+                "icon": "fas fa-road",
                 "color": "#22c55e",
-                "image": "",
-                "description": "The Transportation Engineering Lab provides practical knowledge of traffic systems, road materials, and highway engineering concepts.\r\nIt helps students develop skills in traffic analysis, material testing, and real-world transportation problem solving"
+                "image": "WhatsApp_Image_2026-04-11_at_12.44.17_PM_1.jpeg",
+                "description": "The Transportation Engineering Lab provides practical knowledge of traffic systems, road materials, and highway engineering concepts. It helps students develop skills in traffic analysis, material testing, and real-world transportation problem solving."
             },
             {
                 "name": "Material Testing Lab",
-                "icon": "fas fa-flask",
+                "icon": "fas fa-vials",
                 "color": "#1F2937",
-                "image": "",
+                "image": "WhatsApp_Image_2026-04-11_at_12.45.24_PM.jpeg",
                 "description": "The Material Testing Lab enables students to analyze the strength and properties of construction materials like cement, concrete, and steel. It helps develop practical skills in quality testing, safety standards, and real-world engineering applications."
             },
             {
                 "name": "Engineering Geology",
                 "icon": "fas fa-mountain",
                 "color": "#8D6E63",
-                "image": "",
+                "image": "WhatsApp_Image_2026-04-11_at_12.51.56_PM.jpeg",
                 "description": "The Engineering Geology Lab focuses on the study of rocks, minerals, and geological structures relevant to civil engineering projects. It helps students analyze site conditions, understand soil-rock interactions, and ensure safe and sustainable construction practices."
             },
             {
                 "name": "Soil Mechanics Lab",
                 "icon": "fas fa-layer-group",
                 "color": "#6D4C41",
-                "image": "",
+                "image": "WhatsApp_Image_2026-04-11_at_12.51.57_PM.jpeg",
                 "description": "The Soil Mechanics Lab studies soil behavior under different conditions, including compaction, permeability, and shear strength. It is essential for foundation design and geotechnical engineering applications."
             },
             {
                 "name": "Strength of Material Lab",
                 "icon": "fas fa-dumbbell",
                 "color": "#FB8C00",
-                "image": "",
+                "image": "WhatsApp_Image_2026-04-11_at_12.48.32_PM.jpeg",
                 "description": "This lab examines the mechanical properties of materials under various loads. Students perform tests to understand stress, strain, bending, and torsion for safe structural design."
             },
             {
                 "name": "Fluid Mechanics Lab",
                 "icon": "fas fa-water",
                 "color": "#0288D1",
-                "image": "",
+                "image": "WhatsApp_Image_2026-04-11_at_12.49.48_PM.jpeg",
                 "description": "The Fluid Mechanics Lab explores fluid behavior, pressure measurement, and flow dynamics. It helps students apply concepts to real-world systems like pipelines, open channels, and hydraulic machines."
             },
             {

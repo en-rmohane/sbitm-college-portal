@@ -76,9 +76,20 @@
                 <li><a href="{{ url_for('departments') }}">Departments</a></li>
                 <li><a href="{{ url_for('library') }}">Library</a></li>
                 <li><a href="{{ url_for('faculty') }}">Faculty</a></li>
-                <li><a href="{{ url_for('governance') }}">Governance</a></li>
+                <li class="dropdown">
+                    <a href="#">Governance & Committee <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="{{ url_for('governance') }}">Institutional Governance</a></li>
+                        <li><a href="{{ url_for('placement') }}">Training & Placement</a></li>
+                        <li><a href="{{ url_for('governance_iqac') }}">IQAC</a></li>
+                        <li><a href="{{ url_for('governance_iic') }}">IIC</a></li>
+                        <li><a href="{{ url_for('governance_iiit') }}">IIIT Cell</a></li>
+                        <li><a href="{{ url_for('governance_nss') }}">NSS</a></li>
+                        <hr style="margin: 5px 0; border: none; border-top: 1px solid rgba(255,255,255,0.05);">
+                        <li><a href="{{ url_for('committees') }}" style="color: var(--accent) !important; font-weight: 700;">All Committees List</a></li>
+                    </ul>
+                </li>
                 <li><a href="{{ url_for('admission') }}">Admission</a></li>
-                <li><a href="{{ url_for('placement') }}">Placements</a></li>
                 <li><a href="{{ url_for('news') }}">News</a></li>
                 <li><a href="{{ url_for('activities') }}">Activities</a></li>
             </ul>
@@ -108,13 +119,13 @@
                     <a href="#"
                         style="width: 40px; height: 40px; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; border-radius: 50%; color: white; transition: var(--transition);"><i
                             class="fab fa-facebook-f"></i></a>
-                    <a href="#"
+                    <a href="https://www.instagram.com/betulsbitm?igsh=ejh4c2k3YzhnMWw2" target="_blank"
                         style="width: 40px; height: 40px; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; border-radius: 50%; color: white; transition: var(--transition);"><i
                             class="fab fa-instagram"></i></a>
                     <a href="#"
                         style="width: 40px; height: 40px; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; border-radius: 50%; color: white; transition: var(--transition);"><i
                             class="fab fa-linkedin-in"></i></a>
-                    <a href="#"
+                    <a href="https://youtu.be/jKR__PA0Xa4?si=6hoNbVdSDlrh9jqE" target="_blank"
                         style="width: 40px; height: 40px; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; border-radius: 50%; color: white; transition: var(--transition);"><i
                             class="fab fa-youtube"></i></a>
                 </div>
@@ -150,7 +161,7 @@
                     <li style="margin-bottom: 12px;"><a href="{{ url_for('faculty') }}"
                             style="color: #94a3b8; transition: var(--transition);">Our Faculty</a></li>
                     <li style="margin-bottom: 12px;"><a href="{{ url_for('governance') }}"
-                            style="color: #94a3b8; transition: var(--transition);">Governance</a></li>
+                            style="color: #94a3b8; transition: var(--transition);">Governance & Committee</a></li>
                 </ul>
             </div>
 

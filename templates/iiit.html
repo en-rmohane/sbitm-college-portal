@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container section-padding">
+    <div class="text-center" style="margin-bottom: 60px;">
+        <span style="color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">Industry Interface</span>
+        <h1 class="section-title">Industry Interface & Innovative Technology Cell</h1>
+        <p style="color: var(--text-muted); max-width: 800px; margin: 0 auto;">
+            The IIIT Cell at SBITM acts as a bridge between Academia and Industry, ensuring our students are industry-ready with the latest technology trends.
+        </p>
+    </div>
+
+    <!-- Vision -->
+    <div style="background: var(--primary); color: white; padding: 60px; border-radius: var(--radius-lg); margin-bottom: 60px; position: relative; overflow: hidden;">
+        <div style="position: relative; z-index: 2; max-width: 800px;">
+            <h2 style="color: white; margin-bottom: 20px;">Our Vision</h2>
+            <p style="font-size: 1.25rem; font-family: var(--font-heading); font-style: italic; opacity: 0.9;">
+                "To produce technically competent engineers with industrial relevance and social responsibility, fostering innovation through sustainable industry partnerships."
+            </p>
+        </div>
+        <i class="fas fa-industry" style="position: absolute; right: -20px; bottom: -20px; font-size: 15rem; color: rgba(255,255,255,0.05);"></i>
+    </div>
+
+    <!-- Modules -->
+    <div class="grid-2" style="margin-bottom: 60px;">
+        <div class="clean-card" style="padding: 40px;">
+            <div style="margin-bottom: 20px; color: var(--accent); font-size: 2.5rem;"><i class="fas fa-handshake"></i></div>
+            <h3>Industrial Visits</h3>
+            <p>We organize regular visits to core manufacturing units, power plants, and IT hubs to give students a real-world perspective on engineering operations.</p>
+        </div>
+        <div class="clean-card" style="padding: 40px;">
+            <div style="margin-bottom: 20px; color: var(--primary); font-size: 2.5rem;"><i class="fas fa-laptop-code"></i></div>
+            <h3>Workshop on Emerging Tech</h3>
+            <p>From AI with NVIDIA kits to Robotics and Drone tech, our cell ensures that students go beyond the textbook.</p>
+        </div>
+    </div>
+
+    <!-- Membership Details -->
+    <div class="clean-card">
+        <h3 style="margin-bottom: 25px;">Cell Core Committee</h3>
+        <div class="grid-3">
+            <div style="border-left: 3px solid var(--accent); padding-left: 15px;">
+                <h5 style="margin-bottom: 5px;">Prof. Nilesh Mishra</h5>
+                <span style="font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase;">Head, IIIT Cell</span>
+            </div>
+            <div style="border-left: 3px solid var(--primary); padding-left: 15px;">
+                <h5 style="margin-bottom: 5px;">Prof. Pankaj Khemariya</h5>
+                <span style="font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase;">Industry Liaison</span>
+            </div>
+            <div style="border-left: 3px solid var(--primary); padding-left: 15px;">
+                <h5 style="margin-bottom: 5px;">Prof. Hemant Badode</h5>
+                <span style="font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase;">Technical Consultant</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

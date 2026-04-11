@@ -86,11 +86,19 @@ def save_json(filename, data):
         return False
 
 def get_faculty_by_dept(faculty_list):
-    """Groups faculty by department for display."""
+    """Groups faculty by department for display, prioritizing Administration."""
+    from collections import OrderedDict
     grouped = {}
     for fac in faculty_list:
         dept = fac.get('department', 'Other')
         if dept not in grouped:
             grouped[dept] = []
         grouped[dept].append(fac)
-    return grouped
+    
+    # Sort: Administration first, then others alphabetically
+    sorted_depts = sorted(grouped.keys(), key=lambda x: (x != 'Administration', x))
+    
+    ordered_grouped = OrderedDict()
+    for dept in sorted_depts:
+        ordered_grouped[dept] = grouped[dept]
+    return ordered_grouped

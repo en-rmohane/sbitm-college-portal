@@ -1,34 +1,58 @@
 [
     {
-        "id": "director_1",
+        "id": "6474a18e-565e-43da-a1bb-d44bbe2eacd4",
+        "name": "Vimla Parihar",
         "role": "Director",
-        "name": "Director",
-        "designation": "SBITM Betul",
-        "message": "At SBITM, we are committed to providing a transformative educational experience. Our focus is on nurturing innovation, character, and professional excellence to prepare students for the global challenges of tomorrow.",
-        "image": "director.png"
-    },
-    {
-        "id": "principal_1",
-        "role": "Principal",
-        "name": "Dr. P.J. Shah",
-        "designation": "Principal",
-        "message": "Welcome to SBITM. We are dedicated to maintaining high academic standards and ensuring that our students are well-prepared for the challenges of the professional world. Through a blend of rigorous academics, practical exposure, and extra-curricular activities, we shape the leaders of tomorrow. Join us in this journey of learning and discovery.",
+        "designation": "Gaurav Shikhar Shiksha and Samaj Kalyan Samiti",
+        "message": "We believe education is about empowering minds and shaping futures. Our focus is to nurture skills, values, and innovation, helping students grow into confident and responsible professionals.",
         "image": ""
     },
     {
-        "id": "78722358-c06f-4d53-97ef-67813e30752b",
-        "name": "Mr. Shashank Mane",
-        "role": "Vice Principal",
-        "designation": "vice Principal",
-        "message": "Our institution aims to provide a disciplined, inclusive, and quality learning environment for the holistic development of students. We emphasize academic excellence, character building, and skill enhancement through innovative teaching and continuous mentoring.\r\nWith the collective efforts of faculty, staff, and students, we strive to maintain high academic standards and institutional values. I encourage students to actively engage in academics and co-curricular activities to achieve their full potential.\r\n\r\nVice Principal\r\nSBITM BETUL",
-        "image": "ChatGPT_Image_Jan_13_2026_08_31_24_PM.png"
+        "id": "8fb6cf13-d3dd-4b4c-948d-efc31d7e2d0e",
+        "name": "Rishiraj Parihar",
+        "role": "Other",
+        "designation": "Gaurav Shikhar Shiksha and Samaj Kalyan Samiti",
+        "message": "Our mission is to create learners who think independently, act responsibly, and lead confidently in a rapidly changing world.",
+        "image": "WhatsApp_Image_2026-04-11_at_2.43.10_PM.jpeg"
     },
     {
-        "id": "0d468e15-86a2-4aa9-82de-a91cccd798e2",
-        "name": "BHAVESH KUMAR KHASDEV\t",
-        "role": "Academic Dean",
-        "designation": "",
-        "message": "Message from the Academic Dean\r\n\r\nOur institution is committed to providing quality education that fosters academic excellence, innovation, and ethical values. We focus on outcome-based learning, skill development, and research-oriented education to prepare students for professional and societal challenges.\r\n\r\nWith the support of dedicated faculty and a student-centric learning environment, we strive to bridge the gap between academia and industry. I encourage students to actively participate in academic and co-curricular activities to develop knowledge, skills, and leadership qualities.\r\n\r\nI wish all students and faculty members continued success in their academic journey.\r\n\r\nAcademic Dean\r\nSBITM BETUL",
-        "image": "ChatGPT_Image_Jan_20_2026_12_23_02_PM.png"
+        "id": "4ba52523-ecc4-40b4-8849-e6550811a7c0",
+        "name": "Shrimati Neelam Singh Thakur",
+        "role": "Other",
+        "designation": "Gaurav Shikhar Shiksha and Samaj Kalyan Samiti",
+        "message": "We are dedicated to providing an environment where knowledge meets innovation and students turn their aspirations into achievements.",
+        "image": "WhatsApp_Image_2026-04-11_at_3.16.20_PM.jpeg"
+    },
+    {
+        "id": "c2cf4ff8-8398-4b18-92ad-ffca7e2d541d",
+        "name": "Shrimati Savita Pandey",
+        "role": "Other",
+        "designation": "Gaurav Shikhar Shiksha and Samaj Kalyan Samiti",
+        "message": "Education here goes beyond classrooms\u2014we focus on building skills, character, and a vision for lifelong success.",
+        "image": "WhatsApp_Image_2026-04-11_at_3.41.28_PM.jpeg"
+    },
+    {
+        "id": "a71f5b3b-47f0-440e-9c83-7cef71bc7aad",
+        "name": "Mr.Sunil Udayapure",
+        "role": "Other",
+        "designation": "Gaurav Shikhar Shiksha and Samaj Kalyan Samiti",
+        "message": "We aim to inspire excellence, encourage creativity, and prepare students to face real-world challenges with confidence.",
+        "image": ""
+    },
+    {
+        "id": "7540d462-7035-4564-9de6-bcfa4a8659ed",
+        "name": "Shrimati Abhilasha Bajpai",
+        "role": "Other",
+        "designation": "Gaurav Shikhar Shiksha and Samaj Kalyan Samiti",
+        "message": "Our commitment is to empower students with knowledge, integrity, and the courage to make a difference in society.",
+        "image": "WhatsApp_Image_2026-04-11_at_3.43.45_PM.jpeg"
+    },
+    {
+        "id": "4c5274a1-7ef2-41f4-8a50-884237aa1aec",
+        "name": "Miss Snehal Shrivastva",
+        "role": "Other",
+        "designation": "Gaurav Shikhar Shiksha and Samaj Kalyan Samiti",
+        "message": "We nurture talent, promote innovation, and guide students toward becoming future-ready professionals.",
+        "image": ""
     }
 ]

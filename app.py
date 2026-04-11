@@ -786,6 +786,27 @@ def governance():
     governance_data = utils.load_json('governance.json')
     return render_template('governance.html', governance=governance_data)
 
+@app.route('/governance/iqac')
+def governance_iqac():
+    return render_template('iqac.html')
+
+@app.route('/governance/iic')
+def governance_iic():
+    return render_template('iic.html')
+
+@app.route('/governance/iiit')
+def governance_iiit():
+    return render_template('iiit.html')
+
+@app.route('/governance/nss')
+def governance_nss():
+    return render_template('nss.html')
+
+@app.route('/committees')
+def committees():
+    committees_data = utils.load_json('committees.json')
+    return render_template('committees.html', committee_categories=committees_data)
+
 @app.route('/news')
 def news():
     news_items = utils.load_json('news.json')
