@@ -1,0 +1,290 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<!-- Vice-Principal's Desk Header -->
+<section class="page-header" style="background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); padding: 80px 0;">
+    <div class="container text-center">
+        <h1 class="display-4 text-white font-weight-bold animate-on-scroll">Vice-Principal's Desk</h1>
+        <p class="lead text-white-50 animate-on-scroll" style="max-width: 700px; margin: 20px auto 0;">
+            A message from the academic leadership dedicated to fostering innovation, discipline, and student success at SBITM.
+        </p>
+    </div>
+</section>
+
+<!-- Vice-Principal Section -->
+<section class="section-padding" style="background-color: #f8fafc;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="desk-card-wrapper animate-on-scroll">
+                    <div class="desk-card animate-on-scroll">
+                        <div class="desk-card-content">
+                            <!-- Image Column -->
+                            <div class="desk-image-container">
+                                <div class="principal-image-frame">
+                                    {% if vice_principal and vice_principal.image %}
+                                        <img src="{{ url_for('static', filename='images/faculty/' + vice_principal.image) if not vice_principal.image.startswith('http') else vice_principal.image }}" 
+                                             alt="{{ vice_principal.name }}" class="img-fluid principal-img">
+                                    {% else %}
+                                        <div class="principal-placeholder">
+                                            <i class="fas fa-user-tie fa-5x"></i>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <!-- Text Column -->
+                            <div class="desk-text-container">
+                                <div class="desk-header">
+                                    <span class="desk-badge">Academic Leadership</span>
+                                    <h2 class="desk-name">{{ vice_principal.name if vice_principal else 'Prof. Shashank Mane' }}</h2>
+                                    <p class="desk-designation">{{ vice_principal.designation if vice_principal else 'Vice-Principal, SBITM' }}</p>
+                                    <div class="desk-divider"></div>
+                                </div>
+                                
+                                <div class="desk-message">
+                                    <i class="fas fa-quote-left quote-icon"></i>
+                                    <p class="lead-message">
+                                        {{ vice_principal.bio if vice_principal else 'Academic excellence is achieved through a synergy of dedication, innovation, and continuous learning.' }}
+                                    </p>
+                                    <p class="supporting-text">
+                                        As Vice-Principal, my goal is to ensure our academic standards are consistently met and exceeded. We focus heavily on outcome-based education, modern pedagogy, and providing students with the technical prowess required to excel in today's dynamic global landscape.
+                                    </p>
+                                    <div class="desk-footer">
+                                        <p class="signature-text">"Inspiring learning, Driving excellence."</p>
+                                        <a href="{{ url_for('faculty_detail', id=vice_principal.id if vice_principal else '5d9b47b5-f1c0-4923-8cb4-f5ed1bc46de0') }}" class="btn-desk-more">
+                                            View Full Profile <i class="fas fa-arrow-right"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Core Focus Areas Section -->
+<section class="section-padding bg-white">
+    <div class="container">
+        <div class="row align-items-center flex-row-reverse">
+            <div class="col-md-6 mb-4 mb-md-0">
+                <h2 class="section-title text-left">Academic Priorities</h2>
+                <p class="text-muted mb-4">
+                    Our focus is to maintain an academic ecosystem that nurtures critical thinking and technical expertise:
+                </p>
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-laptop-code"></i></div>
+                        <div class="feature-text"><strong>Advanced Pedagogy:</strong> Utilizing modern learning tools to deliver complex engineering concepts effectively.</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-cogs"></i></div>
+                        <div class="feature-text"><strong>Practical Exposure:</strong> Aligning curriculum delivery with industry demands and practical workshops.</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-users-cog"></i></div>
+                        <div class="feature-text"><strong>Faculty Development:</strong> Ensuring our educators are equipped with the latest technological knowledge.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="vision-image animate-on-scroll">
+                    <img src="{{ url_for('static', filename='images/college_building.jpg') }}" alt="Academic Excellence" class="img-fluid rounded shadow-lg">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .desk-card-wrapper {
+        margin-top: -60px;
+        position: relative;
+        z-index: 10;
+    }
+    
+    .desk-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        overflow: hidden;
+        border: 1px solid rgba(0,0,0,0.05);
+    }
+    
+    .desk-card-content {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    
+    .desk-image-container {
+        flex: 1;
+        min-width: 300px;
+        background: #f1f5f9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+    }
+    
+    .principal-image-frame {
+        width: 100%;
+        max-width: 350px;
+        aspect-ratio: 4/5;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        border: 5px solid white;
+    }
+    
+    .principal-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .principal-placeholder {
+        width: 100%;
+        height: 100%;
+        background: #e2e8f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #94a3b8;
+    }
+    
+    .desk-text-container {
+        flex: 1.5;
+        padding: 60px;
+        min-width: 350px;
+    }
+    
+    .desk-badge {
+        display: inline-block;
+        padding: 6px 15px;
+        background: rgba(59, 130, 246, 0.1);
+        color: #1e3a8a;
+        font-size: 0.8rem;
+        font-weight: 700;
+        border-radius: 50px;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    
+    .desk-name {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: #1e293b;
+        margin-bottom: 5px;
+    }
+    
+    .desk-designation {
+        font-size: 1.2rem;
+        color: #3b82f6;
+        font-weight: 500;
+        margin-bottom: 25px;
+    }
+    
+    .desk-divider {
+        width: 60px;
+        height: 4px;
+        background: #3b82f6;
+        margin-bottom: 30px;
+        border-radius: 2px;
+    }
+    
+    .quote-icon {
+        font-size: 2rem;
+        color: #cbd5e1;
+        margin-bottom: 15px;
+        display: block;
+    }
+    
+    .lead-message {
+        font-size: 1.2rem;
+        line-height: 1.8;
+        color: #334155;
+        font-style: italic;
+        margin-bottom: 20px;
+    }
+    
+    .supporting-text {
+        font-size: 1rem;
+        line-height: 1.7;
+        color: #64748b;
+        margin-bottom: 30px;
+    }
+    
+    .desk-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding-top: 20px;
+        border-top: 1px solid #f1f5f9;
+    }
+    
+    .signature-text {
+        font-family: 'Merriweather', serif;
+        font-weight: 700;
+        color: #1e293b;
+        margin: 0;
+    }
+    
+    .btn-desk-more {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: #3b82f6;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+    
+    .btn-desk-more:hover {
+        gap: 15px;
+        color: #1e3a8a;
+    }
+
+    .feature-list {
+        margin-top: 30px;
+    }
+    
+    .feature-item {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 15px;
+    }
+    
+    .feature-icon {
+        color: #3b82f6;
+    }
+    
+    .feature-text {
+        color: #475569;
+        font-size: 0.95rem;
+    }
+
+    @media (max-width: 991px) {
+        .desk-card-wrapper {
+            margin-top: -30px;
+        }
+        .desk-text-container {
+            padding: 40px;
+        }
+        .desk-name {
+            font-size: 2rem;
+        }
+    }
+
+    @media (max-width: 767px) {
+        .desk-image-container {
+            padding: 20px;
+        }
+    }
+</style>
+{% endblock %}

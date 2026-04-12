@@ -27,7 +27,179 @@
             "company": " TCS",
             "package": "3.5 LPA",
             "quote": "I am grateful to my college for providing the right guidance and opportunities that helped me achieve my placement.",
-            "image": "WhatsApp_Image_2026-04-11_at_4.08.22_PM.jpeg"
+            "image": "WhatsApp_Image_2026-04-11_at_4.08.22_PM.jpeg",
+            "branch": "CSE",
+            "batch": "2024"
+        },
+        {
+            "id": "d1a69ffa-0a34-40f7-b1c6-d80fb1058326",
+            "name": "Kunal Barde",
+            "company": "Accenture ",
+            "package": "6 LPA",
+            "quote": "Hard work, consistency, and support from faculty made my placement journey successful.",
+            "image": "WhatsApp_Image_2026-04-12_at_2.07.12_PM.jpeg",
+            "branch": "CSE",
+            "batch": "2024"
+        },
+        {
+            "id": "8b249776-2622-486f-be4a-3236d3d1f04b",
+            "name": "Pallavi Pawar",
+            "company": "Healthtech",
+            "package": "4.5 LPA",
+            "quote": "The training and mentorship I received here played a key role in building my confidence and skills.",
+            "image": "WhatsApp_Image_2026-04-12_at_2.03.18_PM_1.jpeg",
+            "branch": "CSE",
+            "batch": "2024"
+        },
+        {
+            "id": "d69beadb-0131-4865-a907-a23ad390e6a0",
+            "name": "Anjali chillate ",
+            "company": "Capgemini",
+            "package": "4.5 LPA",
+            "quote": "Believe in yourself and trust the process\u2014success will follow.",
+            "image": "WhatsApp_Image_2026-04-12_at_10.26.21_AM.jpeg",
+            "branch": "CSE",
+            "batch": "2024"
+        },
+        {
+            "id": "f5b8bdcd-876d-401f-9f86-7f8b159cdd11",
+            "name": "Shikha Digarse",
+            "company": "NFPL",
+            "package": "2.5 LPA",
+            "quote": "My college gave me the platform to learn, grow, and achieve my career goals.",
+            "branch": "CSE",
+            "batch": "2026",
+            "image": "WhatsApp_Image_2026-04-12_at_10.26.21_AM_1.jpeg"
+        },
+        {
+            "id": "583077c2-4e8c-45df-b010-12811b2eca42",
+            "name": "MOIN KHAN",
+            "company": "CRESTCODE",
+            "package": "4 LPA",
+            "quote": "Stay focused, keep learning, and never give up\u2014your opportunity will come.",
+            "branch": "CSE",
+            "batch": "2024",
+            "image": "WhatsApp_Image_2026-04-11_at_6.53.15_PM.jpeg"
+        },
+        {
+            "id": "d765bb47-8bdd-4834-b4c7-f5b8d6ed5676",
+            "name": "Piyush Jain ",
+            "company": "TCS",
+            "package": "3.5 LPA",
+            "quote": "The placement cell and faculty support helped me turn my dreams into reality.",
+            "branch": "CSE",
+            "batch": "2025",
+            "image": "WhatsApp_Image_2026-04-11_at_6.53.15_PM_1.jpeg"
+        },
+        {
+            "id": "f408b5a6-d5c8-4824-9a42-f2e953ae4939",
+            "name": "Kumkum Prajapati ",
+            "company": "LECEIL TECH",
+            "package": "4 LPA",
+            "quote": "Success is the result of preparation and dedication\u2014start early and stay consistent.",
+            "branch": "CSE",
+            "batch": "2024",
+            "image": "WhatsApp_Image_2026-04-11_at_6.53.15_PM_2.jpeg"
+        },
+        {
+            "id": "51c41755-6645-4599-acd1-476f0215aef0",
+            "name": "Khushi Adlak",
+            "company": "TECH MAHINDRA",
+            "package": "3.25",
+            "quote": "I thank my college for shaping my future and helping me secure my dream job.",
+            "branch": "CSE",
+            "batch": "2024",
+            "image": "WhatsApp_Image_2026-04-11_at_6.29.23_PM.jpeg"
+        },
+        {
+            "id": "2d0faf75-5f6a-4bea-85a1-633940f5850b",
+            "name": "VAANI DHOTE",
+            "company": "TECH MAHINDRA",
+            "package": "3.25",
+            "quote": "Keep improving your skills and grab every opportunity\u2014you will succeed.",
+            "branch": "CSE",
+            "batch": "2024",
+            "image": "WhatsApp_Image_2026-04-11_at_6.29.22_PM.jpeg"
+        },
+        {
+            "id": "ceb4f8ae-cc59-4a29-95c1-a8c92ac4dfda",
+            "name": "Komal Verma",
+            "company": "Cognizant",
+            "package": "4 LPA",
+            "quote": "Success comes to those who stay consistent and never stop learning.",
+            "branch": "CSE",
+            "batch": "2024",
+            "image": "WhatsApp_Image_2026-04-11_at_6.25.35_PM.jpeg"
+        },
+        {
+            "id": "a76541d7-802f-4b3f-b323-65520ae42b75",
+            "name": "Ayushi Vishwakarma ",
+            "company": "Capgemini",
+            "package": "4.5 LPA",
+            "quote": "My journey was not easy, but the support and guidance from my college made it possible",
+            "branch": "CSE",
+            "batch": "2024",
+            "image": "WhatsApp_Image_2026-04-11_at_5.31.11_PM.jpeg"
+        },
+        {
+            "id": "3f34e011-9f34-4455-ba31-e630bdc9caca",
+            "name": "Samay Khatarkar",
+            "company": "Gabriel India",
+            "package": "2.5",
+            "quote": "Focus on your skills, and opportunities will automatically find you.",
+            "branch": "POLY(ME)",
+            "batch": "2025",
+            "image": "WhatsApp_Image_2026-04-11_at_5.31.10_PM_1.jpeg"
+        },
+        {
+            "id": "d4be6709-faee-4eb2-8ace-d7316b0c0726",
+            "name": "Sangam Jain ",
+            "company": "NFPL",
+            "package": "2.5 LPA",
+            "quote": "Stay patient, keep improving, and trust your preparation.",
+            "branch": "CSE",
+            "batch": "2026",
+            "image": "WhatsApp_Image_2026-04-11_at_5.31.10_PM_2.jpeg"
+        },
+        {
+            "id": "5c3bde76-fb30-4bf6-b901-e649dd57330a",
+            "name": "Arya Gupta",
+            "company": "NFPL",
+            "package": "2.5 LPA",
+            "quote": "Every small effort counts\u2014keep moving forward and success will follow.",
+            "branch": "CSE",
+            "batch": "2026",
+            "image": "WhatsApp_Image_2026-04-11_at_5.31.10_PM_3.jpeg"
+        },
+        {
+            "id": "c95f2e00-2595-4ae3-8a6f-5bfc6b5e5f9f",
+            "name": "Anshika Solanki ",
+            "company": "INFOCEPTS",
+            "package": "5 LPA",
+            "quote": "The placement journey taught me discipline, dedication, and determination.",
+            "branch": "AI&DS",
+            "batch": "2024",
+            "image": "WhatsApp_Image_2026-04-11_at_4.31.59_PM.jpeg"
+        },
+        {
+            "id": "3a5f9f5e-2744-4bd6-9fe0-b49962757f5e",
+            "name": "PRIYANSHU SONI",
+            "company": "TCS",
+            "package": "3.5 LAP",
+            "quote": "Believe in your potential and make the most of every opportunity.",
+            "branch": "CSE",
+            "batch": "2024",
+            "image": "WhatsApp_Image_2026-04-11_at_4.07.19_PM.jpeg"
+        },
+        {
+            "id": "b56a3ad8-c459-46ea-ba27-98fe6ee7a8f3",
+            "name": "Harshit Soni",
+            "company": "TCS",
+            "package": "3.5 LPA",
+            "quote": "With the right mindset and guidance, nothing is impossible.",
+            "branch": "CSE",
+            "batch": "2024",
+            "image": "WhatsApp_Image_2026-04-11_at_4.06.01_PM.jpeg"
         }
     ]
 }

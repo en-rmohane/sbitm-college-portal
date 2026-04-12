@@ -48,7 +48,7 @@ def migrate_json_file(filename, folder_name, image_fields):
         print(f"  Skipping {filename}: Local file not found.")
         return
 
-    with open(local_data_path, 'r') as f:
+    with open(local_data_path, 'r', encoding='utf-8') as f:
         data = json.load(f)
 
     # Helper to recursively update image fields

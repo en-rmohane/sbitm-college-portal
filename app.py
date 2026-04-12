@@ -14,6 +14,8 @@ app.config['PLACEMENTS_FOLDER'] = 'static/images/placements'
 app.config['FACILITIES_FOLDER'] = 'static/images/facilities'
 app.config['ACTIVITIES_FOLDER'] = 'static/images/activities'
 app.config['LABS_FOLDER'] = 'static/images/labs'
+app.config['DOCS_FOLDER'] = 'static/docs/affiliations'
+app.config['TIMETABLE_FOLDER'] = 'static/images/timetable'
 
 # Admin Credentials (Hardcoded for simplicity)
 app.config['ADMIN_USERNAME'] = 'admin'
@@ -101,6 +103,8 @@ if not os.environ.get('VERCEL'):
     safe_makedirs(app.config['NEWS_FOLDER'])
     safe_makedirs(app.config['PLACEMENTS_FOLDER'])
     safe_makedirs(app.config['FACILITIES_FOLDER'])
+    safe_makedirs(app.config['DOCS_FOLDER'])
+    safe_makedirs(app.config['TIMETABLE_FOLDER'])
     safe_makedirs(app.config['ACTIVITIES_FOLDER'])
     safe_makedirs(app.config['LABS_FOLDER'])
 
@@ -419,6 +423,8 @@ def manage_placements():
                 "company": request.form.get('company'),
                 "package": request.form.get('package'),
                 "quote": request.form.get('quote'),
+                "branch": request.form.get('branch', ''),
+                "batch": request.form.get('batch', ''),
                 "image": image_filename if image_filename else "https://via.placeholder.com/100"
             }
             if 'stories' not in data: data['stories'] = []
@@ -439,6 +445,39 @@ def delete_story(id):
         utils.save_json('placements.json', data)
         flash('Story deleted.', 'info')
     return redirect(url_for('manage_placements'))
+
+@app.route('/admin/placements/edit_story/<id>', methods=['GET', 'POST'])
+@login_required
+def edit_story(id):
+    data = utils.load_json('placements.json')
+    if 'stories' not in data:
+        flash('No stories found.', 'danger')
+        return redirect(url_for('manage_placements'))
+        
+    story = next((s for s in data['stories'] if str(s.get('id')) == str(id)), None)
+    
+    if not story:
+        flash('Story not found.', 'danger')
+        return redirect(url_for('manage_placements'))
+        
+    if request.method == 'POST':
+        story['name'] = request.form.get('name')
+        story['company'] = request.form.get('company')
+        story['package'] = request.form.get('package')
+        story['branch'] = request.form.get('branch', '')
+        story['batch'] = request.form.get('batch', '')
+        story['quote'] = request.form.get('quote')
+        
+        if 'image' in request.files:
+            file = request.files['image']
+            if file and file.filename != '':
+                story['image'] = save_file_safely(file, app.config['PLACEMENTS_FOLDER'])
+
+        utils.save_json('placements.json', data)
+        flash('Success story updated successfully!', 'success')
+        return redirect(url_for('manage_placements'))
+        
+    return render_template('admin/edit_placement_story.html', story=story)
 
 @app.route('/about')
 def about():
@@ -567,7 +606,7 @@ def manage_departments():
             "icon": icon,
             "theme_color": theme_color,
             "tagline": tagline,
-            "intake": intake,
+            "intake": int(request.form.get('intake') or 0),
             "description": description,
             "vision": vision,
             "mission": mission,
@@ -606,7 +645,7 @@ def edit_department(dept_id):
         dept['icon'] = request.form.get('icon')
         dept['theme_color'] = request.form.get('theme_color')
         dept['tagline'] = request.form.get('tagline')
-        dept['intake'] = int(request.form.get('intake', 0))
+        dept['intake'] = int(request.form.get('intake') or 0)
         dept['description'] = request.form.get('description')
         dept['vision'] = request.form.get('vision')
         dept['mission'] = request.form.get('mission')
@@ -730,15 +769,20 @@ def manage_academics():
         form_type = request.form.get('form_type')
         
         if form_type == 'event':
+            semester = request.form.get('semester', 'even')
             new_event = {
                 "id": str(uuid.uuid4()),
                 "activity": request.form.get('activity'),
-                "date": request.form.get('date'),
+                "date_final": request.form.get('date_final', '-'),
+                "date_third": request.form.get('date_third', '-'),
+                "date_second": request.form.get('date_second', '-'),
                 "category": request.form.get('category'),
                 "badge_class": request.form.get('badge_class')
             }
-            academics_data['calendar'].append(new_event)
-            flash('Academic event added!', 'success')
+            if 'calendar_' + semester not in academics_data:
+                academics_data['calendar_' + semester] = []
+            academics_data['calendar_' + semester].append(new_event)
+            flash(f'Academic event added to {semester} semester!', 'success')
             
         elif form_type == 'notice':
             new_notice = {
@@ -760,7 +804,10 @@ def manage_academics():
 @login_required
 def delete_academic_event(id):
     academics_data = utils.load_json('academics.json')
-    academics_data['calendar'] = [e for e in academics_data['calendar'] if str(e.get('id')) != str(id)]
+    if 'calendar_odd' in academics_data:
+        academics_data['calendar_odd'] = [e for e in academics_data['calendar_odd'] if str(e.get('id')) != str(id)]
+    if 'calendar_even' in academics_data:
+        academics_data['calendar_even'] = [e for e in academics_data['calendar_even'] if str(e.get('id')) != str(id)]
     utils.save_json('academics.json', academics_data)
     flash('Event removed from calendar.', 'success')
     return redirect(url_for('manage_academics'))
@@ -800,7 +847,10 @@ def governance_iiit():
 
 @app.route('/governance/nss')
 def governance_nss():
-    return render_template('nss.html')
+    activities_list = utils.load_json('activities.json')
+    # Filter for NSS activities
+    nss_activities = [a for a in activities_list if a.get('category') == 'nss']
+    return render_template('nss.html', activities=nss_activities)
 
 @app.route('/committees')
 def committees():
@@ -943,14 +993,37 @@ def contact():
 @app.route('/academics')
 def academics():
     academics_data = utils.load_json('academics.json')
-    return render_template('academics.html', academics=academics_data)
+    active_sem = request.args.get('sem', 'even')
+    return render_template('academics.html', academics=academics_data, active_sem=active_sem)
 
 @app.route('/faculty')
 def faculty():
+    filter_type = request.args.get('filter')
     faculty_list = utils.load_json('faculty.json')
+    
+    if filter_type == 'hod':
+        # Show only HODs
+        faculty_list = [f for f in faculty_list if str(f.get('role')).upper() == 'HOD']
+    
     # Group by department using helper
     grouped_faculty = utils.get_faculty_by_dept(faculty_list)
-    return render_template('faculty.html', grouped_faculty=grouped_faculty)
+    return render_template('faculty.html', grouped_faculty=grouped_faculty, filter_type=filter_type)
+
+@app.route('/principal-desk')
+def principal_desk():
+    faculty_list = utils.load_json('faculty.json')
+    # Principal is Dr. P. J. Shah. Specifically fetch by known ID, or strictly match "Principal" standalone designation.
+    principal = next((f for f in faculty_list if f.get('id') == 'principal_001' or f.get('role') == 'Principal' or f.get('designation') == 'Principal'), None)
+
+    return render_template('principal_desk.html', principal=principal)
+
+@app.route('/vice-principal-desk')
+def vice_principal_desk():
+    faculty_list = utils.load_json('faculty.json')
+    # Fetch Shashank Mane strictly by his mapped ID or designation
+    vp = next((f for f in faculty_list if f.get('id') == '5d9b47b5-f1c0-4923-8cb4-f5ed1bc46de0' or "Vice-Principal" in (f.get('designation') or "")), None)
+
+    return render_template('vice_principal_desk.html', vice_principal=vp)
 
 @app.route('/faculty/<id>')
 def faculty_detail(id):
@@ -999,6 +1072,98 @@ def upload_faculty():
             
     return render_template('upload_faculty.html')
 
-if __name__ == '__main__':
-    app.run(debug=True)
+# --- Affiliations & Approvals ---
+@app.route('/affiliations')
+def affiliations():
+    affiliations_list = utils.load_json('affiliations.json')
+    return render_template('affiliations.html', affiliations=affiliations_list)
 
+@app.route('/admin/affiliations', methods=['GET', 'POST'])
+@login_required
+def manage_affiliations():
+    if request.method == 'POST':
+        title = request.form.get('title')
+        file = request.files.get('pdf_file')
+        
+        if file and file.filename != '' and title:
+            # Reusing save_file_safely for PDF
+            pdf_url = save_file_safely(file, app.config['DOCS_FOLDER'])
+            
+            if pdf_url:
+                affiliations_list = utils.load_json('affiliations.json')
+                new_doc = {
+                    "id": str(uuid.uuid4()),
+                    "title": title,
+                    "filename": pdf_url,
+                    "date_added": utils.get_current_date() if hasattr(utils, 'get_current_date') else "2024-04-12"
+                }
+                affiliations_list.append(new_doc)
+                utils.save_json('affiliations.json', affiliations_list)
+                flash('Document uploaded successfully!', 'success')
+            else:
+                flash('Failed to upload document.', 'danger')
+        else:
+            flash('Title and PDF file are required.', 'warning')
+            
+        return redirect(url_for('manage_affiliations'))
+        
+    affiliations_list = utils.load_json('affiliations.json')
+    return render_template('admin/manage_affiliations.html', affiliations=affiliations_list)
+
+@app.route('/admin/affiliations/delete/<id>')
+@login_required
+def delete_affiliation(id):
+    affiliations_list = utils.load_json('affiliations.json')
+    affiliations_list = [a for a in affiliations_list if a['id'] != id]
+    utils.save_json('affiliations.json', affiliations_list)
+    flash('Document deleted.', 'info')
+    return redirect(url_for('manage_affiliations'))
+
+# --- Timetable Management ---
+@app.route('/academics/timetable')
+def public_timetable():
+    timetable_data = utils.load_json('timetable.json')
+    departments_list = utils.load_json('departments.json')
+    
+    # Get selected department from query param or default to first
+    dept_id = request.args.get('dept', 'cse')
+    current_dept = next((d for d in departments_list if d['id'] == dept_id), departments_list[0])
+    current_image = timetable_data.get(dept_id, "")
+    
+    return render_template('timetable.html', 
+                          timetable=timetable_data, 
+                          departments=departments_list,
+                          current_dept=current_dept,
+                          current_image=current_image)
+
+@app.route('/admin/timetable', methods=['GET', 'POST'])
+@login_required
+def manage_timetable():
+    if request.method == 'POST':
+        dept_id = request.form.get('dept_id')
+        file = request.files.get('timetable_image')
+        
+        if file and file.filename != '' and dept_id:
+            # Reusing save_file_safely for timetable images
+            image_url = save_file_safely(file, app.config['TIMETABLE_FOLDER'])
+            
+            if image_url:
+                timetable_data = utils.load_json('timetable.json')
+                timetable_data[dept_id] = image_url
+                utils.save_json('timetable.json', timetable_data)
+                flash(f'Timetable for {dept_id.upper()} updated successfully!', 'success')
+            else:
+                flash('Failed to upload image.', 'danger')
+        else:
+            flash('Both department and image are required.', 'warning')
+            
+        return redirect(url_for('manage_timetable'))
+        
+    timetable_data = utils.load_json('timetable.json')
+    departments_list = utils.load_json('departments.json')
+    return render_template('admin/manage_timetable.html', 
+                          timetable=timetable_data, 
+                          departments=departments_list)
+
+if __name__ == '__main__':
+    app.run(debug=True, port=5000)

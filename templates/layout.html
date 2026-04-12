@@ -12,7 +12,7 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- CSS -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=white_theme_v1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style_v2.css') }}">
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
     <link rel="shortcut icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
@@ -72,10 +72,30 @@
             <ul class="nav-links">
                 <li><a href="{{ url_for('index') }}">Home</a></li>
                 <li><a href="{{ url_for('about') }}">About Us</a></li>
-                <li><a href="{{ url_for('academics') }}">Academics</a></li>
-                <li><a href="{{ url_for('departments') }}">Departments</a></li>
-                <li><a href="{{ url_for('library') }}">Library</a></li>
-                <li><a href="{{ url_for('faculty') }}">Faculty</a></li>
+                <li class="dropdown">
+                    <a href="{{ url_for('academics') }}">Academics <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="{{ url_for('academics', sem='odd') }}"><i class="fas fa-calendar-alt"></i> Odd Semester Calendar</a></li>
+                        <li><a href="{{ url_for('academics', sem='even') }}"><i class="fas fa-calendar-check"></i> Even Semester Calendar</a></li>
+                        <li><a href="{{ url_for('public_timetable') }}"><i class="fas fa-clock"></i> Class Timetable</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="{{ url_for('departments') }}">Departments <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="{{ url_for('departments') }}">All Departments</a></li>
+                        <li><a href="{{ url_for('library') }}">Library</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="{{ url_for('faculty') }}">Faculty <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="{{ url_for('faculty') }}"><i class="fas fa-users"></i> All Faculty</a></li>
+                        <li><a href="{{ url_for('faculty', filter='hod') }}"><i class="fas fa-user-tie"></i> HODs</a></li>
+                        <li><a href="{{ url_for('principal_desk') }}"><i class="fas fa-user-graduate"></i> Principal Desk</a></li>
+                        <li><a href="{{ url_for('vice_principal_desk') }}"><i class="fas fa-chalkboard-teacher"></i> Vice-Principal Desk</a></li>
+                    </ul>
+                </li>
                 <li class="dropdown">
                     <a href="#">Governance & Committee <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i></a>
                     <ul class="dropdown-menu">
@@ -85,13 +105,19 @@
                         <li><a href="{{ url_for('governance_iic') }}">IIC</a></li>
                         <li><a href="{{ url_for('governance_iiit') }}">IIIT Cell</a></li>
                         <li><a href="{{ url_for('governance_nss') }}">NSS</a></li>
+                        <li><a href="{{ url_for('affiliations') }}">Affiliations & Approvals</a></li>
                         <hr style="margin: 5px 0; border: none; border-top: 1px solid rgba(255,255,255,0.05);">
                         <li><a href="{{ url_for('committees') }}" style="color: var(--accent) !important; font-weight: 700;">All Committees List</a></li>
                     </ul>
                 </li>
                 <li><a href="{{ url_for('admission') }}">Admission</a></li>
-                <li><a href="{{ url_for('news') }}">News</a></li>
-                <li><a href="{{ url_for('activities') }}">Activities</a></li>
+                <li class="dropdown">
+                    <a href="{{ url_for('activities') }}">Activities <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="{{ url_for('activities') }}">Campus Activities</a></li>
+                        <li><a href="{{ url_for('news') }}">News & Media Cuttings</a></li>
+                    </ul>
+                </li>
             </ul>
 
             <div class="nav-cta">

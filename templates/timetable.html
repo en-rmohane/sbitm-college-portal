@@ -1,0 +1,106 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<!-- Timetable Hero Section -->
+<section class="academics-hero animate-on-scroll" style="background: linear-gradient(rgba(0, 51, 102, 0.8), rgba(0, 51, 102, 0.8)), url('{{ url_for('static', filename='images/college_building.jpg') }}'); background-size: cover; background-position: center; padding: 80px 0; color: white; text-align: center;">
+    <div class="container">
+        <h1 style="color: white; margin-bottom: 20px;">Class Timetables</h1>
+        <p style="font-size: 1.25rem; opacity: 0.9; max-width: 800px; margin: 0 auto;">
+            Access scheduled classes and laboratory sessions for all departments.
+        </p>
+    </div>
+</section>
+
+<div class="container" style="padding: 60px 24px;">
+    <div style="display: grid; grid-template-columns: 300px 1fr; gap: 40px;">
+        <!-- Department Selector Sidebar -->
+        <div class="animate-on-scroll">
+            <h3 style="margin-bottom: 25px; font-size: 1.4rem; color: var(--primary); display: flex; align-items: center; gap: 12px;">
+                <i class="fas fa-filter text-accent"></i> Select Department
+            </h3>
+            
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                {% for dept in departments %}
+                <a href="{{ url_for('public_timetable', dept=dept.id) }}" 
+                   class="dept-tab {% if current_dept.id == dept.id %}active{% endif %}"
+                   style="padding: 15px 20px; border-radius: var(--radius-md); background: {% if current_dept.id == dept.id %}var(--primary){% else %}white{% endif %}; 
+                          color: {% if current_dept.id == dept.id %}white{% else %}var(--text-main){% endif %};
+                          border: 1px solid var(--border); box-shadow: var(--shadow-sm); transition: all 0.3s ease; display: flex; align-items: center; gap: 15px;">
+                    <i class="{{ dept.icon }} {% if current_dept.id == dept.id %}text-white{% else %}text-primary{% endif %}" style="width: 20px; text-align: center;"></i>
+                    <span style="font-weight: 600; font-size: 0.95rem;">{{ dept.name }}</span>
+                </a>
+                {% endfor %}
+            </div>
+
+            <div class="glass-card" style="margin-top: 40px; padding: 25px; background: var(--bg-off-white); border-radius: var(--radius-lg);">
+                <h4 style="color: var(--primary); margin-bottom: 15px;">Note for Students</h4>
+                <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+                    Timetables are updated every semester. In case of any discrepancies, please contact your respective HOD.
+                </p>
+            </div>
+        </div>
+
+        <!-- Timetable Display -->
+        <div class="animate-on-scroll">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                <h2 style="margin: 0;">
+                    <i class="{{ current_dept.icon }} text-accent" style="margin-right: 15px;"></i>
+                    {{ current_dept.name }}
+                </h2>
+                {% if current_image %}
+                <a href="{{ current_image if 'http' in current_image else url_for('serve_tmp_images', filename='timetable/' + current_image) }}" 
+                   target="_blank" class="btn btn-primary btn-sm">
+                    <i class="fas fa-expand" style="margin-right: 8px;"></i> Full Screen
+                </a>
+                {% endif %}
+            </div>
+
+            {% if current_image %}
+            <div class="timetable-viewer" style="background: white; border-radius: var(--radius-lg); padding: 10px; border: 1px solid var(--border); box-shadow: var(--shadow-md); position: relative;">
+                <div style="overflow: auto; max-width: 100%; border-radius: var(--radius-md);">
+                    <img src="{{ current_image if 'http' in current_image else url_for('serve_tmp_images', filename='timetable/' + current_image) }}" 
+                         alt="Timetable for {{ current_dept.name }}" 
+                         style="width: 100%; height: auto; display: block; min-width: 800px; border-radius: var(--radius-sm);">
+                </div>
+                
+                <div style="margin-top: 20px; padding: 15px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-size: 0.9rem; color: var(--text-muted);">
+                        <i class="fas fa-info-circle" style="margin-right: 6px;"></i> 
+                        Scroll horizontally if the image is too wide.
+                    </span>
+                    <a href="{{ current_image if 'http' in current_image else url_for('serve_tmp_images', filename='timetable/' + current_image) }}" 
+                       download="Timetable_{{ current_dept.id }}.jpg" class="btn btn-outline btn-sm">
+                        <i class="fas fa-download" style="margin-right: 8px;"></i> Download PDF / Image
+                    </a>
+                </div>
+            </div>
+            {% else %}
+            <div style="height: 400px; background: #f8fafc; border: 3px dashed #e2e8f0; border-radius: var(--radius-xl); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #94a3b8; text-align: center; padding: 40px;">
+                <i class="fas fa-clock fa-4x" style="margin-bottom: 20px; opacity: 0.5;"></i>
+                <h3>Timetable Not Available</h3>
+                <p>The timetable for this department has not been uploaded yet. Please check back later.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+    .dept-tab:hover {
+        transform: translateX(8px);
+        background: var(--bg-off-white);
+        border-color: var(--primary);
+    }
+    .dept-tab.active {
+        box-shadow: var(--shadow-lg);
+    }
+    .timetable-viewer img {
+        transition: transform 0.3s ease;
+    }
+    @media (max-width: 992px) {
+        div[style*="grid-template-columns: 300px 1fr"] {
+            grid-template-columns: 1fr !important;
+        }
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container section-padding">
+    <div class="animate-on-scroll fade-up text-center" style="margin-bottom: 60px;">
+        <h1 class="section-title">Affiliations & Approvals</h1>
+        <p style="max-width: 800px; margin: 0 auto; color: var(--text-muted); font-size: 1.1rem;">
+            Institutional transparency is our priority. Below are the official affiliation and approval documents from relevant statutory bodies.
+        </p>
+        <div style="width: 60px; height: 4px; background: var(--accent); margin: 25px auto;"></div>
+    </div>
+
+    {% if affiliations %}
+    <div class="grid-3" style="gap: 30px;">
+        {% for doc in affiliations %}
+        <div class="clean-card animate-on-scroll zoom-in" style="padding: 30px; border-top: 5px solid var(--primary); transition: var(--transition);">
+            <div style="font-size: 3rem; color: #ef4444; margin-bottom: 20px; text-align: center;">
+                <i class="fas fa-file-pdf"></i>
+            </div>
+            <h3 style="color: var(--primary); font-size: 1.2rem; margin-bottom: 25px; min-height: 3rem; text-align: center;">{{ doc.title }}</h3>
+            
+            <div style="display: flex; gap: 10px;">
+                <a href="{{ doc.filename if doc.filename.startswith('http') else url_for('static', filename='docs/affiliations/' + doc.filename) }}" 
+                   target="_blank" 
+                   class="btn btn-outline btn-sm" 
+                   style="flex: 1; border-radius: 6px;">
+                    <i class="fas fa-eye" style="margin-right: 8px;"></i> View
+                </a>
+                <a href="{{ doc.filename if doc.filename.startswith('http') else url_for('static', filename='docs/affiliations/' + doc.filename) }}" 
+                   download 
+                   class="btn btn-primary btn-sm" 
+                   style="flex: 1; border-radius: 6px;">
+                    <i class="fas fa-download" style="margin-right: 8px;"></i> Download
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="clean-card text-center animate-on-scroll fade-up" style="padding: 80px 40px; background: var(--bg-off-white);">
+        <i class="fas fa-folder-open" style="font-size: 4rem; color: #cbd5e1; margin-bottom: 30px;"></i>
+        <h3 style="color: var(--primary); margin-bottom: 10px;">No Documents Found</h3>
+        <p style="color: var(--text-muted);">Institutional documents are currently being updated. Please check back soon.</p>
+    </div>
+    {% endif %}
+
+    <!-- Statutory Links -->
+    <div class="animate-on-scroll fade-up" style="margin-top: 80px; padding: 40px; background: white; border-radius: var(--radius-lg); border: 1px solid var(--border-color);">
+        <h3 style="color: var(--primary); margin-bottom: 30px; text-align: center;">Quick Links to Statutory Bodies</h3>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; align-items: center;">
+            <a href="https://www.aicte-india.org/" target="_blank" style="text-align: center; color: var(--text-main); text-decoration: none;">
+                <img src="{{ url_for('static', filename='images/aicte_logo.jpg') }}" alt="AICTE" style="height: 60px; margin-bottom: 10px; display: block; margin-left: auto; margin-right: auto;">
+                <span style="font-size: 0.85rem; font-weight: 600;">AICTE India</span>
+            </a>
+            <a href="https://www.rgpv.ac.in/" target="_blank" style="text-align: center; color: var(--text-main); text-decoration: none;">
+                <img src="{{ url_for('static', filename='images/rgpv_logo.png') }}" alt="RGPV" style="height: 60px; margin-bottom: 10px; display: block; margin-left: auto; margin-right: auto;">
+                <span style="font-size: 0.85rem; font-weight: 600;">RGPV Bhopal</span>
+            </a>
+            <a href="https://www.mp.gov.in/" target="_blank" style="text-align: center; color: var(--text-main); text-decoration: none;">
+                <i class="fas fa-university" style="font-size: 3rem; height: 60px; color: var(--primary); display: flex; align-items: center; justify-content: center; margin-bottom: 10px;"></i>
+                <span style="font-size: 0.85rem; font-weight: 600;">DTE Madhya Pradesh</span>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

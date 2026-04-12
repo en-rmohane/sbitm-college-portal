@@ -39,16 +39,47 @@
             </ul>
         </div>
         <div class="clean-card" style="padding: 0; overflow: hidden; height: 400px; position: relative;">
+            {% if activities %}
+            <img src="{{ url_for('serve_tmp_images', filename='activities/' + activities[0].image) }}" alt="NSS Camp" style="width: 100%; height: 100%; object-fit: cover; opacity: 1;">
+            {% else %}
             <img src="{{ url_for('static', filename='images/college_building.jpg') }}" alt="NSS Camp" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.8;">
+            {% endif %}
             <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, var(--primary)); padding: 40px; color: white;">
                 <h3 style="color: white; margin: 0;">Unity & Discipline</h3>
-                <p style="font-size: 0.85rem; opacity: 0.8;">Yearly Special Camps in Rural Areas</p>
+                <p style="font-size: 0.85rem; opacity: 0.8;">
+                    {% if activities %}{{ activities[0].title }}{% else %}Yearly Special Camps in Rural Areas{% endif %}
+                </p>
             </div>
         </div>
     </div>
 
+    <!-- Activity Gallery -->
+    <div class="animate-on-scroll" style="margin-bottom: 60px;">
+        <div class="text-center" style="margin-bottom: 40px;">
+            <h2 style="font-size: 2rem; margin-bottom: 10px;">Activities in Action</h2>
+            <div style="width: 60px; height: 4px; background: var(--accent); margin: 0 auto; border-radius: 2px;"></div>
+        </div>
+
+        <div class="activity-gallery">
+            {% for item in activities %}
+            <div class="gallery-item">
+                <img src="{{ url_for('serve_tmp_images', filename='activities/' + item.image) }}" alt="{{ item.title }}">
+                <div class="gallery-overlay">
+                    <h4>{{ item.title }}</h4>
+                    <p>{{ item.description }}</p>
+                </div>
+            </div>
+            {% else %}
+            <div class="text-center" style="padding: 40px; color: var(--text-muted); grid-column: 1 / -1;">
+                <i class="fas fa-camera" style="font-size: 3rem; margin-bottom: 20px;"></i>
+                <p>No NSS activities uploaded yet.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
     <!-- NSS Leaders -->
-    <div class="clean-card animate-on-scroll" style="text-align: center; border-bottom: 5px solid var(--accent);">
+    <div class="clean-card animate-on-scroll" style="text-align: center; border-bottom: 5px solid var(--accent); margin-bottom: 40px;">
         <h3 style="margin-bottom: 30px;">Program Officers</h3>
         <div class="grid-2">
             <div>
@@ -62,4 +93,65 @@
         </div>
     </div>
 </div>
+
+<style>
+    .activity-gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 24px;
+    }
+
+    .gallery-item {
+        position: relative;
+        border-radius: 16px;
+        overflow: hidden;
+        height: 280px;
+        box-shadow: var(--shadow-md);
+        transition: transform 0.3s ease;
+    }
+
+    .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .gallery-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(transparent, rgba(0,0,0,0.8));
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 24px;
+        color: white;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .gallery-item:hover {
+        transform: translateY(-8px);
+    }
+
+    .gallery-item:hover img {
+        transform: scale(1.1);
+    }
+
+    .gallery-item:hover .gallery-overlay {
+        opacity: 1;
+    }
+
+    .gallery-overlay h4 {
+        color: white;
+        margin: 0;
+        font-size: 1.1rem;
+    }
+
+    .gallery-overlay p {
+        margin: 4px 0 0 0;
+        font-size: 0.85rem;
+        opacity: 0.9;
+    }
+</style>
 {% endblock %}

@@ -15,34 +15,88 @@
     <div class="academics-grid">
         <!-- Main Content: Schedule & Calendar -->
         <div class="animate-on-scroll">
-            <h2 style="margin-bottom: 30px; display: flex; align-items: center; gap: 15px;">
-                <i class="fas fa-calendar-alt text-primary"></i> Academic Calendar 2024-25
+            <h2 style="margin-bottom: 25px; display: flex; align-items: center; gap: 15px;">
+                <i class="fas fa-calendar-alt text-primary"></i> Academic Calendar
             </h2>
 
-            <div style="overflow-x: auto; border-radius: 8px; box-shadow: var(--shadow-md);">
-                <table class="academic-calendar-table">
-                    <thead>
-                        <tr>
-                            <th>Activity / Event</th>
-                            <th>Date</th>
-                            <th>Status / Category</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for event in academics.calendar %}
-                        <tr>
-                            <td><strong>{{ event.activity }}</strong></td>
-                            <td>{{ event.date }}</td>
-                            <td><span class="event-badge {{ event.badge_class }}">{{ event.category }}</span></td>
-                        </tr>
-                        {% else %}
-                        <tr>
-                            <td colspan="3" style="text-align: center; padding: 20px; color: var(--text-muted);">No
-                                upcoming events scheduled.</td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
+            <!-- Tab Switcher -->
+            <div class="calendar-tabs" style="display: flex; gap: 10px; margin-bottom: 30px; border-bottom: 1px solid var(--border); padding-bottom: 15px;">
+                <button class="tab-btn {% if active_sem == 'odd' %}active{% endif %}" onclick="switchTab('odd')" id="btn-odd">
+                    <i class="fas fa-moon" style="margin-right: 8px;"></i> Odd Semester
+                </button>
+                <button class="tab-btn {% if active_sem == 'even' %}active{% endif %}" onclick="switchTab('even')" id="btn-even">
+                    <i class="fas fa-sun" style="margin-right: 8px;"></i> Even Semester
+                </button>
+            </div>
+
+            <!-- Odd Sem Calendar -->
+            <div id="tab-odd" class="calendar-tab-content {% if active_sem == 'odd' %}active{% endif %}">
+                <div style="overflow-x: auto; border-radius: 8px; box-shadow: var(--shadow-md);">
+                    <table class="academic-calendar-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 30%;">Activity / Particular</th>
+                                <th>Final Year (VIII)</th>
+                                <th>Third Year (VI)</th>
+                                <th>2nd/1st Year (IV & II)</th>
+                                <th>Category</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for event in academics.calendar_odd %}
+                            <tr>
+                                <td><strong>{{ event.activity }}</strong></td>
+                                <td style="font-size: 0.85rem;">{{ event.date_final }}</td>
+                                <td style="font-size: 0.85rem;">{{ event.date_third }}</td>
+                                <td style="font-size: 0.85rem;">{{ event.date_second }}</td>
+                                <td><span class="event-badge {{ event.badge_class or 'badge-other' }}">{{ event.category }}</span></td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="5" style="text-align: center; padding: 40px; color: var(--text-muted);">
+                                    <i class="fas fa-hourglass-start fa-2x" style="display: block; margin-bottom: 15px; opacity: 0.5;"></i>
+                                    Odd Semester (July - Dec) schedule will be updated soon.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Even Sem Calendar -->
+            <div id="tab-even" class="calendar-tab-content {% if active_sem == 'even' %}active{% endif %}">
+                <div style="overflow-x: auto; border-radius: 8px; box-shadow: var(--shadow-md);">
+                    <table class="academic-calendar-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 30%;">Activity / Particular</th>
+                                <th>Final Year (VIII)</th>
+                                <th>Third Year (VI)</th>
+                                <th>2nd/1st Year (IV & II)</th>
+                                <th>Category</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for event in academics.calendar_even %}
+                            <tr>
+                                <td><strong>{{ event.activity }}</strong></td>
+                                <td style="font-size: 0.85rem;">{{ event.date_final }}</td>
+                                <td style="font-size: 0.85rem;">{{ event.date_third }}</td>
+                                <td style="font-size: 0.85rem;">{{ event.date_second }}</td>
+                                <td><span class="event-badge {{ event.badge_class or 'badge-other' }}">{{ event.category }}</span></td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="5" style="text-align: center; padding: 40px; color: var(--text-muted);">
+                                    <i class="fas fa-hourglass-start fa-2x" style="display: block; margin-bottom: 15px; opacity: 0.5;"></i>
+                                    Even Semester (Jan - June) schedule is under preparation.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
             <div style="margin-top: 50px;">
@@ -60,10 +114,10 @@
                         <h3>Syllabus</h3>
                         <p style="color: var(--text-muted); font-size: 0.9rem;">Course Scheme & Details</p>
                     </a>
-                    <a href="#" class="resource-card">
+                    <a href="{{ url_for('public_timetable') }}" class="resource-card">
                         <i class="fas fa-clock resource-icon"></i>
                         <h3>Time Table</h3>
-                        <p style="color: var(--text-muted); font-size: 0.9rem;">Current Batch Schedule</p>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Class & Lab Schedule</p>
                     </a>
                 </div>
             </div>
@@ -98,4 +152,60 @@
         </div>
     </div>
 </div>
+<style>
+    .tab-btn {
+        padding: 12px 24px;
+        border: none;
+        background: transparent;
+        color: var(--text-muted);
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+    }
+    .tab-btn:hover {
+        background: var(--bg-off-white);
+        color: var(--primary);
+    }
+    .tab-btn.active {
+        background: var(--primary);
+        color: white;
+    }
+    .calendar-tab-content {
+        display: none;
+    }
+    .calendar-tab-content.active {
+        display: block;
+        animation: fadeIn 0.4s ease;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+<script>
+    function switchTab(sem) {
+        // Hide all contents
+        document.querySelectorAll('.calendar-tab-content').forEach(tab => {
+            tab.classList.remove('active');
+        });
+        
+        // Deactivate all buttons
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        
+        // Show selected
+        document.getElementById('tab-' + sem).classList.add('active');
+        document.getElementById('btn-' + sem).classList.add('active');
+        
+        // Update URL without reload to persist state
+        const url = new URL(window.location);
+        url.searchParams.set('sem', sem);
+        window.history.pushState({}, '', url);
+    }
+</script>
 {% endblock %}

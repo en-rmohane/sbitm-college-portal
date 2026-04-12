@@ -22,5 +22,37 @@
         "description": "",
         "date": "2025-02-20",
         "image": "DSC_7257.JPG"
+    },
+    {
+        "id": "f718991a-e379-4ce0-9fa1-9480ddfed305",
+        "title": "Field Team Formation Activity",
+        "category": "nss",
+        "description": "NSS unit showing unity and discipline through field formation.",
+        "date": "2025-10-31",
+        "image": "group_activity.jpg"
+    },
+    {
+        "id": "299ad5b7-4fba-42e3-9be5-ca47fcef4a4f",
+        "title": "Plantation Drive",
+        "category": "nss",
+        "description": "Building a GREENER Tomorrow with our plantation initiative.",
+        "date": "2026-04-12",
+        "image": "plantation_drive.jpg"
+    },
+    {
+        "id": "bc537dad-a122-45ed-b544-37c2d3dd3cf7",
+        "title": "Yoga & Meditation Session",
+        "category": "nss",
+        "description": "Promoting mental and physical wellbeing among students.",
+        "date": "2025-06-20",
+        "image": "yoga_session.jpg"
+    },
+    {
+        "id": "a5eb0bba-c192-4034-9436-e56fe795bfa1",
+        "title": "NSS Day Celebrations",
+        "category": "nss",
+        "description": "Commemorating social service on NSS Day.",
+        "date": "2025-09-24",
+        "image": "nss_day_poster.jpg"
     }
 ]

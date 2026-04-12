@@ -2,88 +2,560 @@
 
 {% block content %}
 <div class="container section-padding">
-    <div class="text-center" style="margin-bottom: 60px;">
-        <h1 class="section-title">About SBITM</h1>
-        <p style="color: var(--text-muted); max-width: 800px; margin: 0 auto;">
-            Established with a vision to bring world-class technical education to Betul.
-        </p>
-    </div>
-
-    <!-- Vision & Mission -->
-    <div class="grid-2" style="margin-bottom: 60px;">
-        <div class="clean-card animate-on-scroll fade-right"
-            style="padding: 30px; border-left: 5px solid var(--primary);">
-            <h3 style="color: var(--primary); margin-bottom: 15px;"><i class="fas fa-eye"></i> Our Vision</h3>
-            <p style="color: var(--text-main); line-height: 1.7;">
-                Unleashing the true potential of the youth and building them into Object Oriented, Technically skillful
-                and successful individuals with commitment to outreach in rural sector and becomes a renowned institute
-                for excellence in professional education.
-            </p>
+    <div class="about-layout">
+        
+        <!-- Left Navigation Sidebar -->
+        <div class="about-sidebar animate-on-scroll fade-right">
+            <button class="about-tab active" onclick="switchTab('overview')">SBITM GROUP</button>
+            <button class="about-tab" onclick="switchTab('vision')">VISION & MISSION</button>
+            <button class="about-tab" onclick="switchTab('leaders')">OUR LEADERS</button>
+            <button class="about-tab" onclick="switchTab('advisory')">ADVISORY BOARD</button>
+            <button class="about-tab" onclick="switchTab('facilities')">CAMPUS FACILITIES</button>
         </div>
-        <div class="clean-card animate-on-scroll fade-left"
-            style="padding: 30px; border-left: 5px solid var(--accent);">
-            <h3 style="color: var(--accent); margin-bottom: 15px;"><i class="fas fa-bullseye"></i> Our Mission</h3>
-            <ul style="color: var(--text-main); padding-left: 20px; line-height: 1.7;">
-                <li style="margin-bottom: 8px;">•To impart affordable and quality education in order to meet the future
-                    upcoming challenges and achieve excellence in teaching-learning process..</li>
-                <li style="margin-bottom: 8px;">•To create a authentic academic ambience that drives innovation and
-                    nurtures Re-search Oriented Scholars.</li>
-                <li style="margin-bottom: 8px;">•Foster industry linkages for better employability.</li>
-            </ul>
-        </div>
-    </div>
 
-    <!-- Executive Summary -->
-    <div class="clean-card animate-on-scroll zoom-in"
-        style="padding: 40px; margin-bottom: 60px; background: var(--bg-light); border-left: 5px solid var(--primary);">
-        <h2 style="color: var(--primary); margin-bottom: 25px;">Institute Executive Summary</h2>
-        <p style="color: var(--text-main); line-height: 1.8; margin-bottom: 20px; font-size: 1.05rem;">
-            Shri Balaji Institute of Technology and Management, Betul (M.P.) was established in the year 2009. Since its inception, it has been imparting quality technical education under the aegis of <strong>"Gaurav Shikhar Shiksha Evam Samaj Kalyan Seva Samiti Betul"</strong>, founded by a group of engineers and professionals with over 25 years of experience in teaching and industry.
-        </p>
-        <p style="color: var(--text-main); line-height: 1.8; margin-bottom: 20px;">
-            Situated on NH-47 between Nagpur and Bhopal, SBITM is a private (self-finance) institution approved by <strong>AICTE</strong> New Delhi and the Directorate of Technical Education (DTE) MP. It is affiliated to <strong>Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV)</strong>, Bhopal. The institute offers five undergraduate programs: Computer Science & Engineering, Electrical & Electronics Engineering, Artificial Intelligence & Data Science, Mechanical Engineering, and Civil Engineering, along with Diploma programs in Civil and Mechanical Engineering.
-        </p>
-        <p style="color: var(--text-main); line-height: 1.8; margin-bottom: 20px;">
-            Recognized for excellence in teaching, sports, and cultural arenas, SBITM provides students with first-rate infrastructure, including modern lecture halls, advanced laboratories, computer centers, and a comprehensive library. Our motto encompasses student welfare, academic growth, and overall personality development to meet global corporate requirements.
-        </p>
-    </div>
+        <!-- Right Content Area -->
+        <div class="about-content-area animate-on-scroll fade-left">
+            
+            <!-- Panel 1: SBITM Group Overview -->
+            <div id="panel-overview" class="about-panel active">
+                <h1 class="panel-title">SBITM Group</h1>
+                <p class="panel-text">
+                    Shri Balaji Institute of Technology and Management, Betul (M.P.) was established in the year 2009. Since its inception, it has been imparting quality technical education under the aegis of <strong>"Gaurav Shikhar Shiksha Evam Samaj Kalyan Seva Samiti Betul"</strong>, founded by a group of engineers and professionals with over 25 years of experience in teaching and industry.
+                </p>
+                <p class="panel-text">
+                    Situated on NH-47 between Nagpur and Bhopal, SBITM is a private (self-finance) institution approved by <strong>AICTE</strong> New Delhi and the Directorate of Technical Education (DTE) MP. It is affiliated to <strong>Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV)</strong>, Bhopal. The institute offers five undergraduate programs: Computer Science & Engineering, Electrical & Electronics Engineering, Artificial Intelligence & Data Science, Mechanical Engineering, and Civil Engineering, along with Diploma programs in Civil and Mechanical Engineering.
+                </p>
+                <br>
+                <a href="{{ url_for('admission') }}" class="btn-sagar-orange">Explore <i class="fas fa-arrow-right"></i></a>
+            </div>
 
-    <!-- Leadership - Standard Grid -->
-    <div>
-        <h2 class="section-title text-center" style="margin-bottom: 40px;">Leadership Team</h2>
-        <div class="grid-2">
-            {% for leader in leadership %}
-            <div class="clean-card animate-on-scroll fade-up"
-                style="padding: 30px; display: flex; align-items: start; gap: 20px;">
-                <div
-                    style="width: 100px; height: 100px; flex-shrink: 0; overflow: hidden; border-radius: 50%; border: 3px solid var(--bg-off-white);">
-                    {% if leader.image %}
-                    {% if leader.image.startswith('http') %}
-                    <img src="{{ leader.image }}" style="width: 100%; height: 100%; object-fit: cover;"
-                        alt="{{ leader.name }}">
-                    {% elif 'director' in leader.image.lower() %}
-                    <img src="{{ url_for('static', filename='images/' + leader.image) }}"
-                        style="width: 100%; height: 100%; object-fit: cover;" alt="{{ leader.name }}">
-                    {% else %}
-                    <img src="{{ url_for('static', filename='images/faculty/' + leader.image) }}"
-                        style="width: 100%; height: 100%; object-fit: cover;" alt="{{ leader.name }}">
-                    {% endif %}
-                    {% else %}
-                    <img src="{{ url_for('static', filename='images/sbitm_logo.png') }}"
-                        style="width: 100%; height: 100%; object-fit: contain;" alt="Logo">
-                    {% endif %}
+            <!-- Panel 2: Vision & Mission -->
+            <!-- Panel 2: Vision & Mission -->
+            <div id="panel-vision" class="about-panel">
+                <div class="vm-banner">
+                    <h1 style="color: white; font-size: 3rem; margin: 0; font-weight: 600; text-transform: uppercase;">Vision & Mission</h1>
                 </div>
-                <div>
-                    <h4 style="color: var(--primary); margin-bottom: 5px;">{{ leader.name }}</h4>
-                    <p style="color: var(--accent); font-size: 0.9rem; margin-bottom: 10px; font-weight: 600;">{{
-                        leader.role }}</p>
-                    <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; font-style: italic;">
-                        "{{ leader.message }}"
-                    </p>
+                
+                <div class="vm-cards-grid">
+                    <div class="vm-card">
+                        <h3 class="vm-card-title">Objective</h3>
+                        <p class="panel-text" style="font-size: 1rem;">To become a One-stop Solution for students in order to build their successful career by providing a world-class educational ecosystem at SBITM.</p>
+                    </div>
+                    
+                    <div class="vm-card">
+                        <h3 class="vm-card-title">Vision</h3>
+                        <p class="panel-text" style="font-size: 1rem;">Unleashing the true potential of the youth and building them into Object Oriented, Technically skillful and successful individuals with commitment to outreach in rural sector and becomes a renowned institute for excellence in professional education.</p>
+                    </div>
+                </div>
+                
+                <div class="vm-card" style="margin-top: 30px;">
+                    <h3 class="vm-card-title">Mission</h3>
+                    <ul class="mission-list">
+                        <li><i class="fas fa-bullseye" style="color: var(--accent);"></i> To impart affordable and quality education in order to meet the future upcoming challenges and achieve excellence in teaching-learning process.</li>
+                        <li><i class="fas fa-bullseye" style="color: var(--accent);"></i> To create a authentic academic ambience that drives innovation and nurtures Research Oriented Scholars.</li>
+                        <li><i class="fas fa-bullseye" style="color: var(--accent);"></i> Foster industry linkages for better employability and to enable continuous development of teachers.</li>
+                    </ul>
+                </div>
+
+                <div class="why-choose-section">
+                    <h2 class="why-choose-title">WHY CHOOSE SBITM COLLEGES?</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <i class="fas fa-city feature-icon"></i>
+                            <h4 class="feature-title">WE STAND</h4>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-lightbulb feature-icon"></i>
+                            <h4 class="feature-title">WE UNDERSTAND</h4>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-hands-holding-child feature-icon"></i>
+                            <h4 class="feature-title">WE CARE</h4>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-cogs feature-icon"></i>
+                            <h4 class="feature-title">WE EXECUTE</h4>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-user-tie feature-icon"></i>
+                            <h4 class="feature-title">WE GROOM</h4>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-award feature-icon"></i>
+                            <h4 class="feature-title">WE VALUE</h4>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-network-wired feature-icon"></i>
+                            <h4 class="feature-title">WE BUILD</h4>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-heart feature-icon"></i>
+                            <h4 class="feature-title">WE INFUSE</h4>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-recycle feature-icon"></i>
+                            <h4 class="feature-title">WE IMPROVISE</h4>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-flag-checkered feature-icon"></i>
+                            <h4 class="feature-title">WE EXCEL</h4>
+                        </div>
+                    </div>
                 </div>
             </div>
-            {% endfor %}
+
+            <!-- Panel 3: Our Leaders -->
+            <div id="panel-leaders" class="about-panel">
+                <h1 class="panel-title">Our Leaders</h1>
+                <p class="panel-text" style="margin-bottom: 30px;">Meet the dedicated team of visionaries and professionals guiding SBITM towards academic excellence.</p>
+                
+                <div class="leaders-grid">
+                    {% for leader in leadership %}
+                    <div class="leader-card">
+                        <div class="leader-img-wrapper">
+                            {% if leader.image %}
+                                {% if leader.image.startswith('http') %}
+                                <img src="{{ leader.image }}" alt="{{ leader.name }}">
+                                {% elif 'director' in leader.image.lower() %}
+                                <img src="{{ url_for('static', filename='images/' + leader.image) }}" alt="{{ leader.name }}">
+                                {% else %}
+                                <img src="{{ url_for('static', filename='images/faculty/' + leader.image) }}" alt="{{ leader.name }}">
+                                {% endif %}
+                            {% else %}
+                            <div class="leader-placeholder">
+                                <i class="fas fa-user-tie fa-3x"></i>
+                            </div>
+                            {% endif %}
+                        </div>
+                        <div class="leader-info">
+                            <h4>{{ leader.name }}</h4>
+                            <span class="leader-role">{{ leader.role }}</span>
+                            <p class="leader-quote">"{{ leader.message }}"</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Panel 4: Advisory Board -->
+            <div id="panel-advisory" class="about-panel">
+                <h1 class="panel-title">Advisory Board</h1>
+                <p class="panel-text">The SBITM Advisory Board consists of eminent academicians and industry stalwarts who provide strategic direction to our syllabus and structural development, ensuring that our students remain highly competitive in the real world.</p>
+                
+                <br>
+                <div style="background: var(--bg-off-white); padding: 30px; border-left: 4px solid var(--accent);">
+                    <h3 style="color: var(--primary); margin-bottom: 10px;">Looking for comprehensive committees?</h3>
+                    <p style="margin-bottom: 20px;">Detailed structures of all institutional governance and active committees are fully documented.</p>
+                    <a href="{{ url_for('committees') }}" class="btn btn-outline" style="border-color: var(--accent); color: var(--accent);">View All Committees</a>
+                </div>
+            </div>
+
+            <!-- Panel 5: Campus Facilities -->
+            <div id="panel-facilities" class="about-panel">
+                <h1 class="panel-title">Campus Facilities</h1>
+                <p class="panel-text">Recognized for excellence in teaching, sports, and cultural arenas, SBITM provides students with first-rate infrastructure, including modern lecture halls, advanced laboratories, computer centers, and a comprehensive library. Our motto encompasses student welfare, academic growth, and overall personality development.</p>
+                
+                <div class="grid-2" style="margin-top: 30px; gap: 20px;">
+                    <div style="background: var(--bg-light); padding: 20px; border-radius: 8px;">
+                        <h4 style="color: var(--primary);"><i class="fas fa-book-open"></i> Central Library</h4>
+                        <p style="font-size: 0.95rem;">Extensive collection of books, journals, and digital resources.</p>
+                    </div>
+                    <div style="background: var(--bg-light); padding: 20px; border-radius: 8px;">
+                        <h4 style="color: var(--primary);"><i class="fas fa-microscope"></i> Advanced Labs</h4>
+                        <p style="font-size: 0.95rem;">State-of-the-art equipments for hands-on technical practices.</p>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </div>
 </div>
+
+<style>
+    /* Sagar Group Reference Styles */
+    .about-layout {
+        display: flex;
+        gap: 60px;
+        align-items: flex-start;
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+    
+    .about-sidebar {
+        width: 250px;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .about-tab {
+        display: block;
+        width: 100%;
+        text-align: left;
+        background: none;
+        border: none;
+        padding: 18px 5px;
+        font-size: 0.95rem;
+        font-family: 'Inter', sans-serif;
+        color: #1e293b;
+        cursor: pointer;
+        border-bottom: 1px solid #e2e8f0;
+        transition: all 0.3s;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        position: relative;
+    }
+    
+    .about-tab:last-child {
+        border-bottom: 1px solid #e2e8f0; /* Maintain uniform bottom lines like reference */
+    }
+    
+    .about-tab:hover {
+        color: #ff5722; /* Sagar reference orange */
+    }
+    
+    .about-tab.active {
+        color: #ff5722; /* Sagar reference orange */
+    }
+    
+    /* Indicator Line (Hover/Active logic) */
+    .about-tab::before {
+        content: '';
+        position: absolute;
+        left: -15px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 3px;
+        height: 0;
+        background: #ff5722;
+        transition: 0.3s;
+    }
+    
+    .about-tab.active::before {
+        height: 20px;
+    }
+    
+    .about-content-area {
+        flex-grow: 1;
+        min-height: 500px;
+    }
+    
+    .about-panel {
+        display: none;
+        animation: fadePanelIn 0.5s ease;
+    }
+    
+    .about-panel.active {
+        display: block;
+    }
+    
+    .panel-title {
+        color: #ff5722; /* Sagar reference orange */
+        font-size: 3rem;
+        font-weight: 400; /* Cleaner look */
+        margin-bottom: 25px;
+        letter-spacing: -0.5px;
+    }
+    
+    .panel-text {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: #334155;
+        margin-bottom: 20px;
+    }
+    
+    .btn-sagar-orange {
+        background: linear-gradient(135deg, #ff6b35 0%, #ff5722 100%);
+        color: white;
+        padding: 12px 30px;
+        border-radius: 4px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        transition: box-shadow 0.3s;
+        border: none;
+        box-shadow: 0 4px 15px rgba(255, 87, 34, 0.3);
+    }
+    
+    .btn-sagar-orange:hover {
+        box-shadow: 0 6px 20px rgba(255, 87, 34, 0.5);
+        color: white;
+    }
+    
+    .vm-banner {
+        background: linear-gradient(135deg, rgba(255,107,53,0.9) 0%, rgba(220,38,38,0.9) 100%), url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=2070&auto=format&fit=crop');
+        background-size: cover;
+        background-position: center;
+        padding: 60px 40px;
+        border-radius: 8px;
+        margin-bottom: 40px;
+        text-align: right;
+        border-right: 5px solid #2e1065;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    
+    .vm-cards-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+    
+    .vm-card {
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 8px;
+        border: 1px solid #e1e8ed;
+        border-left: 4px solid #ff5722; /* Signature orange left-border */
+        box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .vm-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+    
+    .vm-card-title {
+        color: #ff5722;
+        font-size: 1.8rem;
+        font-weight: 500;
+        margin-bottom: 15px;
+    }
+    
+    .mission-list {
+        padding-left: 0;
+        list-style: none;
+        color: #334155;
+        line-height: 1.8;
+        font-size: 1.05rem;
+    }
+    
+    .mission-list li {
+        margin-bottom: 15px;
+        display: flex;
+        gap: 15px;
+        align-items: flex-start;
+    }
+    
+    .mission-list li i {
+        margin-top: 5px;
+    }
+
+    /* WHY CHOOSE SECTION */
+    .why-choose-section {
+        margin-top: 60px;
+        text-align: center;
+    }
+    
+    .why-choose-title {
+        color: #6d28d9; /* Deep purple matching reference */
+        font-size: 2.2rem;
+        margin-bottom: 40px;
+        text-transform: uppercase;
+        position: relative;
+        display: inline-block;
+    }
+    
+    .why-choose-title::after {
+        content: '';
+        position: absolute;
+        bottom: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 3px;
+        background: #ff5722;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 20px;
+        margin-top: 40px;
+    }
+    
+    .feature-card {
+        background: #fff;
+        border: 1px solid #f1f5f9;
+        border-radius: 10px;
+        padding: 30px 15px;
+        text-align: center;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 180px;
+        cursor: pointer;
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 30px rgba(255,87,34,0.15);
+        border-color: #ff5722;
+    }
+    
+    .feature-icon {
+        font-size: 3rem;
+        color: #ff5722; /* Vibrant orange outline icon */
+        margin-bottom: 20px;
+        transition: transform 0.3s ease;
+    }
+    
+    .feature-card:hover .feature-icon {
+        transform: scale(1.1);
+    }
+    
+    .feature-title {
+        color: #0f172a;
+        font-size: 1.05rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        margin: 0;
+    }
+    
+    .leaders-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .leader-card {
+        display: flex;
+        gap: 25px;
+        background: #fff;
+        padding: 25px;
+        border-radius: 8px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        border: 1px solid #f1f5f9;
+        align-items: flex-start;
+    }
+    
+    .leader-img-wrapper {
+        width: 110px;
+        height: 110px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 3px solid #e2e8f0;
+    }
+    
+    .leader-img-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .leader-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f8fafc;
+        color: #94a3b8;
+    }
+    
+    .leader-info h4 {
+        color: var(--primary);
+        margin-bottom: 5px;
+        font-size: 1.25rem;
+    }
+    
+    .leader-role {
+        display: inline-block;
+        color: #ff5722;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .leader-quote {
+        font-style: italic;
+        color: #64748b;
+        line-height: 1.6;
+    }
+    
+    @keyframes fadePanelIn {
+        from { opacity: 0; transform: translateX(20px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+    
+    /* Responsive Adjustments */
+    @media (max-width: 991px) {
+        .about-layout {
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .about-sidebar {
+            width: 100%;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 20px;
+        }
+        
+        .vm-cards-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .why-choose-title {
+            font-size: 1.6rem;
+        }
+        
+        .about-tab {
+            width: auto;
+            border-bottom: none;
+            background: #f8fafc;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+        }
+        
+        .about-tab:last-child {
+            border-bottom: none;
+        }
+        
+        .about-tab::before {
+            display: none;
+        }
+        
+        .about-tab.active {
+            background: rgba(255, 87, 34, 0.1);
+        }
+    }
+    
+    @media (max-width: 600px) {
+        .leader-card {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+    }
+</style>
+
+<script>
+    function switchTab(tabId) {
+        // Remove active class from all tabs
+        document.querySelectorAll('.about-tab').forEach(t => t.classList.remove('active'));
+        // Hide all panels
+        document.querySelectorAll('.about-panel').forEach(p => p.classList.remove('active'));
+        
+        // Find clicked tab via its onclick attribute matching tabId (robust approach)
+        const activeBtn = Array.from(document.querySelectorAll('.about-tab')).find(btn => btn.getAttribute('onclick').includes(tabId));
+        if (activeBtn) activeBtn.classList.add('active');
+        
+        // Find and show corresponding panel
+        const activePanel = document.getElementById('panel-' + tabId);
+        if (activePanel) activePanel.classList.add('active');
+    }
+</script>
 {% endblock %}

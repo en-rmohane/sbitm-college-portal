@@ -103,6 +103,14 @@
                     <input type="text" name="package" class="premium-input" placeholder="e.g. 12 LPA" required>
                 </div>
                 <div class="form-group">
+                    <label class="premium-label">Branch</label>
+                    <input type="text" name="branch" class="premium-input" placeholder="e.g. CSE" required>
+                </div>
+                <div class="form-group">
+                    <label class="premium-label">Batch</label>
+                    <input type="text" name="batch" class="premium-input" placeholder="e.g. 2026" required>
+                </div>
+                <div class="form-group">
                     <label class="premium-label">Student Photo</label>
                     <input type="file" name="image" class="premium-input" style="padding: 10px;">
                 </div>
@@ -127,6 +135,7 @@
                 <tr>
                     <th>Student</th>
                     <th>Destination</th>
+                    <th>Branch / Batch</th>
                     <th>Package</th>
                     <th style="text-align: right;">Actions</th>
                 </tr>
@@ -149,12 +158,21 @@
                     </td>
                     <td style="font-weight: 600;">{{ story.company }}</td>
                     <td>
+                        <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">
+                            {{ story.branch }} | {{ story.batch }}
+                        </div>
+                    </td>
+                    <td>
                         <span
                             style="background: #ecfdf5; color: var(--success); padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 0.8rem;">
                             {{ story.package }}
                         </span>
                     </td>
-                    <td style="text-align: right;">
+                    <td style="text-align: right; display: flex; gap: 8px; justify-content: flex-end;">
+                        <a href="{{ url_for('edit_story', id=story.id) }}" class="icon-btn edit-btn"
+                            title="Edit Story">
+                            <i class="fas fa-edit"></i>
+                        </a>
                         <a href="{{ url_for('delete_story', id=story.id) }}" class="icon-btn delete-btn"
                             title="Remove Story"
                             onclick="return confirm('Are you sure you want to delete this story?')">
@@ -260,6 +278,16 @@
         justify-content: center;
         text-decoration: none;
         transition: all 0.2s;
+    }
+
+    .edit-btn {
+        background: #e0f2fe;
+        color: var(--secondary);
+    }
+
+    .edit-btn:hover {
+        background: var(--secondary);
+        color: white;
     }
 
     .delete-btn {

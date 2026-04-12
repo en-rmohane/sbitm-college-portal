@@ -1,73 +1,575 @@
 {
-    "calendar": [
+    "notices": [
         {
-            "id": "c1",
-            "activity": "Odd Semester Commencement",
-            "date": "July 15, 2024",
+            "id": "n1",
+            "title": "Academic Calendar 2026 Released",
+            "date": "April 12, 2026",
+            "content": "The comprehensive academic calendar for January - June 2026 semester has been released. Please refer to the table for batch-specific dates."
+        },
+        {
+            "id": "n2",
+            "title": "Annual Function 2026",
+            "date": "Feb 10, 2026",
+            "content": "Prepare for the Annual Day Function scheduled for February 27th, 2026."
+        }
+    ],
+    "calendar_odd": [
+        {
+            "id": "o1",
+            "activity": "Duration of Semester",
+            "date_final": "July \u2013 December 2025",
+            "date_third": "August \u2013 January 2026",
+            "date_second": "August \u2013 January 2026",
             "category": "Academic",
             "badge_class": "badge-other"
         },
         {
-            "id": "c2",
-            "activity": "First Sessional Examination (MST-1)",
-            "date": "Sept 20 - 25, 2024",
-            "category": "Examination",
-            "badge_class": "badge-exam"
+            "id": "o2",
+            "activity": "Commencement of Classes",
+            "date_final": "21-07-2025  (Monday)",
+            "date_third": "20-08-2025 (Wednesday)",
+            "date_second": "02-09-2025 (Tuesday)",
+            "category": "Academic",
+            "badge_class": "badge-other"
         },
         {
-            "id": "c3",
-            "activity": "Annual Tech Fest 'Aarohan'",
-            "date": "Oct 12 - 14, 2024",
-            "category": "Cultural",
+            "id": "o3",
+            "activity": "Nasha Mukti Abhiyan/SIP for I Sem",
+            "date_final": "23-07-2025 (Wednesday)",
+            "date_third": "-",
+            "date_second": "02nd Sep 2025 (SIP for 21 Days)",
+            "category": "Activity",
             "badge_class": "badge-event"
         },
         {
-            "id": "c4",
-            "activity": "Second Sessional Examination (MST-2)",
-            "date": "Nov 15 - 20, 2024",
+            "id": "o4",
+            "activity": "Departmental News Letter Launching",
+            "date_final": "23-07-2025 (Wednesday)",
+            "date_third": "01-09-2025 (Monday)",
+            "date_second": "01-09-2025 (Monday)",
+            "category": "Academic",
+            "badge_class": "badge-other"
+        },
+        {
+            "id": "o5",
+            "activity": "Finite Earth Day by NSS",
+            "date_final": "24-07-2025 (Thursday)",
+            "date_third": "-",
+            "date_second": "-",
+            "category": "Holiday",
+            "badge_class": "badge-holiday"
+        },
+        {
+            "id": "o6",
+            "activity": "Independence Day",
+            "date_final": "15-08-2025(Friday)",
+            "date_third": "15-08-2025(Friday)",
+            "date_second": "15-08-2025(Friday)",
+            "category": "Holiday",
+            "badge_class": "badge-holiday"
+        },
+        {
+            "id": "o7",
+            "activity": "Indoor Sports Activity",
+            "date_final": "20-08-2025 (Wednesday)",
+            "date_third": "20-08-2025 (Wednesday)",
+            "date_second": "20-08-2025 (Wednesday)",
+            "category": "Activity",
+            "badge_class": "badge-event"
+        },
+        {
+            "id": "o8",
+            "activity": "Ganesh Festival",
+            "date_final": "27st Aug-29th Aug 2025 (Wednesday to Friday)",
+            "date_third": "27st Aug-29th Aug 2025 (Wednesday to Friday)",
+            "date_second": "27st Aug-29th Aug 2025 (Wednesday to Friday)",
+            "category": "Holiday",
+            "badge_class": "badge-holiday"
+        },
+        {
+            "id": "o9",
+            "activity": "Nukkad Natak on Teachers Day by NSS",
+            "date_final": "05th September 2023 (Friday)",
+            "date_third": "05th September 2023 (Friday)",
+            "date_second": "05th September 2023 (Friday)",
+            "category": "Activity",
+            "badge_class": "badge-event"
+        },
+        {
+            "id": "o10",
+            "activity": "Sessional/Mid Semester Test I",
+            "date_final": "8th to 12th September 2025 (Monday to Friday)",
+            "date_third": "13th-17th October 2025 (Monday to Friday)",
+            "date_second": "13th-17th October 2025/ 27th-31st October 2025",
             "category": "Examination",
             "badge_class": "badge-exam"
         },
         {
-            "id": "c5",
-            "activity": "End Semester Theory Exams (RGPV)",
-            "date": "Dec 05, 2024 Onwards",
-            "category": "Final Exam",
+            "id": "o11",
+            "activity": "TGS Meeting -1",
+            "date_final": "12th September 2025 (Friday)",
+            "date_third": "29th September 2025 (Monday)",
+            "date_second": "29th September 2025 (Monday)",
+            "category": "Event",
+            "badge_class": "badge-event"
+        },
+        {
+            "id": "o12",
+            "activity": "Departmental Activity on Engineers Day",
+            "date_final": "15th September 2025 (Friday)",
+            "date_third": "15th September 2025 (Friday)",
+            "date_second": "15th September 2025 (Friday)",
+            "category": "Activity",
+            "badge_class": "badge-event"
+        },
+        {
+            "id": "o13",
+            "activity": "Result Display MST-I",
+            "date_final": "17th September 2025 (Wednesday)",
+            "date_third": "27th October 2025 (Monday)",
+            "date_second": "05st November 2025 (Wednesday)",
+            "category": "Examination",
             "badge_class": "badge-exam"
         },
         {
-            "id": "c6",
-            "activity": "Winter Vacation",
-            "date": "Dec 25 - Jan 05, 2025",
+            "id": "o14",
+            "activity": "Parent Teacher Meet-I",
+            "date_final": "17st September 2025 (Wednesday)",
+            "date_third": "29th October 2025 (Wednesday)",
+            "date_second": "10th November 2025 (Monday)",
+            "category": "Event",
+            "badge_class": "badge-event"
+        },
+        {
+            "id": "o15",
+            "activity": "Student Feedback-I",
+            "date_final": "22nd to 26th September 2025 (Monday to Friday)",
+            "date_third": "15th to 17th October 2025 (Wednesday to Friday)",
+            "date_second": "15th to 17th October 2025 (Wednesday to Friday)",
+            "category": "Academic",
+            "badge_class": "badge-other"
+        },
+        {
+            "id": "o16",
+            "activity": "TGS Meeting -2",
+            "date_final": "24th September 2025 (Wednesday)",
+            "date_third": "29th October 2025 (Wednesday)",
+            "date_second": "29th October 2025 (Wednesday)",
+            "category": "Event",
+            "badge_class": "badge-event"
+        },
+        {
+            "id": "o17",
+            "activity": "Dussehra Vacation",
+            "date_final": "1st to 3rd October 2025 (Wednesday to Friday)",
+            "date_third": "1st to 3rd October 2025 (Wednesday to Friday)",
+            "date_second": "1st to 3rd October 2025 (Wednesday to Friday)",
             "category": "Holiday",
             "badge_class": "badge-holiday"
+        },
+        {
+            "id": "o18",
+            "activity": "Departmental Activity by Student Association",
+            "date_final": "8th October 2025 (Wednesday)",
+            "date_third": "8th October 2025 (Wednesday)",
+            "date_second": "8th October 2025 (Wednesday)",
+            "category": "Activity",
+            "badge_class": "badge-event"
+        },
+        {
+            "id": "o19",
+            "activity": "Diwali Vacation",
+            "date_final": "20th -24th October 2025 (Monday to Friday)",
+            "date_third": "20th -24th October 2025 (Monday to Friday)",
+            "date_second": "20th -24th October 2025 (Monday to Friday)",
+            "category": "Holiday",
+            "badge_class": "badge-holiday"
+        },
+        {
+            "id": "o20",
+            "activity": "TGS Meeting -3",
+            "date_final": "29th October 2025 (Wednesday)",
+            "date_third": "26th November 2025 (Wednesday)",
+            "date_second": "26th November 2025 (Wednesday)",
+            "category": "Event",
+            "badge_class": "badge-event"
+        },
+        {
+            "id": "o21",
+            "activity": "Alumni Meet/Fresher\u2019s",
+            "date_final": "31st October 2025 (Friday)",
+            "date_third": "31st October 2025 (Friday)",
+            "date_second": "19th September 2025 (Friday)",
+            "category": "Event",
+            "badge_class": "badge-event"
+        },
+        {
+            "id": "o22",
+            "activity": "II Sessional Exam/Mid Semester Test",
+            "date_final": "27th to 29th Oct 2025 (Monday to Wednesday)",
+            "date_third": "17th to 21st Nov 2025 (Monday to Friday)",
+            "date_second": "02nd to 08th Dec 2025 (Tuesday to Monday)",
+            "category": "Examination",
+            "badge_class": "badge-exam"
+        },
+        {
+            "id": "o23",
+            "activity": "Result Display MST-II",
+            "date_final": "04th November 2025 (Tuesday)",
+            "date_third": "26th November 2025 (Wednesday)",
+            "date_second": "10th December 2025 (Wednesday)",
+            "category": "Examination",
+            "badge_class": "badge-exam"
+        },
+        {
+            "id": "o24",
+            "activity": "Parent Teacher Meet-II",
+            "date_final": "06th November 2025 (Thursday)",
+            "date_third": "28th November 2025 (Friday)",
+            "date_second": "12th December 2025 (Friday)",
+            "category": "Event",
+            "badge_class": "badge-event"
+        },
+        {
+            "id": "o25",
+            "activity": "Student Feedback-II",
+            "date_final": "11th Nov- 13th Nov 2025",
+            "date_third": "10th Dec \u2013 12th Dec 2025",
+            "date_second": "10th Dec \u2013 12th Dec 2025",
+            "category": "Academic",
+            "badge_class": "badge-other"
+        },
+        {
+            "id": "o26",
+            "activity": "Project Presentation/ Internship Evaluation",
+            "date_final": "10th November 2025 (Monday)",
+            "date_third": "8th Dec to 12th Dec. 2025 (Monday to Friday)",
+            "date_second": "17th Dec to 19th Dec 2025 (Wednesday to Friday)",
+            "category": "Academic",
+            "badge_class": "badge-other"
+        },
+        {
+            "id": "o27",
+            "activity": "Submission of Examination Form:  i) Without late fee:",
+            "date_final": "25th Oct -16th Nov 2025",
+            "date_third": "25th Nov \u2013 16th Dec 2025",
+            "date_second": "25th Nov \u2013 22nd Dec 2025",
+            "category": "Examination",
+            "badge_class": "badge-exam"
+        },
+        {
+            "id": "o28",
+            "activity": "With late fee:",
+            "date_final": "17th Nov. -23rd Nov. 2025",
+            "date_third": "17th Dec. \u2013 23th Dec 2025",
+            "date_second": "23rd Dec \u2013 27th Dec 2025",
+            "category": "Academic",
+            "badge_class": "badge-other"
+        },
+        {
+            "id": "o29",
+            "activity": "Last date of Teaching",
+            "date_final": "19th November 2025 (Wednesday)",
+            "date_third": "19th December 2025 (Friday)",
+            "date_second": "24th December 2025 (Wednesday)",
+            "category": "Academic",
+            "badge_class": "badge-other"
+        },
+        {
+            "id": "o30",
+            "activity": "Submission of Internal marks to University i) Internal Marks Submission for Approval",
+            "date_final": "11th November 2025 (Tuesday)",
+            "date_third": "10th December 2025 (Wednesday)",
+            "date_second": "17th December 2025 (Wednesday)",
+            "category": "Academic",
+            "badge_class": "badge-other"
+        },
+        {
+            "id": "o31",
+            "activity": "iii) Sessional Marks :",
+            "date_final": "17th Nov. to 22nd Nov. 2025 (Monday to Saturday)",
+            "date_third": "15th Dec. to 20th Dec. 2025 (Monday to Saturday)",
+            "date_second": "19th Dec. to 27th Dec. 2025",
+            "category": "Examination",
+            "badge_class": "badge-exam"
+        },
+        {
+            "id": "o32",
+            "activity": "End Semester Examination i)Theory:",
+            "date_final": "25th Nov. to 16th Dec. 2025",
+            "date_third": "23rd Dec. to 23rd Jan 2026",
+            "date_second": "30th Dec. to 30th Jan 2026",
+            "category": "Examination",
+            "badge_class": "badge-exam"
+        },
+        {
+            "id": "o33",
+            "activity": "ii)Practical Examination:",
+            "date_final": "17th Nov. to 24th Dec. 2025",
+            "date_third": "15th Jan. to 23rd Jan 2026",
+            "date_second": "20th Jan. to 30th Jan 2026",
+            "category": "Examination",
+            "badge_class": "badge-exam"
+        },
+        {
+            "id": "o34",
+            "activity": "Winter Vacation",
+            "date_final": "25th to 31st December 2025",
+            "date_third": "25th to 31st December 2025",
+            "date_second": "25th to 31st December 2025",
+            "category": "Holiday",
+            "badge_class": "badge-holiday"
+        },
+        {
+            "id": "o35",
+            "activity": "Declaration of Result",
+            "date_final": "January-2026",
+            "date_third": "February -2026",
+            "date_second": "February -2026",
+            "category": "Academic",
+            "badge_class": "badge-other"
         }
     ],
-    "notices": [
+    "calendar_even": [
         {
-            "id": "n1",
-            "title": "MST-1 Postponement Notice",
-            "date": "March 05, 2025",
-            "content": "The mid-sem exams for 2nd year have been rescheduled to March 15th."
+            "id": "c1",
+            "activity": "Duration of Semester",
+            "date_final": "January - June 2026",
+            "date_third": "January - June 2026",
+            "date_second": "February - June 2026",
+            "category": "Academic"
         },
         {
-            "id": "n2",
-            "title": "Scholarship Form Deadline",
-            "date": "March 02, 2025",
-            "content": "Last date to submit Post-Metric scholarship forms is March 10th."
+            "id": "c2",
+            "activity": "Commencement of Classes",
+            "date_final": "05-01-2026 (Monday)",
+            "date_third": "-",
+            "date_second": "-",
+            "category": "Academic"
         },
         {
-            "id": "n3",
-            "title": "Placement Registration",
-            "date": "Feb 28, 2025",
-            "content": "Final year students must register on the TPO portal for upcoming TCS drive.",
-            "border_color": "#10b981"
+            "id": "c3",
+            "activity": "National Youth Day Activity",
+            "date_final": "12-01-2026 (Monday)",
+            "date_third": "-",
+            "date_second": "-",
+            "category": "Activity"
         },
         {
-            "id": "n4",
-            "title": "Industrial Visit - Civil Dept",
-            "date": "Feb 25, 2025",
-            "content": "Scheduled visit to Satpura Dam on March 4th. Attendance mandatory."
+            "id": "c4",
+            "activity": "Sports activity",
+            "date_final": "14th January 2026 (Wednesday)",
+            "date_third": "-",
+            "date_second": "-",
+            "category": "Activity"
+        },
+        {
+            "id": "c5",
+            "activity": "Departmental News Letter Launching",
+            "date_final": "15th January 2026 (Thursday)",
+            "date_third": "-",
+            "date_second": "-",
+            "category": "Event"
+        },
+        {
+            "id": "c6",
+            "activity": "T&P Activity",
+            "date_final": "21st January 2026 (Wednesday)",
+            "date_third": "-",
+            "date_second": "-",
+            "category": "Placement"
+        },
+        {
+            "id": "c7",
+            "activity": "Republic Day & Flag Hoisting",
+            "date_final": "26th January 2026 (Monday)",
+            "date_third": "26-01-2026",
+            "date_second": "26-01-2026",
+            "category": "Holiday"
+        },
+        {
+            "id": "c8",
+            "activity": "I Sessional Exam/Mid Sem Test I",
+            "date_final": "10th to 12th February 2026",
+            "date_third": "-",
+            "date_second": "-",
+            "category": "Examination"
+        },
+        {
+            "id": "c9",
+            "activity": "Result Display MST-I",
+            "date_final": "16th February 2026 (Monday)",
+            "date_third": "-",
+            "date_second": "-",
+            "category": "Academic"
+        },
+        {
+            "id": "c10",
+            "activity": "Parent Teacher Meet-I",
+            "date_final": "18th February 2026 (Wednesday)",
+            "date_third": "-",
+            "date_second": "-",
+            "category": "Event"
+        },
+        {
+            "id": "c11",
+            "activity": "Annual Sports Week",
+            "date_final": "16th - 20th Feb 2026",
+            "date_third": "-",
+            "date_second": "-",
+            "category": "Activity"
+        },
+        {
+            "id": "c12",
+            "activity": "Student Feedback",
+            "date_final": "24th - 25th February 2026",
+            "date_third": "-",
+            "date_second": "-",
+            "category": "Academic"
+        },
+        {
+            "id": "c13",
+            "activity": "Annual Day Function",
+            "date_final": "27th February 2026 (Friday)",
+            "date_third": "-",
+            "date_second": "-",
+            "category": "Event"
+        },
+        {
+            "id": "c14",
+            "activity": "Science Exhibition (Polytechnic)",
+            "date_final": "02nd March 2026 (Monday)",
+            "date_third": "-",
+            "date_second": "-",
+            "category": "Event"
+        },
+        {
+            "id": "c15",
+            "activity": "Holi Celebration",
+            "date_final": "02nd March 2026 (Monday)",
+            "date_third": "-",
+            "date_second": "-",
+            "category": "Holiday"
+        },
+        {
+            "id": "c16",
+            "activity": "Women's Day (NSS)",
+            "date_final": "9th March 2026 (Monday)",
+            "date_third": "-",
+            "date_second": "-",
+            "category": "Activity"
+        },
+        {
+            "id": "c17",
+            "activity": "II Sessional Exam/Mid Semester Test II",
+            "date_final": "10th to 12th March 2026",
+            "date_third": "-",
+            "date_second": "-",
+            "category": "Examination"
+        },
+        {
+            "id": "c18",
+            "activity": "T&P Activity",
+            "date_final": "18th March 2026 (Wednesday)",
+            "date_third": "-",
+            "date_second": "-",
+            "category": "Placement"
+        },
+        {
+            "id": "c19",
+            "activity": "T&P Activity",
+            "date_final": "25th March 2026 (Wednesday)",
+            "date_third": "-",
+            "date_second": "-",
+            "category": "Placement"
+        },
+        {
+            "id": "c20",
+            "activity": "Alumni Meet",
+            "date_final": "30th March 2026 (Monday)",
+            "date_third": "-",
+            "date_second": "-",
+            "category": "Event"
+        },
+        {
+            "id": "c21",
+            "activity": "Paper Presentation",
+            "date_final": "3rd April 2026 (Thursday)",
+            "date_third": "-",
+            "date_second": "-",
+            "category": "Academic"
+        },
+        {
+            "id": "c22",
+            "activity": "Result Display MST-II",
+            "date_final": "10th March 2026 (Monday)",
+            "date_third": "-",
+            "date_second": "-",
+            "category": "Academic"
+        },
+        {
+            "id": "c23",
+            "activity": "Parent Teacher Meet-II",
+            "date_final": "24th March 2026 (Monday)",
+            "date_third": "-",
+            "date_second": "-",
+            "category": "Event"
+        },
+        {
+            "id": "c24",
+            "activity": "Project Presentation",
+            "date_final": "30th March - 10th April 2026",
+            "date_third": "-",
+            "date_second": "-",
+            "category": "Academic"
+        },
+        {
+            "id": "c25",
+            "activity": "Submission of Exam Form",
+            "date_final": "30th March - 18th April 2026",
+            "date_third": "-",
+            "date_second": "-",
+            "category": "Academic"
+        },
+        {
+            "id": "c26",
+            "activity": "Last date of Teaching",
+            "date_final": "13th April 2026 (Monday)",
+            "date_third": "-",
+            "date_second": "-",
+            "category": "Academic"
+        },
+        {
+            "id": "c27",
+            "activity": "Internal marks Submission",
+            "date_final": "08th April - 17th April 2026",
+            "date_third": "-",
+            "date_second": "-",
+            "category": "Academic"
+        },
+        {
+            "id": "c28",
+            "activity": "End Semester Examination (Theory & Practical)",
+            "date_final": "21st April to 15th May 2026",
+            "date_third": "-",
+            "date_second": "-",
+            "category": "Final Exam"
+        },
+        {
+            "id": "c29",
+            "activity": "End Semester Break/Internship",
+            "date_final": "-",
+            "date_third": "-",
+            "date_second": "-",
+            "category": "Academic"
+        },
+        {
+            "id": "c30",
+            "activity": "Declaration of Result (Final Year)",
+            "date_final": "In the Month of June 2026",
+            "date_third": "-",
+            "date_second": "-",
+            "category": "Academic"
         }
     ]
 }

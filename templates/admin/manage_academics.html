@@ -30,19 +30,35 @@ endblock %}
                             placeholder="e.g. End Semester Results Announcement" required>
                     </div>
                     <div class="form-group">
-                        <label class="premium-label">Event Date/Range</label>
-                        <input type="text" name="date" class="premium-input" placeholder="e.g. June 15 - 20, 2025"
-                            required>
+                        <label class="premium-label">Select Semester</label>
+                        <select name="semester" class="premium-input" required>
+                            <option value="even">Even Semester (Jan-June)</option>
+                            <option value="odd">Odd Semester (July-Dec)</option>
+                        </select>
                     </div>
                     <div class="form-group">
                         <label class="premium-label">Event Category</label>
                         <select name="category" class="premium-input" required>
                             <option value="Academic">Academic</option>
+                            <option value="Activity">Activity</option>
+                            <option value="Event">Event</option>
                             <option value="Examination">Examination</option>
-                            <option value="Cultural">Cultural</option>
+                            <option value="Placement">Placement</option>
                             <option value="Holiday">Holiday</option>
                             <option value="Other">Other</option>
                         </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="premium-label">Final Year Date</label>
+                        <input type="text" name="date_final" class="premium-input" placeholder="e.g. 05-01-2026" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="premium-label">Third Year Date</label>
+                        <input type="text" name="date_third" class="premium-input" placeholder="e.g. 05-01-2026" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="premium-label">2nd/1st Year Date</label>
+                        <input type="text" name="date_second" class="premium-input" placeholder="e.g. 05-01-2026" required>
                     </div>
                     <div class="form-group" style="grid-column: span 2;">
                         <label class="premium-label">Visual Badge Theme</label>
@@ -63,28 +79,72 @@ endblock %}
         </div>
 
         <div class="premium-card">
-            <div style="padding: 20px 24px; border-bottom: 1px solid var(--border);">
-                <h3 style="font-size: 1rem; font-weight: 700;">Current Calendar ({{ academics.calendar|length }})</h3>
+            <div style="padding: 20px 24px; border-bottom: 1px solid var(--border); background: var(--bg-off-white);">
+                <h3 style="font-size: 1rem; font-weight: 700; color: var(--primary);">
+                    <i class="fas fa-sun" style="margin-right: 8px;"></i> Even Semester ({{ academics.calendar_even|length }})
+                </h3>
             </div>
             <div style="overflow-x: auto;">
                 <table class="premium-table">
                     <thead>
                         <tr>
                             <th>Activity</th>
-                            <th>Date</th>
+                            <th>Dates (F / T / S)</th>
                             <th style="text-align: right;">Action</th>
                         </tr>
                     </thead>
                     <tbody>
-                        {% for event in academics.calendar %}
+                        {% for event in academics.calendar_even %}
                         <tr>
                             <td>
-                                <div style="font-weight: 700; color: var(--secondary); font-size: 0.9rem;">{{
-                                    event.activity }}</div>
-                                <span class="event-badge {{ event.badge_class }}"
-                                    style="font-size: 0.7rem; padding: 2px 8px;">{{ event.category }}</span>
+                                <div style="font-weight: 700; color: var(--secondary); font-size: 0.9rem;">{{ event.activity }}</div>
+                                <span class="event-badge {{ event.badge_class }}" style="font-size: 0.7rem; padding: 2px 8px;">{{ event.category }}</span>
                             </td>
-                            <td style="font-size: 0.85rem; color: var(--text-muted);">{{ event.date }}</td>
+                            <td style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.4;">
+                                F: {{ event.date_final }}<br>
+                                T: {{ event.date_third }}<br>
+                                S: {{ event.date_second }}
+                            </td>
+                            <td style="text-align: right;">
+                                <a href="{{ url_for('delete_academic_event', id=event.id) }}"
+                                    class="icon-btn delete-btn" onclick="return confirm('Delete this event?')">
+                                    <i class="fas fa-times"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="premium-card" style="margin-top: 32px;">
+            <div style="padding: 20px 24px; border-bottom: 1px solid var(--border); background: var(--bg-off-white);">
+                <h3 style="font-size: 1rem; font-weight: 700; color: var(--primary);">
+                    <i class="fas fa-moon" style="margin-right: 8px;"></i> Odd Semester ({{ academics.calendar_odd|length }})
+                </h3>
+            </div>
+            <div style="overflow-x: auto;">
+                <table class="premium-table">
+                    <thead>
+                        <tr>
+                            <th>Activity</th>
+                            <th>Dates (F / T / S)</th>
+                            <th style="text-align: right;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for event in academics.calendar_odd %}
+                        <tr>
+                            <td>
+                                <div style="font-weight: 700; color: var(--secondary); font-size: 0.9rem;">{{ event.activity }}</div>
+                                <span class="event-badge {{ event.badge_class }}" style="font-size: 0.7rem; padding: 2px 8px;">{{ event.category }}</span>
+                            </td>
+                            <td style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.4;">
+                                F: {{ event.date_final }}<br>
+                                T: {{ event.date_third }}<br>
+                                S: {{ event.date_second }}
+                            </td>
                             <td style="text-align: right;">
                                 <a href="{{ url_for('delete_academic_event', id=event.id) }}"
                                     class="icon-btn delete-btn" onclick="return confirm('Delete this event?')">

@@ -1,0 +1,64 @@
+{% extends "admin/layout_admin.html" %}
+
+{% block title %}Edit Placement Story - {{ story.name }}{% endblock %}
+{% block admin_title %}Placement Hub{% endblock %}
+{% block heading %}Refine Success Story{% endblock %}
+{% block subheading %}Update the student's company, package, or branch details.{% endblock %}
+
+{% block content %}
+<div class="premium-card">
+    <form method="POST" enctype="multipart/form-data" style="padding: 32px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
+            <div class="form-group">
+                <label class="premium-label">Student Name</label>
+                <input type="text" name="name" class="premium-input" value="{{ story.name }}" required>
+            </div>
+            <div class="form-group">
+                <label class="premium-label">Hired By (Company)</label>
+                <input type="text" name="company" class="premium-input" value="{{ story.company }}" required>
+            </div>
+            <div class="form-group">
+                <label class="premium-label">Annual Package</label>
+                <input type="text" name="package" class="premium-input" value="{{ story.package }}" required>
+            </div>
+            <div class="form-group">
+                <label class="premium-label">Branch</label>
+                <input type="text" name="branch" class="premium-input" value="{{ story.branch }}">
+            </div>
+            <div class="form-group">
+                <label class="premium-label">Batch</label>
+                <input type="text" name="batch" class="premium-input" value="{{ story.batch }}">
+            </div>
+            
+            <div class="form-group">
+                <label class="premium-label">Student Photo</label>
+                {% if story.image %}
+                <div style="margin-bottom: 10px; font-size: 0.8rem; color: var(--text-muted);">Current: {{ story.image }}</div>
+                {% endif %}
+                <input type="file" name="image" class="premium-input" style="padding: 10px;">
+                <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">Leave empty to keep current image.</p>
+            </div>
+
+            <div class="form-group" style="grid-column: 1 / -1;">
+                <label class="premium-label">Inspirational Message (Quote)</label>
+                <textarea name="quote" rows="4" class="premium-input" style="resize: vertical;" required>{{ story.quote }}</textarea>
+            </div>
+        </div>
+
+        <div style="margin-top: 32px; display: flex; justify-content: flex-end; gap: 12px;">
+            <a href="{{ url_for('manage_placements') }}" class="premium-btn" style="background: var(--bg-off-white); color: var(--text-main); border: 1.5px solid var(--border);">Cancel</a>
+            <button type="submit" class="premium-btn" style="background: var(--warning); box-shadow: 0 4px 6px rgba(245, 158, 11, 0.2);">
+                <i class="fas fa-save" style="margin-right: 8px;"></i> Save Updates
+            </button>
+        </div>
+    </form>
+</div>
+
+<style>
+    .premium-label { font-size: 0.85rem; font-weight: 600; color: var(--text-main); margin-bottom: 8px; display: block; }
+    .premium-input { width: 100%; padding: 12px 16px; background: var(--bg-body); border: 1.5px solid var(--border); border-radius: 10px; color: var(--text-main); font-size: 0.9rem; transition: all 0.2s; }
+    .premium-input:focus { outline: none; border-color: var(--warning); background: white; box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.1); }
+    .premium-btn { border: none; padding: 12px 24px; border-radius: 10px; color: white; background: var(--primary); font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s; text-decoration: none; }
+    .premium-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+</style>
+{% endblock %}

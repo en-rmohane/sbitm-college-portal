@@ -458,6 +458,11 @@
                 <i class="fas fa-graduation-cap"></i>
                 <span>Academics</span>
             </a>
+            <a href="{{ url_for('manage_timetable') }}"
+                class="nav-item {% if request.endpoint == 'manage_timetable' %}active{% endif %}">
+                <i class="fas fa-clock"></i>
+                <span>Timetable Management</span>
+            </a>
 
             <div class="nav-label" style="margin-top: 24px;">Content</div>
             <a href="{{ url_for('manage_news') }}" class="nav-item">
@@ -480,6 +485,10 @@
             <a href="{{ url_for('manage_facilities') }}" class="nav-item">
                 <i class="fas fa-building"></i>
                 <span>Facilities</span>
+            </a>
+            <a href="{{ url_for('manage_affiliations') }}" class="nav-item {% if request.endpoint == 'manage_affiliations' %}active{% endif %}">
+                <i class="fas fa-file-contract"></i>
+                <span>Affiliations</span>
             </a>
         </nav>
 

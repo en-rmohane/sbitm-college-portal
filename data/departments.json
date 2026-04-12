@@ -119,10 +119,10 @@
         ],
         "hod": {
             "name": "Dr. Pankaj Singh Sisodiya",
-            "role": "Program Coordinator",
-            "quote": "\"Data is the new oil, and AI is the engine. We teach you how to build that engine.\"",
+            "role": "Head of Department",
+            "quote": "Data is the new oil, and AI is the engine. We teach you how to build that engine.",
             "image": "pankaj_sir_hod.jpg",
-            "faculty_id": "aids_hod_1"
+            "faculty_id": "8ed053a5-baa7-466c-b6ef-54b370f75316"
         }
     },
     {
@@ -163,7 +163,7 @@
             "name": "Prof. Rajesh Barange",
             "role": "Head of Department",
             "quote": "",
-            "image": "",
+            "image": "ChatGPT_Image_Jan_20_2026_01_01_03_PM.png",
             "faculty_id": "mech_hod_1"
         }
     },
@@ -265,15 +265,13 @@
         "labs": [
             {
                 "name": "Electrical Machine Lab",
-                "room_no": "106 (B)",
                 "icon": "fas fa-charging-station",
                 "color": "#a855f7",
-                "image": "",
+                "image": "WhatsApp_Image_2026-04-12_at_6.28.33_PM.jpeg",
                 "description": "Equipped with various DC and AC machines, transformers, and control panels for practical studies in electrical machines and drives."
             },
             {
                 "name": "Electrical Drives Lab",
-                "room_no": "201",
                 "icon": "fas fa-tachometer-alt",
                 "color": "#a855f7",
                 "image": "",
@@ -281,58 +279,52 @@
             },
             {
                 "name": "Power Electronics & Microprocessor Lab",
-                "room_no": "202 (B)",
                 "icon": "fas fa-microchip",
                 "color": "#a855f7",
-                "image": "",
+                "image": "WhatsApp_Image_2026-04-12_at_6.29.07_PM.jpeg",
                 "description": "Features state-of-the-art power electronic modules and microprocessor kits for advanced digital control and conversion studies."
             },
             {
                 "name": "Project Lab",
-                "room_no": "202 (A)",
                 "icon": "fas fa-project-diagram",
                 "color": "#a855f7",
-                "image": "",
+                "image": "WhatsApp_Image_2026-04-12_at_6.30.32_PM.jpeg",
                 "description": "Dedicated space for final year projects, prototyping, and innovative research development."
             },
             {
                 "name": "Instrumentation Lab",
-                "room_no": "203",
                 "icon": "fas fa-tools",
                 "color": "#a855f7",
-                "image": "",
+                "image": "WhatsApp_Image_2026-04-12_at_6.30.59_PM.jpeg",
                 "description": "Equipped with sensors, transducers, and measuring instruments for studying measurement techniques and industrial automation."
             },
             {
                 "name": "Network Analysis & Control System Lab",
-                "room_no": "204",
                 "icon": "fas fa-network-wired",
                 "color": "#a855f7",
-                "image": "",
+                "image": "WhatsApp_Image_2026-04-12_at_6.31.24_PM.jpeg",
                 "description": "Focuses on circuit analysis, network theorems, and the study of feedback control systems and their stability."
             },
             {
                 "name": "Power System Lab",
-                "room_no": "205 (A)",
                 "icon": "fas fa-power-off",
                 "color": "#a855f7",
-                "image": "",
+                "image": "WhatsApp_Image_2026-04-12_at_6.32.05_PM.jpeg",
                 "description": "Provides facilities for studying power generation, transmission, distribution, and protection systems using digital simulators and hardware models."
             },
             {
-                "name": "Software Lab (MATLAB)",
-                "room_no": "215",
+                "name": "CONTROL SYSTEM",
                 "icon": "fas fa-desktop",
                 "color": "#a855f7",
-                "image": "",
-                "description": "High-end computing facility with MATLAB and other simulation software for numerical analysis and system design."
+                "image": "WhatsApp_Image_2026-04-12_at_6.32.51_PM.jpeg",
+                "description": "The Control Systems Lab provides practical understanding of system modeling, stability, and feedback control. It helps students analyze and design control systems used in automation and engineering applications."
             }
         ],
         "hod": {
             "name": "Prof. Kapil Padlak",
             "role": "Head of Department",
             "quote": "\"Energizing the future with sustainable power solutions.\"",
-            "image": "",
+            "image": "WhatsApp_Image_2026-04-12_at_5.59.57_PM.jpeg",
             "faculty_id": "ee_hod_1"
         }
     },
@@ -349,25 +341,39 @@
         "mission": "Providing hands-on training and quality technical education at the diploma level.",
         "labs": [
             {
-                "name": "General Workshop",
+                "name": "INTRODUCTION TO COMPUTER SYSTEM",
                 "icon": "fas fa-tools",
                 "color": "#f59e0b",
-                "image": "",
-                "description": "Foundational training in carpentry, fitting, and machine operations."
+                "image": "WhatsApp_Image_2026-04-11_at_3.30.55_PM_1.jpeg",
+                "description": "This lab introduces students to the basic components and functioning of computer systems, including hardware, software, operating systems, and basic programming concepts. It helps build a strong foundation for further studies in computing."
             },
             {
-                "name": "Applied Mechanics Lab",
+                "name": "APPLIED PHYSICS",
                 "icon": "fas fa-weight",
                 "color": "#f59e0b",
-                "image": "",
-                "description": "Study of forces, friction, and mechanical equilibria."
+                "image": "WhatsApp_Image_2026-04-12_at_6.20.20_PM.jpeg",
+                "description": "Study of forces, friction,"
+            },
+            {
+                "name": "APPLIED CHEMISTRY",
+                "icon": "fas fa-weight",
+                "color": "#f59e0b",
+                "image": "WhatsApp_Image_2026-04-12_at_6.20.51_PM.jpeg",
+                "description": "The Chemistry Lab provides practical knowledge of chemical principles, reactions, and analysis techniques. It helps students understand material properties, chemical processes, and their applications in engineering and industry."
+            },
+            {
+                "name": "FUNDAMENTAL E&E",
+                "icon": "fas fa-weight",
+                "color": "#f59e0b",
+                "image": "WhatsApp_Image_2026-04-12_at_6.22.50_PM.jpeg",
+                "description": "This lab introduces the basic concepts of electrical and electronics engineering, including circuits, components, and measurements. It helps students develop practical skills and understand the working of electrical systems and electronic devices."
             }
         ],
         "hod": {
             "name": "Prof. Nitesh Barde",
             "role": "Head of Department",
             "quote": "\"Practical skills are the backbone of engineering excellence.\"",
-            "image": "",
+            "image": "WhatsApp_Image_2026-04-12_at_6.09.01_PM.jpeg",
             "faculty_id": "poly_hod_1"
         }
     },
@@ -378,7 +384,7 @@
         "theme_color": "#64748b",
         "text_class": "",
         "tagline": "\"The Foundation of Engineering\"",
-        "intake": "N/A",
+        "intake": 0,
         "description": "The Department of Basic Humanities & Sciences caters to the first-year students of all engineering branches. It includes Physics, Chemistry, Mathematics, and Communication Skills, forming the strong foundation required for advanced engineering studies.",
         "vision": "To build a strong foundation of basic sciences and humanities for engineering excellence.",
         "mission": "Integrating scientific logic and professional communication skills into the engineering curriculum.",
@@ -387,30 +393,51 @@
                 "name": "Physics Lab",
                 "icon": "fas fa-atom",
                 "color": "#64748b",
-                "image": "",
+                "image": "Physics_Lab_-1.jpeg",
                 "description": "Experiments related to optics, mechanics, and electronics for first-year students."
             },
             {
                 "name": "Chemistry Lab",
                 "icon": "fas fa-flask",
                 "color": "#64748b",
-                "image": "",
+                "image": "Chemistry_Lab_-1.jpeg",
                 "description": "Focuses on chemical analysis, water testing, and material properties."
             },
             {
                 "name": "Language Lab",
                 "icon": "fas fa-headset",
                 "color": "#64748b",
-                "image": "",
+                "image": "Language_Lab_-2.jpeg",
                 "description": "Specialized facility for improving professional communication and soft skills."
+            },
+            {
+                "name": "BEEE",
+                "icon": "fas fa-headset",
+                "color": "#64748b",
+                "image": "BEE_Lab_1.jpeg",
+                "description": "The BEEE Lab provides hands-on experience in basic electrical and electronics concepts such as circuits, measurements, and components. It helps students understand fundamental principles and develop practical skills for real-world engineering applications."
+            },
+            {
+                "name": "ENGG. MECHANICS",
+                "icon": "fas fa-flask",
+                "color": "#64748b",
+                "image": "Engg_.Mechanics_Lab_-1_1.jpeg",
+                "description": "The Engineering Mechanics Lab provides practical understanding of forces, motion, and equilibrium. It helps students analyze mechanical systems and develop problem-solving skills through real-world experiments."
+            },
+            {
+                "name": "BCE",
+                "icon": "fas fa-headset",
+                "color": "#64748b",
+                "image": "WhatsApp_Image_2026-04-11_at_1.17.34_PM_1.jpeg",
+                "description": "The Basic Computer Engineering Lab provides fundamental knowledge of computer hardware, software, and programming basics. It helps students develop essential computing skills and understand the core concepts of modern computer systems."
             }
         ],
         "hod": {
-            "name": "Prof. V. K. Malvi",
+            "name": "Prof. VISHNUKANT MALVI",
             "role": "Head of Department",
             "quote": "\"Great engineering starts with a strong scientific foundation.\"",
-            "image": "",
-            "faculty_id": ""
+            "image": "sbitm_logo.png",
+            "faculty_id": "797c7de4-1087-46ce-a6ff-a808bdd03079"
         }
     }
 ]

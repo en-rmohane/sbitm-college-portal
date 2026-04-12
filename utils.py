@@ -56,9 +56,10 @@ def load_json(filename):
     # Fallback to local
     filepath = os.path.join(BASE_DIR, 'data', filename)
     try:
-        with open(filepath, 'r') as f:
+        with open(filepath, 'r', encoding='utf-8') as f:
             return json.load(f)
-    except (json.JSONDecodeError, OSError):
+    except (json.JSONDecodeError, OSError, UnicodeDecodeError) as e:
+        print(f"Local load error for {filename}: {e}")
         return []
 
 def save_json(filename, data):
@@ -78,15 +79,15 @@ def save_json(filename, data):
     try:
         # Ensure data dir exists
         os.makedirs(os.path.dirname(filepath), exist_ok=True)
-        with open(filepath, 'w') as f:
-            json.dump(data, f, indent=4)
+        with open(filepath, 'w', encoding='utf-8') as f:
+            json.dump(data, f, indent=4, ensure_ascii=False)
         return True
     except OSError as e:
         print(f"Local save error for {filename}: {e}")
         return False
 
 def get_faculty_by_dept(faculty_list):
-    """Groups faculty by department for display, prioritizing Administration."""
+    """Groups faculty by department for display, prioritizing Administration and sorting by role."""
     from collections import OrderedDict
     grouped = {}
     for fac in faculty_list:
@@ -95,10 +96,34 @@ def get_faculty_by_dept(faculty_list):
             grouped[dept] = []
         grouped[dept].append(fac)
     
-    # Sort: Administration first, then others alphabetically
-    sorted_depts = sorted(grouped.keys(), key=lambda x: (x != 'Administration', x))
+    # Define role priority
+    role_priority = {
+        'Principal': 1,
+        'Vice-Principal': 2,
+        'HOD': 3,
+        'Faculty': 4
+    }
+    
+    # Custom department order as requested
+    dept_order = {
+        'Administration': 0,
+        'Computer Science & Engineering': 1,
+        'AI & Data Science': 2,
+        'Civil Engineering': 3,
+        'Mechanical Engineering': 4,
+        'Electrical & Electronics Engineering': 5,
+        'Polytechnic (Diploma)': 6,
+        'Basic Humanities & Sciences': 7
+    }
+    
+    # Sort by the defined order, with unknown departments at the end
+    sorted_depts = sorted(grouped.keys(), key=lambda x: dept_order.get(x, 99))
     
     ordered_grouped = OrderedDict()
     for dept in sorted_depts:
-        ordered_grouped[dept] = grouped[dept]
+        # Sort members within this department
+        # 1. By role priority, 2. Alphabetically by name
+        members = grouped[dept]
+        members.sort(key=lambda x: (role_priority.get(x.get('role', 'Faculty'), 4), x.get('name', '')))
+        ordered_grouped[dept] = members
     return ordered_grouped
