@@ -8,6 +8,7 @@
 {% block content %}
 <div class="premium-card">
     <form method="POST" enctype="multipart/form-data" style="padding: 32px;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
             <div class="form-group">
                 <label class="premium-label">Department ID (Read-only)</label>

@@ -44,6 +44,7 @@
 
                 <!-- Upload Form -->
                 <form action="{{ url_for('manage_timetable') }}" method="POST" enctype="multipart/form-data" class="upload-form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <input type="hidden" name="dept_id" value="{{ dept.id }}">
                     <div class="file-input-wrapper">
                         <label class="custom-file-label">

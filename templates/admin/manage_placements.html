@@ -20,6 +20,7 @@
         </div>
 
         <form method="POST" style="padding: 24px;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <input type="hidden" name="action" value="update_stats">
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
                 <div class="form-group">
@@ -57,6 +58,7 @@
         </div>
 
         <form method="POST" style="padding: 24px;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <input type="hidden" name="action" value="update_recruiters">
             <div class="form-group">
                 <label class="premium-label">Partner Companies</label>

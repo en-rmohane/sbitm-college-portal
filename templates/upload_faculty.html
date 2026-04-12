@@ -17,6 +17,7 @@
         {% endwith %}
 
         <form action="/upload_faculty" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <div style="margin-bottom: 20px;">
                 <label for="file" style="display: block; margin-bottom: 10px; color: var(--text-light);">Select
                     Image</label>

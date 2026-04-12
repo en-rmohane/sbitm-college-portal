@@ -16,6 +16,7 @@
         </div>
         <div class="admin-card-body">
             <form action="{{ url_for('manage_affiliations') }}" method="POST" enctype="multipart/form-data" class="admin-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <div class="form-group">
                     <label class="form-label">Document Title</label>
                     <input type="text" name="title" class="form-control" placeholder="e.g., AICTE EOA 2024-25" required>

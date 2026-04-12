@@ -2,11 +2,29 @@ import os
 from flask import Flask, render_template, request, redirect, url_for, flash, session
 from werkzeug.utils import secure_filename
 from functools import wraps
+from flask_wtf.csrf import CSRFProtect
+from flask_limiter import Limiter
+from flask_limiter.util import get_remote_address
+from werkzeug.security import generate_password_hash, check_password_hash
 import utils
 import uuid
 
 app = Flask(__name__)
-app.secret_key = 'supersecretkey' # Needed for flash messages
+
+# Security Requirements Configuration
+app.secret_key = os.environ.get('FLASK_SECRET_KEY', 'default-dev-key-change-it-in-prod')
+app.config['MAX_CONTENT_LENGTH'] = 10 * 1024 * 1024 # 10MB limit
+ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif', 'pdf', 'doc', 'docx'}
+
+# Security Middlewares
+csrf = CSRFProtect(app)
+limiter = Limiter(
+    get_remote_address,
+    app=app,
+    default_limits=["200 per day", "50 per hour"],
+    storage_uri="memory://"
+)
+
 app.config['UPLOAD_FOLDER'] = 'static/images/faculty'
 app.config['GALLERY_FOLDER'] = 'static/images/gallery'
 app.config['NEWS_FOLDER'] = 'static/images/news'
@@ -17,11 +35,11 @@ app.config['LABS_FOLDER'] = 'static/images/labs'
 app.config['DOCS_FOLDER'] = 'static/docs/affiliations'
 app.config['TIMETABLE_FOLDER'] = 'static/images/timetable'
 
-# Admin Credentials (Hardcoded for simplicity)
-app.config['ADMIN_USERNAME'] = 'admin'
-app.config['ADMIN_PASSWORD'] = 'password123'
+# Admin Credentials (Fetched from Environment Variables in Production)
+app.config['ADMIN_USERNAME'] = os.environ.get('ADMIN_USERNAME', 'admin')
+app.config['ADMIN_PASSWORD_HASH'] = os.environ.get('ADMIN_PASSWORD_HASH', generate_password_hash('password123'))
 
-# Helper for directory creation (handles read-only systems like Vercel)
+# Helper for directory creation
 def safe_makedirs(path):
     try:
         os.makedirs(path, exist_ok=True)
@@ -31,13 +49,19 @@ def safe_makedirs(path):
         else:
             raise
 
+def allowed_file(filename):
+    return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
+
 # Helper to save uploaded files safely (handles Firebase Cloud Storage)
 def save_file_safely(file, folder):
+    if not file or not allowed_file(file.filename):
+        return ""
+    
     filename = secure_filename(file.filename)
     if not filename:
         return ""
         
-    # Standard path for local development fallback or if Firebase is not available
+    # Standard path for local development fallback
     target_path = os.path.join(folder, filename)
     
     # Firebase Storage Upload
@@ -128,19 +152,44 @@ def index():
 
 # --- Admin Routes ---
 @app.route('/admin/login', methods=['GET', 'POST'])
+@limiter.limit("5 per minute")
 def admin_login():
     if request.method == 'POST':
         username = request.form.get('username')
         password = request.form.get('password')
         
-        if username == app.config['ADMIN_USERNAME'] and password == app.config['ADMIN_PASSWORD']:
+        # Secure check using password hashing
+        if username == app.config['ADMIN_USERNAME'] and \
+           check_password_hash(app.config['ADMIN_PASSWORD_HASH'], password):
             session['logged_in'] = True
+            session.permanent = True # Use permanent sessions
             flash('Logged in successfully.', 'success')
             return redirect(url_for('admin_dashboard'))
         else:
+            # Security Note: Generic failure message to avoid username enumeration
             flash('Invalid credentials.', 'danger')
             
     return render_template('admin/login.html')
+
+# --- Global Error Handlers (Production Hardening) ---
+@app.errorhandler(404)
+def page_not_found(e):
+    return render_template('layout.html', content="<div class='container section-padding'><h2>404 - Page Not Found</h2><p>The requested page does not exist.</p></div>"), 404
+
+@app.errorhandler(500)
+def server_error(e):
+    return render_template('layout.html', content="<div class='container section-padding'><h2>500 - Server Error</h2><p>An internal error occurred. Please try again later.</p></div>"), 500
+
+@app.errorhandler(429)
+def ratelimit_handler(e):
+    return render_template('layout.html', content="<div class='container section-padding'><h2>429 - Too Many Requests</h2><p>Too many requests from your IP. Please wait before trying again.</p></div>"), 429
+
+@app.errorhandler(400)
+def bad_request(e):
+    if "CSRF" in str(e):
+        return render_template('layout.html', content="<div class='container section-padding'><h2>Security Error</h2><p>CSRF token missing or invalid. Please refresh and try again.</p></div>"), 400
+    return render_template('layout.html', content="<div class='container section-padding'><h2>400 - Bad Request</h2><p>Invalid request parameters.</p></div>"), 400
+
 
 @app.route('/admin/logout')
 def admin_logout():
@@ -928,7 +977,6 @@ def manage_governance():
             if file and file.filename != '':
                 # Ensure governance folder exists in static
                 gov_folder = os.path.join('static', 'images', 'governance')
-                safe_makedirs(gov_folder)
                 logo_filename = save_file_safely(file, gov_folder)
 
         new_body = {
@@ -1050,6 +1098,8 @@ def admission():
     return render_template('admission.html')
 
 @app.route('/upload_faculty', methods=['GET', 'POST'])
+@login_required
+@limiter.limit("10 per hour")
 def upload_faculty():
     if request.method == 'POST':
         # check if the post request has the file part

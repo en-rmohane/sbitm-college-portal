@@ -16,6 +16,7 @@
     </div>
 
     <form method="POST" style="padding: 32px;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <div class="form-group">
             <label class="premium-label">Announcement Text (HTML allowed)</label>
             <textarea name="text" rows="3"
