@@ -1043,8 +1043,7 @@ def placement():
 
 @app.route('/gallery')
 def gallery():
-    gallery_items = utils.load_json('gallery.json')
-    return render_template('gallery.html', gallery_items=gallery_items)
+    return redirect(url_for('activities'))
 
 @app.route('/admission')
 def admission():
