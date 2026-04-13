@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container section-padding">
+    <div class="text-center animate-on-scroll fade-up" style="margin-bottom: 60px;">
+        <span style="color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">Institutional Guidelines</span>
+        <h1 class="section-title">{{ content.title }}</h1>
+        <p style="color: var(--text-muted); max-width: 800px; margin: 0 auto;">
+            SBITM maintains a strict code of conduct to ensure a professional and safe learning environment for all stakeholders.
+        </p>
+    </div>
+
+    <div class="grid-2" style="gap: 50px; align-items: start;">
+        <div class="animate-on-scroll">
+            <div class="clean-card" style="padding: 40px; border-left: 5px solid var(--accent);">
+                <h3 style="color: var(--primary); margin-bottom: 25px;"><i class="fas fa-balance-scale" style="margin-right: 15px;"></i> Professional Conduct</h3>
+                <p style="color: var(--text-main); font-size: 1.1rem; line-height: 1.8; margin-bottom: 25px;">
+                    {{ content.content }}
+                </p>
+                <div style="background: var(--bg-body); padding: 20px; border-radius: var(--radius-sm); border: 1px dashed var(--border);">
+                    <p style="margin: 0; font-size: 0.9rem; color: var(--text-muted);">
+                        <i class="fas fa-info-circle" style="margin-right: 10px; color: var(--accent);"></i>
+                        These rules are subject to change as per the directives of RGPV and the Institutional Governing Body.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="animate-on-scroll">
+            <div class="clean-card">
+                <h3 style="color: var(--primary); margin-bottom: 20px;">Mandatory Compliance</h3>
+                <ul style="list-style: none;">
+                    <li style="margin-bottom: 15px; display: flex; gap: 15px;">
+                        <i class="fas fa-check-circle text-primary" style="margin-top: 5px;"></i>
+                        <span><strong>Anti-Ragging</strong>: The campus is 100% ragging-free as per Supreme Court guidelines.</span>
+                    </li>
+                    <li style="margin-bottom: 15px; display: flex; gap: 15px;">
+                        <i class="fas fa-check-circle text-primary" style="margin-top: 5px;"></i>
+                        <span><strong>Uniform</strong>: Proper college uniform is mandatory on specified days and during events.</span>
+                    </li>
+                    <li style="margin-bottom: 15px; display: flex; gap: 15px;">
+                        <i class="fas fa-check-circle text-primary" style="margin-top: 5px;"></i>
+                        <span><strong>Digital Conduct</strong>: Use of campus IT resources must adhere to the institutional IT Policy.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

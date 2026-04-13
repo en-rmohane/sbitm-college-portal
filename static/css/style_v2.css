@@ -710,10 +710,9 @@ img {
 
 .faculty-img img {
     width: 100%;
-    height: calc(100% - 15px);
+    height: 100%;
     object-fit: cover;
     object-position: top;
-    margin-top: 15px;
     transition: transform 0.5s ease;
 }
 

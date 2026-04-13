@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container section-padding">
+    <div class="text-center animate-on-scroll fade-up" style="margin-bottom: 60px;">
+        <span style="color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">Excellence</span>
+        <h1 class="section-title">{{ content.title }}</h1>
+        <p style="color: var(--text-muted); max-width: 800px; margin: 0 auto;">
+            We believe in transformative education that goes beyond textbooks. Our methodologies focus on practical immersion and holistic development.
+        </p>
+    </div>
+
+    <div class="grid-2" style="gap: 40px;">
+        {% for point in content.points %}
+        <div class="clean-card animate-on-scroll" style="display: flex; gap: 25px; align-items: start; padding: 40px;">
+            <div style="background: rgba(var(--accent-rgb), 0.1); color: var(--accent); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0;">
+                {% if loop.index == 1 %}<i class="fas fa-project-diagram"></i>
+                {% elif loop.index == 2 %}<i class="fas fa-laptop"></i>
+                {% elif loop.index == 3 %}<i class="fas fa-industry"></i>
+                {% else %}<i class="fas fa-user-friends"></i>{% endif %}
+            </div>
+            <div>
+                <h3 style="color: var(--primary); margin-bottom: 15px;">{{ point.title }}</h3>
+                <p style="color: var(--text-muted); line-height: 1.7;">{{ point.description }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="clean-card animate-on-scroll zoom-in" style="margin-top: 60px; background: var(--primary); color: white; text-align: center; padding: 60px;">
+        <h2 style="color: white; margin-bottom: 20px;">Shaping Future-Ready Professionals</h2>
+        <p style="color: rgba(255,255,255,0.8); max-width: 700px; margin: 0 auto 30px;">
+            Our approach ensures that every student graduates with not just a degree, but the confidence and skills to excel in the global workforce.
+        </p>
+        <a href="{{ url_for('contact') }}" class="btn btn-accent">Learn More About Our Approach</a>
+    </div>
+</div>
+{% endblock %}

@@ -21,7 +21,7 @@ csrf = CSRFProtect(app)
 limiter = Limiter(
     get_remote_address,
     app=app,
-    default_limits=["200 per day", "50 per hour"],
+    default_limits=["2000 per day", "500 per hour"],
     storage_uri="memory://"
 )
 
@@ -611,14 +611,27 @@ def departments():
     departments_list = utils.load_json('departments.json')
     return render_template('departments.html', departments=departments_list)
 
-@app.route('/departments/<dept_id>/labs')
-def department_labs(dept_id):
+@app.route('/department/<dept_id>')
+def department_detail(dept_id):
     departments_list = utils.load_json('departments.json')
     dept = next((d for d in departments_list if d['id'] == dept_id), None)
     if not dept:
         flash('Department not found.', 'danger')
         return redirect(url_for('departments'))
-    return render_template('department_labs.html', dept=dept)
+    
+    # Get faculty for this department
+    faculty_list = utils.load_json('faculty.json')
+    dept_faculty = [f for f in faculty_list if f.get('department') == dept['name'] or f.get('department') == dept['id'].upper()]
+    
+    # Get placement stories for this department (filtering by branch matching)
+    placement_data = utils.load_json('placements.json')
+    dept_placements = [s for s in placement_data.get('stories', []) if s.get('branch') == dept['id'].upper() or s.get('branch') == dept['name']]
+    
+    return render_template('department_detail.html', dept=dept, faculty=dept_faculty, placements=dept_placements)
+
+@app.route('/departments/<dept_id>/labs')
+def department_labs(dept_id):
+    return redirect(url_for('department_detail', dept_id=dept_id) + "#labs")
 
 # --- Departments Management ---
 @app.route('/admin/departments', methods=['GET', 'POST'])
@@ -920,6 +933,61 @@ def news():
     # Sort news by date if possible (assuming date format is consistent)
     return render_template('news.html', news=news_items)
 
+# --- SIRT-Style Expanded Routes ---
+@app.route('/academics/programs')
+def academic_programs():
+    v2_content = utils.load_json('portal_v2_content.json')
+    return render_template('academics/programs.html', content=v2_content.get('academics', {}).get('programs', {}))
+
+@app.route('/academics/teaching-methodologies')
+def innovative_teaching():
+    v2_content = utils.load_json('portal_v2_content.json')
+    return render_template('academics/innovative_teaching.html', content=v2_content.get('academics', {}).get('teaching_methodologies', {}))
+
+@app.route('/academics/rules-regulations')
+def rules_regulations():
+    v2_content = utils.load_json('portal_v2_content.json')
+    return render_template('academics/rules_regulations.html', content=v2_content.get('academics', {}).get('rules_regulations', {}))
+
+@app.route('/placements/overview')
+def placement_overview():
+    v2_content = utils.load_json('portal_v2_content.json')
+    placement_data = utils.load_json('placements.json')
+    return render_template('placements/overview.html', 
+                           intro=v2_content.get('placements', {}).get('introduction'),
+                           data=placement_data)
+
+@app.route('/placements/edc')
+def placement_edc():
+    v2_content = utils.load_json('portal_v2_content.json')
+    return render_template('placements/edc.html', content=v2_content.get('placements', {}).get('edc_cell', {}))
+
+@app.route('/placements/alumni')
+def placement_alumni():
+    v2_content = utils.load_json('portal_v2_content.json')
+    return render_template('placements/alumni.html', content=v2_content.get('placements', {}).get('alumni', {}))
+
+# --- SIRT-Style Admin Management ---
+@app.route('/admin/manage/portal-content', methods=['GET', 'POST'])
+@login_required
+def manage_portal_v2():
+    if request.method == 'POST':
+        # Simple JSON-based update for now
+        updated_content = request.form.get('content_json')
+        try:
+            import json
+            data = json.loads(updated_content)
+            utils.save_json('portal_v2_content.json', data)
+            flash('Portal content updated successfully!', 'success')
+        except Exception as e:
+            flash(f'Error updating content: {str(e)}', 'danger')
+        return redirect(url_for('manage_portal_v2'))
+        
+    v2_content = utils.load_json('portal_v2_content.json')
+    import json
+    content_str = json.dumps(v2_content, indent=4)
+    return render_template('admin/manage_portal_v2.html', content_json=content_str)
+
 @app.route('/admin/activities', methods=['GET', 'POST'])
 @login_required
 def manage_activities():
@@ -1064,6 +1132,10 @@ def faculty():
     # Group by department using helper
     grouped_faculty = utils.get_faculty_by_dept(faculty_list)
     return render_template('faculty.html', grouped_faculty=grouped_faculty, filter_type=filter_type)
+
+@app.route('/public-disclosure')
+def public_disclosure():
+    return render_template('public_disclosure.html')
 
 @app.route('/principal-desk')
 def principal_desk():

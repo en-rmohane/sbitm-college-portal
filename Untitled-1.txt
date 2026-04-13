@@ -1,0 +1,379 @@
+[Screen Reader Access](http://127.0.0.1:5000/placement)
+[Skip to main content](http://127.0.0.1:5000/placement)
+
+# Shri Balaji Institute of Technology & Management
+
+Approved by AICTE, Affiliated to RGPV, Bhopal (M.P.)
+- [Home](http://127.0.0.1:5000/)
+- [About Us](http://127.0.0.1:5000/about)
+- [Academics](http://127.0.0.1:5000/academics)
+- 
+                    [Departments](http://127.0.0.1:5000/departments)
+
+                        [All Departments](http://127.0.0.1:5000/departments)
+                        [Library](http://127.0.0.1:5000/library)
+
+
+- [All Departments](http://127.0.0.1:5000/departments)
+- [Library](http://127.0.0.1:5000/library)
+- 
+                    [Faculty](http://127.0.0.1:5000/faculty)
+
+                        [All Faculty](http://127.0.0.1:5000/faculty)
+                        [HODs](http://127.0.0.1:5000/faculty?filter=hod)
+                        [Principal Desk](http://127.0.0.1:5000/principal-desk)
+                        [Vice-Principal Desk](http://127.0.0.1:5000/vice-principal-desk)
+
+
+- [All Faculty](http://127.0.0.1:5000/faculty)
+- [HODs](http://127.0.0.1:5000/faculty?filter=hod)
+- [Principal Desk](http://127.0.0.1:5000/principal-desk)
+- [Vice-Principal Desk](http://127.0.0.1:5000/vice-principal-desk)
+- 
+                    [Governance & Committee](http://127.0.0.1:5000/placement)
+
+                        [Institutional Governance](http://127.0.0.1:5000/governance)
+                        [Training & Placement](http://127.0.0.1:5000/placement)
+                        [IQAC](http://127.0.0.1:5000/governance/iqac)
+                        [IIC](http://127.0.0.1:5000/governance/iic)
+                        [IIIT Cell](http://127.0.0.1:5000/governance/iiit)
+                        [NSS](http://127.0.0.1:5000/governance/nss)
+
+                        [All Committees List](http://127.0.0.1:5000/committees)
+
+
+- [Institutional Governance](http://127.0.0.1:5000/governance)
+- [Training & Placement](http://127.0.0.1:5000/placement)
+- [IQAC](http://127.0.0.1:5000/governance/iqac)
+- [IIC](http://127.0.0.1:5000/governance/iic)
+- [IIIT Cell](http://127.0.0.1:5000/governance/iiit)
+- [NSS](http://127.0.0.1:5000/governance/nss)
+- [All Committees List](http://127.0.0.1:5000/committees)
+- [Admission](http://127.0.0.1:5000/admission)
+- 
+                    [Activities](http://127.0.0.1:5000/activities)
+
+                        [Campus Activities](http://127.0.0.1:5000/activities)
+                        [News & Media Cuttings](http://127.0.0.1:5000/news)
+
+
+- [Campus Activities](http://127.0.0.1:5000/activities)
+- [News & Media Cuttings](http://127.0.0.1:5000/news)
+[Home](http://127.0.0.1:5000/)
+[About Us](http://127.0.0.1:5000/about)
+[Academics](http://127.0.0.1:5000/academics)
+[Departments](http://127.0.0.1:5000/departments)
+- [All Departments](http://127.0.0.1:5000/departments)
+- [Library](http://127.0.0.1:5000/library)
+[All Departments](http://127.0.0.1:5000/departments)
+[Library](http://127.0.0.1:5000/library)
+[Faculty](http://127.0.0.1:5000/faculty)
+- [All Faculty](http://127.0.0.1:5000/faculty)
+- [HODs](http://127.0.0.1:5000/faculty?filter=hod)
+- [Principal Desk](http://127.0.0.1:5000/principal-desk)
+- [Vice-Principal Desk](http://127.0.0.1:5000/vice-principal-desk)
+[All Faculty](http://127.0.0.1:5000/faculty)
+[HODs](http://127.0.0.1:5000/faculty?filter=hod)
+[Principal Desk](http://127.0.0.1:5000/principal-desk)
+[Vice-Principal Desk](http://127.0.0.1:5000/vice-principal-desk)
+[Governance & Committee](http://127.0.0.1:5000/placement)
+- [Institutional Governance](http://127.0.0.1:5000/governance)
+- [Training & Placement](http://127.0.0.1:5000/placement)
+- [IQAC](http://127.0.0.1:5000/governance/iqac)
+- [IIC](http://127.0.0.1:5000/governance/iic)
+- [IIIT Cell](http://127.0.0.1:5000/governance/iiit)
+- [NSS](http://127.0.0.1:5000/governance/nss)
+- [All Committees List](http://127.0.0.1:5000/committees)
+[Institutional Governance](http://127.0.0.1:5000/governance)
+[Training & Placement](http://127.0.0.1:5000/placement)
+[IQAC](http://127.0.0.1:5000/governance/iqac)
+[IIC](http://127.0.0.1:5000/governance/iic)
+[IIIT Cell](http://127.0.0.1:5000/governance/iiit)
+[NSS](http://127.0.0.1:5000/governance/nss)
+[All Committees List](http://127.0.0.1:5000/committees)
+[Admission](http://127.0.0.1:5000/admission)
+[Activities](http://127.0.0.1:5000/activities)
+- [Campus Activities](http://127.0.0.1:5000/activities)
+- [News & Media Cuttings](http://127.0.0.1:5000/news)
+[Campus Activities](http://127.0.0.1:5000/activities)
+[News & Media Cuttings](http://127.0.0.1:5000/news)
+[Contact Us](http://127.0.0.1:5000/contact)
+
+# Training & Placement Cell
+
+Bridging the gap between academia and industry. Our mission is to empower students with the skills and opportunities to launch successful careers in global organizations.
+%
+Placement Rate
+LPA
+Highest Package
++
+Students Placed
++
+Recruiters
+
+## Placement Process
+A systematic roadmap to your dream career.
+
+#### Registration
+Student registration & profile verification.
+
+#### Training
+Aptitude, Technical & Soft Skills training.
+
+#### Selection
+Written tests, GD & Personal Interviews.
+
+#### Onboarding
+Offer letter distribution & joining.
+
+## Training & Activities
+Comprehensive development programs for holistic growth.
+
+#### Soft Skills Training
+Dedicated sessions on communication, personality development, and leadership skills to enhance employability.
+
+#### Technical Workshops
+Hands-on workshops on latest technologies like AI, ML, IoT, and Cloud Computing conducted by industry experts.
+
+#### Mock Interviews
+Simulated interview environments with feedback to boost confidence and refine answering strategies.
+
+#### Industry Interaction
+Regular industrial visits and expert guest lectures to provide real-world corporate exposure.
+
+## Student Success Stories
+
+#### Swaleha javed Khan
+CSE | 2024
+3.5 LPA at TCS
+"I am grateful to my college for providing the right guidance and opportunities that helped me achieve my placement."
+
+#### Kunal Barde
+CSE | 2024
+6 LPA at Accenture
+"Hard work, consistency, and support from faculty made my placement journey successful."
+
+#### Pallavi Pawar
+CSE | 2024
+4.5 LPA at Healthtech
+"The training and mentorship I received here played a key role in building my confidence and skills."
+
+#### Anjali chillate
+CSE | 2024
+4.5 LPA at Capgemini
+"Believe in yourself and trust the process—success will follow."
+
+#### Shikha Digarse
+CSE | 2026
+2.5 LPA at NFPL
+"My college gave me the platform to learn, grow, and achieve my career goals."
+
+#### MOIN KHAN
+CSE | 2024
+4 LPA at CRESTCODE
+"Stay focused, keep learning, and never give up—your opportunity will come."
+
+#### Piyush Jain
+CSE | 2025
+3.5 LPA at TCS
+"The placement cell and faculty support helped me turn my dreams into reality."
+
+#### Kumkum Prajapati
+CSE | 2024
+4 LPA at LECEIL TECH
+"Success is the result of preparation and dedication—start early and stay consistent."
+
+#### Khushi Adlak
+CSE | 2024
+3.25 at TECH MAHINDRA
+"I thank my college for shaping my future and helping me secure my dream job."
+
+#### VAANI DHOTE
+CSE | 2024
+3.25 at TECH MAHINDRA
+"Keep improving your skills and grab every opportunity—you will succeed."
+
+#### Komal Verma
+CSE | 2024
+4 LPA at Cognizant
+"Success comes to those who stay consistent and never stop learning."
+
+#### Ayushi Vishwakarma
+CSE | 2024
+4.5 LPA at Capgemini
+"My journey was not easy, but the support and guidance from my college made it possible"
+
+#### Samay Khatarkar
+POLY(ME) | 2025
+2.5 at Gabriel India
+"Focus on your skills, and opportunities will automatically find you."
+
+#### Sangam Jain
+CSE | 2026
+2.5 LPA at NFPL
+"Stay patient, keep improving, and trust your preparation."
+
+#### Arya Gupta
+CSE | 2026
+2.5 LPA at NFPL
+"Every small effort counts—keep moving forward and success will follow."
+
+#### Anshika Solanki
+AI&DS | 2024
+5 LPA at INFOCEPTS
+"The placement journey taught me discipline, dedication, and determination."
+
+#### PRIYANSHU SONI
+CSE | 2024
+3.5 LAP at TCS
+"Believe in your potential and make the most of every opportunity."
+
+#### Harshit Soni
+CSE | 2024
+3.5 LPA at TCS
+"With the right mindset and guidance, nothing is impossible."
+
+#### Swaleha javed Khan
+CSE | 2024
+3.5 LPA at TCS
+"I am grateful to my college for providing the right guidance and opportunities that helped me achieve my placement."
+
+#### Kunal Barde
+CSE | 2024
+6 LPA at Accenture
+"Hard work, consistency, and support from faculty made my placement journey successful."
+
+#### Pallavi Pawar
+CSE | 2024
+4.5 LPA at Healthtech
+"The training and mentorship I received here played a key role in building my confidence and skills."
+
+#### Anjali chillate
+CSE | 2024
+4.5 LPA at Capgemini
+"Believe in yourself and trust the process—success will follow."
+
+#### Shikha Digarse
+CSE | 2026
+2.5 LPA at NFPL
+"My college gave me the platform to learn, grow, and achieve my career goals."
+
+#### MOIN KHAN
+CSE | 2024
+4 LPA at CRESTCODE
+"Stay focused, keep learning, and never give up—your opportunity will come."
+
+#### Piyush Jain
+CSE | 2025
+3.5 LPA at TCS
+"The placement cell and faculty support helped me turn my dreams into reality."
+
+#### Kumkum Prajapati
+CSE | 2024
+4 LPA at LECEIL TECH
+"Success is the result of preparation and dedication—start early and stay consistent."
+
+#### Khushi Adlak
+CSE | 2024
+3.25 at TECH MAHINDRA
+"I thank my college for shaping my future and helping me secure my dream job."
+
+#### VAANI DHOTE
+CSE | 2024
+3.25 at TECH MAHINDRA
+"Keep improving your skills and grab every opportunity—you will succeed."
+
+#### Komal Verma
+CSE | 2024
+4 LPA at Cognizant
+"Success comes to those who stay consistent and never stop learning."
+
+#### Ayushi Vishwakarma
+CSE | 2024
+4.5 LPA at Capgemini
+"My journey was not easy, but the support and guidance from my college made it possible"
+
+#### Samay Khatarkar
+POLY(ME) | 2025
+2.5 at Gabriel India
+"Focus on your skills, and opportunities will automatically find you."
+
+#### Sangam Jain
+CSE | 2026
+2.5 LPA at NFPL
+"Stay patient, keep improving, and trust your preparation."
+
+#### Arya Gupta
+CSE | 2026
+2.5 LPA at NFPL
+"Every small effort counts—keep moving forward and success will follow."
+
+#### Anshika Solanki
+AI&DS | 2024
+5 LPA at INFOCEPTS
+"The placement journey taught me discipline, dedication, and determination."
+
+#### PRIYANSHU SONI
+CSE | 2024
+3.5 LAP at TCS
+
+## Student Success Stories
+
+"Believe in your potential and make the most of every opportunity."
+
+#### Harshit Soni
+CSE | 2024
+3.5 LPA at TCS
+"With the right mindset and guidance, nothing is impossible."
+
+### Prof. Bhavesh Khasdev
+
+Head - Training & Placement
+Assistant Professor, AD
+
+#### Our Objective
+The T&P Cell serves as a facilitator for students to get placements in various companies of repute. We work dedicatedly to build industry-ready professionals through continuous skill development and career counseling.
+
+#### Departmental Placement Coordinators
+- 
+                             +91 87700-72150
+
+- 
+                             tpo@sbitm.edu.in
+
+- 
+                             Placement Cell,
+                            Admin Block
+
+[Contact TPO Cell](http://127.0.0.1:5000/contact)
+
+## SBITM.
+
+Shri Balaji Institute of Technology & Management is dedicated to providing high-quality technical education and fostering innovation in the heart of Madhya Pradesh.
+
+#### Quick Links
+- [About Institution](http://127.0.0.1:5000/about)
+- [Admissions](http://127.0.0.1:5000/admission)
+- [Placements](http://127.0.0.1:5000/placement)
+- [Activities](http://127.0.0.1:5000/activities)
+- [News & Events](http://127.0.0.1:5000/news)
+[About Institution](http://127.0.0.1:5000/about)
+[Admissions](http://127.0.0.1:5000/admission)
+[Placements](http://127.0.0.1:5000/placement)
+[Activities](http://127.0.0.1:5000/activities)
+[News & Events](http://127.0.0.1:5000/news)
+
+#### Academics
+- [Department Hub](http://127.0.0.1:5000/departments)
+- [Our Faculty](http://127.0.0.1:5000/faculty)
+- [Governance & Committee](http://127.0.0.1:5000/governance)
+[Department Hub](http://127.0.0.1:5000/departments)
+[Our Faculty](http://127.0.0.1:5000/faculty)
+[Governance & Committee](http://127.0.0.1:5000/governance)
+
+#### Reach Us
+-  Betul-Bhopal Highway, Betul
+                            (M.P.)
+-  +91 87700-72150
+-  admission@sbitm.in
+© 2026 SBITM College. All Rights Reserved. | [Privacy Policy](http://127.0.0.1:5000/placement)

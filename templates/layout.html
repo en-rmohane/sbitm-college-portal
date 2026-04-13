@@ -75,9 +75,13 @@
                 <li class="dropdown">
                     <a href="{{ url_for('academics') }}">Academics <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i></a>
                     <ul class="dropdown-menu">
+                        <li><a href="{{ url_for('academics') }}"><i class="fas fa-info-circle"></i> Overview</a></li>
+                        <li><a href="{{ url_for('academic_programs') }}"><i class="fas fa-graduation-cap"></i> Programs</a></li>
+                        <li><a href="{{ url_for('innovative_teaching') }}"><i class="fas fa-lightbulb"></i> Innovative Teaching</a></li>
                         <li><a href="{{ url_for('academics', sem='odd') }}"><i class="fas fa-calendar-alt"></i> Odd Semester Calendar</a></li>
                         <li><a href="{{ url_for('academics', sem='even') }}"><i class="fas fa-calendar-check"></i> Even Semester Calendar</a></li>
                         <li><a href="{{ url_for('public_timetable') }}"><i class="fas fa-clock"></i> Class Timetable</a></li>
+                        <li><a href="{{ url_for('rules_regulations') }}"><i class="fas fa-file-contract"></i> Rules & Regulations</a></li>
                     </ul>
                 </li>
                 <li class="dropdown">
@@ -97,16 +101,26 @@
                     </ul>
                 </li>
                 <li class="dropdown">
+                    <a href="{{ url_for('placement') }}">Placements <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="{{ url_for('placement_overview') }}"><i class="fas fa-briefcase"></i> Introduction</a></li>
+                        <li><a href="{{ url_for('placement') }}"><i class="fas fa-building"></i> Company Visited</a></li>
+                        <li><a href="{{ url_for('placement_edc') }}"><i class="fas fa-rocket"></i> Entrepreneurship (EDC)</a></li>
+                        <li><a href="{{ url_for('placement_alumni') }}"><i class="fas fa-user-friends"></i> Alumni Association</a></li>
+                        <li><a href="{{ url_for('governance_iic') }}"><i class="fas fa-vial"></i> Institution's Innovation (IIC)</a></li>
+                        <li><a href="{{ url_for('placement') }}#gallery"><i class="fas fa-images"></i> Placement Gallery</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
                     <a href="#">Governance & Committee <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i></a>
                     <ul class="dropdown-menu">
                         <li><a href="{{ url_for('governance') }}">Institutional Governance</a></li>
-                        <li><a href="{{ url_for('placement') }}">Training & Placement</a></li>
                         <li><a href="{{ url_for('governance_iqac') }}">IQAC</a></li>
-                        <li><a href="{{ url_for('governance_iic') }}">IIC</a></li>
                         <li><a href="{{ url_for('governance_iiit') }}">IIIT Cell</a></li>
                         <li><a href="{{ url_for('governance_nss') }}">NSS</a></li>
                         <li><a href="{{ url_for('online_women_redressal') }}" style="color: var(--accent) !important; font-weight: 600;">Online Women Redressal</a></li>
                         <li><a href="{{ url_for('affiliations') }}">Affiliations & Approvals</a></li>
+                        <li><a href="{{ url_for('public_disclosure') }}"><i class="fas fa-file-contract mr-1" style="color: var(--accent);"></i> Public Disclosure</a></li>
                         <hr style="margin: 5px 0; border: none; border-top: 1px solid rgba(255,255,255,0.05);">
                         <li><a href="{{ url_for('committees') }}" style="color: var(--accent) !important; font-weight: 700;">All Committees List</a></li>
                     </ul>

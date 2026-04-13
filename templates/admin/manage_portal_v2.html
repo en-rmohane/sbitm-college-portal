@@ -1,0 +1,43 @@
+{% extends "admin/layout_admin.html" %}
+
+{% block admin_title %}Manage Premium Portal (V2){% endblock %}
+{% block title %}Manage Premium Portal (V2){% endblock %}
+{% block heading %}Premium Content Management{% endblock %}
+{% block subheading %}Dynamically update the advanced academic and placement sections.{% endblock %}
+
+{% block content %}
+<div class="premium-card">
+    <div style="padding: 32px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+            <h4 style="margin: 0;">Portal Content Editor</h4>
+            <span class="badge" style="background: var(--accent); color: white;">JSON Format</span>
+        </div>
+        
+        <div class="alert alert-info" style="margin-bottom: 24px; background: #e0f2fe; color: #0369a1; padding: 16px; border-radius: 8px; font-size: 0.9rem;">
+            <i class="fas fa-info-circle" style="margin-right: 10px;"></i>
+            This section allows you to edit the high-fidelity content for Programs, EDC, and Alumni. Please maintain the JSON structure when editing.
+        </div>
+
+        <form action="{{ url_for('manage_portal_v2') }}" method="POST">
+            <div style="margin-bottom: 24px;">
+                <textarea name="content_json" id="json_editor" rows="25" 
+                    style="width: 100%; font-family: 'Consolas', 'Monaco', monospace; font-size: 0.9rem; padding: 20px; border: 1.5px solid var(--border); border-radius: 12px; background: #f8fafc; color: #334155; line-height: 1.5;">{{ content_json }}</textarea>
+            </div>
+            
+            <div style="display: flex; gap: 16px;">
+                <button type="submit" class="btn btn-primary" style="padding: 12px 32px;">Save Changes</button>
+                <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline" style="padding: 12px 32px;">Back to Dashboard</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    #json_editor:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.1);
+        background: white;
+    }
+</style>
+{% endblock %}

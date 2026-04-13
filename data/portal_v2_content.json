@@ -1,0 +1,41 @@
+{
+    "academics": {
+        "programs": {
+            "title": "Academic Programs",
+            "description": "SBITM offers a wide range of undergraduate and polytechnic programs designed to meet the evolving needs of the industry.",
+            "courses": [
+                {"name": "B.Tech in Computer Science & Engineering", "seats": 90, "duration": "4 Years"},
+                {"name": "B.Tech in Artificial Intelligence & Data Science", "seats": 60, "duration": "4 Years"},
+                {"name": "B.Tech in Civil Engineering", "seats": 30, "duration": "4 Years"},
+                {"name": "B.Tech in Mechanical Engineering", "seats": 30, "duration": "4 Years"},
+                {"name": "B.Tech in Electrical Engineering", "seats": 60, "duration": "4 Years"},
+                {"name": "Diploma (Polytechnic)", "seats": 60, "duration": "3 Years"}
+            ]
+        },
+        "teaching_methodologies": {
+            "title": "Innovative Teaching Methodologies",
+            "points": [
+                {"title": "Project Based Learning", "description": "Integrating real-world projects into the curriculum to enhance practical understanding."},
+                {"title": "Digital Classrooms", "description": "Smart classrooms equipped with modern AV tools for interactive learning."},
+                {"title": "Industrial Visits", "description": "Regular visits to leading organizations to bridge the gap between theory and practice."},
+                {"title": "Mentorship Program", "description": "Dedicated faculty mentors for every student to guide academic and personal growth."}
+            ]
+        },
+        "rules_regulations": {
+            "title": "Rules & Regulations",
+            "content": "All students are expected to maintain the highest standards of discipline and professional conduct. Minimum 75% attendance is mandatory for appearing in university examinations."
+        }
+    },
+    "placements": {
+        "introduction": "The Training & Placement Cell at SBITM acts as a bridge between the academic world and the corporate industry.",
+        "edc_cell": {
+            "title": "Entrepreneurship Development Cell (EDC)",
+            "vision": "To foster entrepreneurship spirit among students and provide a platform for innovative ideas.",
+            "activities": ["Business Plan Competitions", "Startup Workshops", "Incubation Support"]
+        },
+        "alumni": {
+            "title": "Alumni Association",
+            "description": "Our global network of alumni continues to support the institution through mentorship and placement assistance."
+        }
+    }
+}

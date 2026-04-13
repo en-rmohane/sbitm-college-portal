@@ -1,0 +1,305 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<!-- Department Hero -->
+<section style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('{{ url_for('static', filename='images/college_building.jpg') }}'); background-size: cover; background-position: center; color: white; padding: 120px 0; position: relative; overflow: hidden;">
+    <div class="container animate-on-scroll fade-up">
+        <div style="display: flex; flex-direction: column; align-items: start; max-width: 800px;">
+            <div style="background: {{ dept.theme_color }}; padding: 12px 25px; border-radius: 50px; font-size: 0.85rem; font-weight: 700; margin-bottom: 25px; border: 1px solid rgba(255,255,255,0.2); text-transform: uppercase; letter-spacing: 1px; box-shadow: var(--shadow-md);">
+                Department of Excellence
+            </div>
+            <h1 style="font-size: 3.5rem; font-weight: 800; margin-bottom: 15px; line-height: 1.1; text-shadow: 2px 2px 10px rgba(0,0,0,0.5);">{{ dept.name }}</h1>
+            <p style="font-size: 1.25rem; opacity: 0.9; font-style: italic; background: rgba(0,0,0,0.3); padding: 5px 15px; border-radius: 5px;">{{ dept.tagline }}</p>
+        </div>
+    </div>
+</section>
+
+<!-- SIRT-Style Horizontal Tab Navigation -->
+<div style="background: white; border-bottom: 1px solid #eee; position: sticky; top: 75px; z-index: 1000; box-shadow: var(--shadow-sm);">
+    <div class="container">
+        <div class="dept-tabs-container" style="display: flex; overflow-x: auto; gap: 0; scrollbar-width: none;">
+            <button class="dept-tab active" onclick="switchTab(event, 'about')">About</button>
+            <button class="dept-tab" onclick="switchTab(event, 'pos')">POs/PEOs/PSOs</button>
+            <button class="dept-tab" onclick="switchTab(event, 'facilities')">Facilities</button>
+            <button class="dept-tab" onclick="switchTab(event, 'cocurricular')">Co-Curricular</button>
+            <button class="dept-tab" onclick="switchTab(event, 'achievements')">Achievements</button>
+            <button class="dept-tab" onclick="switchTab(event, 'faculty')">Faculty</button>
+            <button class="dept-tab" onclick="switchTab(event, 'placements')">Placements</button>
+            <button class="dept-tab" onclick="switchTab(event, 'links')">Important Links</button>
+        </div>
+    </div>
+</div>
+
+<div class="container section-padding">
+    <!-- About Tab -->
+    <div id="about" class="tab-content active animate-on-scroll">
+        <div class="grid-2" style="gap: 50px; align-items: start;">
+            <div>
+                <h2 style="color: var(--primary); margin-bottom: 25px;">About the Department</h2>
+                <p style="color: var(--text-main); line-height: 1.8; font-size: 1.1rem; margin-bottom: 30px;">{{ dept.description }}</p>
+                
+                <div class="grid-2" style="gap: 20px;">
+                    <div style="background: var(--bg-off-white); padding: 25px; border-radius: var(--radius-md);">
+                        <h4 style="color: var(--primary); margin-bottom: 15px;"><i class="fas fa-eye"></i> Vision</h4>
+                        <p style="font-size: 0.95rem; color: var(--text-muted);">{{ dept.vision if dept.vision else 'To provide excellence in engineering education and foster innovation.' }}</p>
+                    </div>
+                    <div style="background: var(--bg-off-white); padding: 25px; border-radius: var(--radius-md);">
+                        <h4 style="color: var(--primary); margin-bottom: 15px;"><i class="fas fa-bullseye"></i> Mission</h4>
+                        <p style="font-size: 0.95rem; color: var(--text-muted);">{{ dept.mission if dept.mission else 'To empower students with technical skills and professional ethics.' }}</p>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <div class="clean-card" style="padding: 30px; text-align: center;">
+                    <div style="width: 150px; height: 150px; border-radius: 50%; margin: 0 auto 20px; border: 5px solid var(--bg-off-white); overflow: hidden;">
+                        <img src="{{ url_for('static', filename='images/faculty/' + dept.hod.image) if dept.hod.image else url_for('static', filename='images/faculty_placeholder.jpg') }}" alt="HOD" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <h3 style="color: var(--primary); margin-bottom: 5px;">{{ dept.hod.name }}</h3>
+                    <p style="color: var(--accent); font-weight: 600; font-size: 0.95rem; margin-bottom: 15px;">{{ dept.hod.role }}</p>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; font-style: italic; margin-bottom: 20px;">"{{ dept.hod.quote }}"</p>
+                    <a href="{{ url_for('faculty_detail', id=dept.hod.faculty_id) if dept.hod.faculty_id else '#' }}" class="btn btn-outline btn-sm">View HOD Profile</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- POs/PEOs/PSOs Tab -->
+    <div id="pos" class="tab-content">
+        <h2 style="color: var(--primary); margin-bottom: 30px;">Program Outcomes & Objectives</h2>
+        <div class="clean-card" style="padding: 40px; margin-bottom: 30px;">
+            <h3 style="color: var(--accent); margin-bottom: 20px;">Program Educational Objectives (PEOs)</h3>
+            <ul class="styled-list">
+                <li>Graduates will successfully utilize their technical knowledge in their professional career.</li>
+                <li>Graduates will demonstrate professional ethics and lead towards sustainable development.</li>
+                <li>Graduates will engage in life-long learning to adapt to changing technology.</li>
+            </ul>
+        </div>
+        <div class="clean-card" style="padding: 40px;">
+            <h3 style="color: var(--accent); margin-bottom: 20px;">Program Specific Outcomes (PSOs)</h3>
+            <ul class="styled-list">
+                <li>Ability to design and develop complex systems using modern toolsets.</li>
+                <li>Ability to apply core engineering principles to solve real-world industrial problems.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Facilities Tab -->
+    <div id="facilities" class="tab-content">
+        <h2 style="color: var(--primary); margin-bottom: 30px;">Laboratories & Research Facilities</h2>
+        <div class="grid-2" style="gap: 30px;">
+            {% for lab in dept.labs %}
+            <div class="clean-card" style="overflow: hidden; padding: 0;">
+                <div style="height: 200px;">
+                    <img src="{{ url_for('static', filename='images/labs/' + lab.image) if lab.image else url_for('static', filename='images/college_building.jpg') }}" alt="{{ lab.name }}" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div style="padding: 25px;">
+                    <h4 style="color: var(--primary); margin-bottom: 10px;">{{ lab.name }}</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">{{ lab.description }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Co-Curricular Tab -->
+    <div id="cocurricular" class="tab-content">
+        <h2 style="color: var(--primary); margin-bottom: 30px;">Workshops & Seminars</h2>
+        <div class="grid-3" style="gap: 20px;">
+            <div class="clean-card text-center" style="padding: 30px;">
+                <i class="fas fa-users-cog" style="font-size: 2.5rem; color: var(--accent); margin-bottom: 20px;"></i>
+                <h4>Industrial Training</h4>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">Regular 15-day training sessions for practical exposure.</p>
+            </div>
+            <div class="clean-card text-center" style="padding: 30px;">
+                <i class="fas fa-certificate" style="font-size: 2.5rem; color: var(--accent); margin-bottom: 20px;"></i>
+                <h4>Expert Lectures</h4>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">Guest lectures from industry leaders and academic pioneers.</p>
+            </div>
+            <div class="clean-card text-center" style="padding: 30px;">
+                <i class="fas fa-microscope" style="font-size: 2.5rem; color: var(--accent); margin-bottom: 20px;"></i>
+                <h4>Tech-Fests</h4>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">Annual departmental events to showcase student innovations.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Achievements Tab -->
+    <div id="achievements" class="tab-content">
+        <h2 style="color: var(--primary); margin-bottom: 30px;">Recent Accolades</h2>
+        <div class="clean-card">
+            <table class="table" style="width: 100%;">
+                <thead style="background: var(--bg-off-white);">
+                    <tr>
+                        <th style="padding: 15px;">Event Name</th>
+                        <th style="padding: 15px;">Student/Faculty</th>
+                        <th style="padding: 15px;">Achievement</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding: 15px;">Smart India Hackathon</td>
+                        <td style="padding: 15px;">Final Year Team</td>
+                        <td style="padding: 15px; color: var(--success); font-weight: 600;">Finalists</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 15px;">RGPV Nodal Sports</td>
+                        <td style="padding: 15px;">Multiple Students</td>
+                        <td style="padding: 15px; color: var(--success); font-weight: 600;">Gold Medalists</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Faculty Tab -->
+    <div id="faculty" class="tab-content">
+        <h2 style="color: var(--primary); margin-bottom: 30px;">Our Teaching Staff</h2>
+        <div class="grid-3" style="gap: 30px;">
+            {% for member in faculty %}
+            <div class="clean-card text-center" style="padding: 25px;">
+                <div style="width: 100px; height: 100px; border-radius: 50%; margin: 0 auto 15px; overflow: hidden; border: 3px solid var(--primary-light);">
+                    <img src="{{ url_for('static', filename='images/faculty/' + member.image) if member.image else url_for('static', filename='images/faculty_placeholder.jpg') }}" alt="{{ member.name }}" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <h4 style="margin-bottom: 5px;">{{ member.name }}</h4>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">{{ member.designation }}</p>
+                <a href="{{ url_for('faculty_detail', id=member.id) }}" class="btn btn-outline btn-xs">View Profile</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Placements Tab -->
+    <div id="placements" class="tab-content">
+        <h2 style="color: var(--primary); margin-bottom: 30px;">Recent Department Placements</h2>
+        <div class="grid-3" style="gap: 20px;">
+            {% for story in placements %}
+            <div class="clean-card text-center" style="padding: 20px;">
+                <div style="width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 15px; overflow: hidden; border: 2px solid var(--accent);">
+                    <img src="{{ url_for('static', filename='images/placements/' + story.image) if story.image else url_for('static', filename='images/sbitm_logo.png') }}" alt="{{ story.name }}" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <h4 style="margin-bottom: 5px;">{{ story.name }}</h4>
+                <p style="font-size: 0.85rem; color: var(--accent); font-weight: 600;">{{ story.company }}</p>
+                <p style="font-size: 0.8rem; color: var(--text-muted);">Package: {{ story.package }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Links Tab -->
+    <div id="links" class="tab-content">
+        <h2 style="color: var(--primary); margin-bottom: 30px;">Department Resources</h2>
+        <div class="grid-2" style="gap: 20px;">
+            <a href="{{ url_for('public_timetable') }}?dept={{ dept.id }}" class="clean-card" style="display: flex; justify-content: space-between; align-items: center; padding: 25px; text-decoration: none;">
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <div style="background: var(--bg-off-white); width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 1.25rem;">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h4 style="margin: 0;">Class Timetable</h4>
+                </div>
+                <i class="fas fa-chevron-right text-muted"></i>
+            </a>
+            <a href="{{ url_for('academics') }}" class="clean-card" style="display: flex; justify-content: space-between; align-items: center; padding: 25px; text-decoration: none;">
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <div style="background: var(--bg-off-white); width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 1.25rem;">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h4 style="margin: 0;">Academic Calendar</h4>
+                </div>
+                <i class="fas fa-chevron-right text-muted"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .dept-tabs-container::-webkit-scrollbar { display: none; }
+    
+    .dept-tab {
+        padding: 20px 25px;
+        border: none;
+        background: transparent;
+        color: var(--text-muted);
+        font-weight: 600;
+        font-size: 0.9rem;
+        cursor: pointer;
+        position: relative;
+        transition: all 0.3s;
+        white-space: nowrap;
+    }
+    
+    .dept-tab:hover {
+        color: var(--primary);
+    }
+    
+    .dept-tab.active {
+        color: var(--primary);
+    }
+    
+    .dept-tab.active::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: var(--accent);
+    }
+    
+    .tab-content {
+        display: none;
+    }
+    
+    .tab-content.active {
+        display: block;
+    }
+
+    .styled-list {
+        list-style: none;
+    }
+    
+    .styled-list li {
+        margin-bottom: 15px;
+        padding-left: 30px;
+        position: relative;
+    }
+    
+    .styled-list li::before {
+        content: '\f00c';
+        font-family: 'Font Awesome 5 Free';
+        font-weight: 900;
+        position: absolute;
+        left: 0;
+        color: var(--accent);
+    }
+</style>
+
+<script>
+    function switchTab(evt, tabName) {
+        var i, tabcontent, tablinks;
+        tabcontent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].style.display = "none";
+            tabcontent[i].classList.remove("active");
+        }
+        tablinks = document.getElementsByClassName("dept-tab");
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].classList.remove("active");
+        }
+        document.getElementById(tabName).style.display = "block";
+        document.getElementById(tabName).classList.add("active");
+        evt.currentTarget.classList.add("active");
+        
+        // Push state to URL if needed
+        // window.location.hash = tabName;
+    }
+
+    // Check for hash on load
+    window.addEventListener('load', function() {
+        var hash = window.location.hash.replace('#', '');
+        if (hash) {
+            var tabBtn = Array.from(document.querySelectorAll('.dept-tab')).find(btn => btn.innerText.toLowerCase().includes(hash.toLowerCase()) || (hash == 'pos' && btn.innerText.includes('POs')));
+            if (tabBtn) tabBtn.click();
+        }
+    });
+</script>
+{% endblock %}

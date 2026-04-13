@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container section-padding">
+    <div class="text-center animate-on-scroll fade-up" style="margin-bottom: 60px;">
+        <span style="color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">Global Network</span>
+        <h1 class="section-title">{{ content.title }}</h1>
+        <p style="color: var(--text-muted); max-width: 800px; margin: 0 auto;">
+            {{ content.description }}
+        </p>
+    </div>
+
+    <div class="grid-3" style="gap: 30px;">
+        <div class="clean-card animate-on-scroll text-center" style="padding: 40px;">
+            <div style="background: var(--bg-off-white); width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 25px; color: var(--primary); font-size: 1.5rem;">
+                <i class="fas fa-handshake"></i>
+            </div>
+            <h4 style="margin-bottom: 15px;">Mentorship</h4>
+            <p style="font-size: 0.95rem; color: var(--text-muted);">Alumni provide guidance and mentorship to current students for career planning.</p>
+        </div>
+        <div class="clean-card animate-on-scroll text-center" style="padding: 40px;">
+            <div style="background: var(--bg-off-white); width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 25px; color: var(--primary); font-size: 1.5rem;">
+                <i class="fas fa-network-wired"></i>
+            </div>
+            <h4 style="margin-bottom: 15px;">Networking</h4>
+            <p style="font-size: 0.95rem; color: var(--text-muted);">Stay connected with fellow graduates and explore collaborative opportunities.</p>
+        </div>
+        <div class="clean-card animate-on-scroll text-center" style="padding: 40px;">
+            <div style="background: var(--bg-off-white); width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 25px; color: var(--primary); font-size: 1.5rem;">
+                <i class="fas fa-gift"></i>
+            </div>
+            <h4 style="margin-bottom: 15px;">Giving Back</h4>
+            <p style="font-size: 0.95rem; color: var(--text-muted);">Opportunities for alumni to contribute to institutional growth and student support.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
