@@ -906,6 +906,14 @@ def committees():
     committees_data = utils.load_json('committees.json')
     return render_template('committees.html', committee_categories=committees_data)
 
+@app.route('/governance/women-redressal')
+def online_women_redressal():
+    committees_data = utils.load_json('committees.json')
+    # Find the Women Redressal Committee in the Student Welfare category
+    student_welfare = committees_data.get('Student Welfare', [])
+    committee = next((c for c in student_welfare if "Women Redressal" in c.get('name', '')), None)
+    return render_template('online_women_redressal.html', committee=committee)
+
 @app.route('/news')
 def news():
     news_items = utils.load_json('news.json')
