@@ -12,7 +12,7 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- CSS -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style_v2.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style_v2.css', v='2.1') }}">
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
     <link rel="shortcut icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
@@ -279,7 +279,131 @@
                 observer.observe(el);
             });
         });
+
+        // Admission Modal Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('admissionModal');
+            const closeBtn = document.getElementById('closeAdmission');
+            const enquiryForm = document.getElementById('enquiryForm');
+            const successMsg = document.getElementById('enquirySuccess');
+
+            // Show modal after 2 seconds if not shown this session
+            if (!sessionStorage.getItem('admissionModalShown')) {
+                setTimeout(() => {
+                    if (modal) {
+                        modal.classList.add('active');
+                        sessionStorage.setItem('admissionModalShown', 'true');
+                    }
+                }, 2000);
+            }
+
+            if (closeBtn) {
+                closeBtn.addEventListener('click', () => {
+                    modal.classList.remove('active');
+                });
+            }
+
+            window.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+
+            // Form Submission
+            if (enquiryForm) {
+                enquiryForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const submitBtn = document.getElementById('submitEnquiry');
+                    const originalText = submitBtn.innerText;
+                    
+                    submitBtn.innerText = 'Submitting...';
+                    submitBtn.disabled = true;
+
+                    const formData = new FormData(enquiryForm);
+                    
+                    try {
+                        const response = await fetch('/submit-enquiry', {
+                            method: 'POST',
+                            body: formData,
+                            headers: {
+                                'X-CSRFToken': formData.get('csrf_token')
+                            }
+                        });
+
+                        const result = await response.json();
+                        
+                        if (result.status === 'success') {
+                            enquiryForm.style.display = 'none';
+                            successMsg.style.display = 'block';
+                        } else {
+                            alert('Error: ' + (result.message || 'Something went wrong. Please try again.'));
+                            submitBtn.innerText = originalText;
+                            submitBtn.disabled = false;
+                        }
+                    } catch (error) {
+                        console.error('Submission Error:', error);
+                        alert('Error connecting to server. Please check your connection.');
+                        submitBtn.innerText = originalText;
+                        submitBtn.disabled = false;
+                    }
+                });
+            }
+        });
     </script>
+    <!-- Admission Modal -->
+    <div class="admission-overlay" id="admissionModal">
+        <div class="admission-modal">
+            <div class="admission-header">
+                <span class="close-admission" id="closeAdmission">&times;</span>
+                <i class="fas fa-university" style="font-size: 2.5rem; margin-bottom: 15px; color: var(--accent);"></i>
+                <h2>ADMISSION OPEN</h2>
+                <p>Session 2027-28 | Transform Your Future</p>
+            </div>
+            <div class="admission-body">
+                <form id="enquiryForm" class="enquiry-form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <div class="form-group">
+                        <label for="student_name">Full Name *</label>
+                        <input type="text" id="student_name" name="name" class="form-input" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="grid-2" style="gap: 15px;">
+                        <div class="form-group">
+                            <label for="student_email">Email Address *</label>
+                            <input type="email" id="student_email" name="email" class="form-input" placeholder="example@mail.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="student_phone">Mobile Number *</label>
+                            <input type="tel" id="student_phone" name="phone" class="form-input" placeholder="+91 XXXXX XXXXX" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="student_course">Interested Course *</label>
+                        <select id="student_course" name="course" class="form-input" required>
+                            <option value="" disabled selected>Select a Course</option>
+                            <option value="B.Tech CSE">B.Tech - Computer Science & Engineering</option>
+                            <option value="B.Tech AI-DS">B.Tech - AI & Data Science</option>
+                            <option value="B.Tech Civil">B.Tech - Civil Engineering</option>
+                            <option value="B.Tech Mechanical">B.Tech - Mechanical Engineering</option>
+                            <option value="B.Tech Electrical">B.Tech - Electrical Engineering</option>
+                            <option value="Polytechnic">Polytechnic (Diploma)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="student_message">Any Message (Optional)</label>
+                        <textarea id="student_message" name="message" class="form-input" rows="3" placeholder="Tell us more about your enquiry..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit-enquiry" id="submitEnquiry">Submit Enquiry</button>
+                </form>
+                <div id="enquirySuccess" class="enquiry-success">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Enquiry Submitted!</h3>
+                    <p>Our admission head will contact you shortly.</p>
+                    <button type="button" class="btn btn-primary" onclick="document.getElementById('admissionModal').classList.remove('active')" style="margin-top: 20px;">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     {% block scripts %}{% endblock %}
 </body>
 

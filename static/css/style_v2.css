@@ -1694,4 +1694,168 @@ footer {
         padding: 10px 0;
     }
 }
+
+/* --- ADMISSION ENQUIRY MODAL --- */
+.admission-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.admission-overlay.active {
+    display: flex !important;
+    opacity: 1;
+}
+
+.admission-modal {
+    background: rgba(255, 255, 255, 0.95);
+    width: 100%;
+    max-width: 550px;
+    border-radius: var(--radius-xl);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+    transform: scale(0.9);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.admission-overlay.active .admission-modal {
+    transform: scale(1);
+}
+
+.admission-header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    padding: 30px;
+    text-align: center;
+    position: relative;
+}
+
+.admission-header h2 {
+    color: var(--accent);
+    margin-bottom: 5px;
+    font-size: 1.8rem;
+}
+
+.admission-header p {
+    margin: 0;
+    opacity: 0.9;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.close-admission {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: var(--transition);
+    opacity: 0.7;
+}
+
+.close-admission:hover {
+    opacity: 1;
+    transform: rotate(90deg);
+}
+
+.admission-body {
+    padding: 30px;
+}
+
+.enquiry-form {
+    display: grid;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.form-input {
+    padding: 12px 15px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: var(--transition);
+    background: var(--bg-light);
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(0, 51, 102, 0.1);
+}
+
+.btn-submit-enquiry {
+    background: var(--accent);
+    color: var(--primary-dark);
+    border: none;
+    padding: 15px;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: var(--transition);
+}
+
+.btn-submit-enquiry:hover {
+    background: var(--accent-light);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.enquiry-success {
+    text-align: center;
+    padding: 40px 20px;
+    display: none;
+}
+
+.enquiry-success i {
+    font-size: 4rem;
+    color: #10b981;
+    margin-bottom: 20px;
+}
+
+.enquiry-success h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+@media (max-width: 600px) {
+    .admission-modal {
+        max-width: 100%;
+    }
+    .admission-header {
+        padding: 20px;
+    }
+    .admission-body {
+        padding: 20px;
+    }
+}
 

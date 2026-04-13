@@ -8,6 +8,11 @@ from flask_limiter.util import get_remote_address
 from werkzeug.security import generate_password_hash, check_password_hash
 import utils
 import uuid
+import smtplib
+from email.mime.text import MIMEText
+from email.mime.multipart import MIMEMultipart
+from datetime import datetime
+import json
 
 app = Flask(__name__)
 
@@ -149,6 +154,80 @@ def index():
     stories = placement_data.get('stories', []) if placement_data else []
     announcements = utils.load_json('announcements.json')
     return render_template('index.html', news=news_items, stories=stories, announcements=announcements)
+
+def send_enquiry_email(data):
+    """Sends an email to the admission head with enquiry details."""
+    recipient = os.environ.get('ADMISSION_HEAD_EMAIL', 'admissionhead@sbitm.in')
+    smtp_server = os.environ.get('SMTP_SERVER', 'smtp.gmail.com')
+    smtp_port = int(os.environ.get('SMTP_PORT', 587))
+    smtp_user = os.environ.get('SMTP_USER')
+    smtp_pass = os.environ.get('SMTP_PASS')
+
+    if not smtp_user or not smtp_pass:
+        print("Warning: SMTP credentials not set. Skipping email sending.")
+        return False
+
+    msg = MIMEMultipart()
+    msg['From'] = smtp_user
+    msg['To'] = recipient
+    msg['Subject'] = f"New Admission Enquiry: {data['name']}"
+
+    body = f"""
+    New Admission Enquiry Received:
+    
+    Name: {data['name']}
+    Email: {data['email']}
+    Phone: {data['phone']}
+    Course: {data['course']}
+    Message: {data['message']}
+    Date: {data['timestamp']}
+    """
+    msg.attach(MIMEText(body, 'plain'))
+
+    try:
+        server = smtplib.SMTP(smtp_server, smtp_port)
+        server.starttls()
+        server.login(smtp_user, smtp_pass)
+        server.send_message(msg)
+        server.quit()
+        return True
+    except Exception as e:
+        print(f"Error sending email: {e}")
+        return False
+
+@app.route('/submit-enquiry', methods=['POST'])
+def submit_enquiry():
+    name = request.form.get('name')
+    email = request.form.get('email')
+    phone = request.form.get('phone')
+    course = request.form.get('course')
+    message = request.form.get('message')
+
+    if not all([name, email, phone, course]):
+        from flask import jsonify
+        return jsonify({'status': 'error', 'message': 'Missing required fields'}), 400
+
+    new_enquiry = {
+        'id': str(uuid.uuid4()),
+        'name': name,
+        'email': email,
+        'phone': phone,
+        'course': course,
+        'message': message,
+        'timestamp': datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+    }
+
+    # Save to JSON
+    enquiries = utils.load_json('enquiries.json')
+    if not isinstance(enquiries, list): enquiries = []
+    enquiries.append(new_enquiry)
+    utils.save_json('enquiries.json', enquiries)
+
+    # Send Email
+    send_enquiry_email(new_enquiry)
+
+    from flask import jsonify
+    return jsonify({'status': 'success', 'message': 'Enquiry submitted successfully'})
 
 # --- Admin Routes ---
 @app.route('/admin/login', methods=['GET', 'POST'])
