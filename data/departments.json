@@ -15,7 +15,7 @@
                 "name": "Python / AI Lab",
                 "icon": "fab fa-python",
                 "color": "#ffd43b",
-                "image": "WhatsApp_Image_2026-04-11_at_1.17.38_PM.jpeg",
+                "image": "WhatsApp_Image_2026-04-11_at_1.17.38_PM.webp",
                 "description": "Equipped with high-end workstations for Machine Learning and Artificial Intelligence projects. Students learn Python, TensorFlow, and PyTorch."
             },
             {
@@ -29,28 +29,28 @@
                 "name": "DATA STRUCTURE",
                 "icon": "fas fa-database",
                 "color": "#f43f5e",
-                "image": "WhatsApp_Image_2026-04-11_at_1.17.34_PM_2.jpeg",
+                "image": "WhatsApp_Image_2026-04-11_at_1.17.34_PM_2.webp",
                 "description": "The Data Structures Lab provides practical exposure to fundamental concepts like arrays, linked lists, stacks, queues, trees, and graphs. It helps students develop problem-solving skills and implement efficient algorithms using programming languages such as C/C++."
             },
             {
                 "name": "OOPM LAB",
                 "icon": "fas fa-database",
                 "color": "#0ea5e9",
-                "image": "WhatsApp_Image_2026-04-11_at_1.17.34_PM_1.jpeg",
+                "image": "WhatsApp_Image_2026-04-11_at_1.17.34_PM_1.webp",
                 "description": "The OOPs Lab focuses on practical implementation of Object-Oriented Programming concepts such as classes, objects, inheritance, polymorphism, encapsulation, and abstraction. It helps students build modular, reusable, and efficient software using languages like C++ and Java."
             },
             {
                 "name": "LINUX LAB",
                 "icon": "",
                 "color": "",
-                "image": "WhatsApp_Image_2026-04-11_at_1.17.38_PM.jpeg",
+                "image": "WhatsApp_Image_2026-04-11_at_1.17.38_PM.webp",
                 "description": "The Linux Lab provides hands-on experience with Linux operating systems, covering commands, shell scripting, file management, and system administration. It helps students develop practical skills for working in real-world server and development environments."
             },
             {
                 "name": "OPERATING SYSTEM",
                 "icon": "",
                 "color": "",
-                "image": "WhatsApp_Image_2026-04-11_at_1.17.35_PM.jpeg",
+                "image": "WhatsApp_Image_2026-04-11_at_1.17.35_PM.webp",
                 "description": "The Operating Systems Lab provides practical knowledge of process management, memory management, file systems, and scheduling algorithms. It helps students understand how operating systems work and develop system-level problem-solving skills."
             }
         ],
@@ -58,7 +58,7 @@
             "name": "Dr. Pankaj Singh Sisodiya",
             "role": "Head of Department",
             "quote": "\"We strive to make our students not just engineers, but innovators who solve real-world problems.\"",
-            "image": "pankaj_sir_hod.jpg",
+            "image": "pankaj_sir_hod.webp",
             "faculty_id": "cse_hod_1"
         }
     },
@@ -78,42 +78,42 @@
                 "name": "Machine Learning",
                 "icon": "fas fa-robot",
                 "color": "var(--accent)",
-                "image": "WhatsApp_Image_2026-04-11_at_3.31.44_PM.jpeg",
+                "image": "WhatsApp_Image_2026-04-11_at_3.31.44_PM.webp",
                 "description": "Specialized lab for deep learning and predictive modeling. Features powerful GPU-enabled systems for intensive computing."
             },
             {
                 "name": "Big Data",
                 "icon": "fas fa-chart-line",
                 "color": "var(--accent)",
-                "image": "WhatsApp_Image_2026-04-11_at_3.30.55_PM_1.jpeg",
+                "image": "WhatsApp_Image_2026-04-11_at_3.30.55_PM_1.webp",
                 "description": "Hadoop and Spark based infrastructure for handling massive datasets and distributed computing environments."
             },
             {
                 "name": "Data Analytics Lab",
                 "icon": "fas fa-chart-line",
                 "color": "var(--accent)",
-                "image": "WhatsApp_Image_2026-04-11_at_3.30.55_PM.jpeg",
+                "image": "WhatsApp_Image_2026-04-11_at_3.30.55_PM.webp",
                 "description": "Emphasizes analyzing large datasets to support decision-making and business intelligence."
             },
             {
                 "name": "Natural Language Processing (NLP) Lab",
                 "icon": "fas fa-chart-line",
                 "color": "var(--accent)",
-                "image": "WhatsApp_Image_2026-04-11_at_1.17.34_PM_1.jpeg",
+                "image": "WhatsApp_Image_2026-04-11_at_1.17.34_PM_1.webp",
                 "description": "Focuses on enabling machines to understand, process, and respond to human language effectively."
             },
             {
                 "name": "Data Science Lab",
                 "icon": "fas fa-chart-line",
                 "color": "var(--accent)",
-                "image": "WhatsApp_Image_2026-04-11_at_1.17.35_PM.jpeg",
+                "image": "WhatsApp_Image_2026-04-11_at_1.17.35_PM.webp",
                 "description": "Covers data analysis, visualization, and interpretation to extract meaningful insights for real-world applications."
             },
             {
                 "name": "Deep Learning Lab",
                 "icon": "fas fa-chart-line",
                 "color": "var(--accent)",
-                "image": "WhatsApp_Image_2026-04-11_at_3.30.39_PM.jpeg",
+                "image": "WhatsApp_Image_2026-04-11_at_3.30.39_PM.webp",
                 "description": "Deals with advanced neural networks and models used in image recognition, speech processing, and AI applications."
             }
         ],
@@ -121,7 +121,7 @@
             "name": "Dr. Pankaj Singh Sisodiya",
             "role": "Head of Department",
             "quote": "Data is the new oil, and AI is the engine. We teach you how to build that engine.",
-            "image": "pankaj_sir_hod.jpg",
+            "image": "pankaj_sir_hod.webp",
             "faculty_id": "8ed053a5-baa7-466c-b6ef-54b370f75316"
         }
     },
@@ -183,49 +183,49 @@
                 "name": "Surveying Lab",
                 "icon": "fas fa-map-marked-alt",
                 "color": "#22c55e",
-                "image": "WhatsApp_Image_2026-04-11_at_12.50.50_PM.jpeg",
+                "image": "WhatsApp_Image_2026-04-11_at_12.50.50_PM.webp",
                 "description": "Equipped with Total Stations, Theodolites, and GPS for accurate land measurement and mapping exercises."
             },
             {
                 "name": "Transportation lab",
                 "icon": "fas fa-road",
                 "color": "#22c55e",
-                "image": "WhatsApp_Image_2026-04-11_at_12.44.17_PM_1.jpeg",
+                "image": "WhatsApp_Image_2026-04-11_at_12.44.17_PM_1.webp",
                 "description": "The Transportation Engineering Lab provides practical knowledge of traffic systems, road materials, and highway engineering concepts. It helps students develop skills in traffic analysis, material testing, and real-world transportation problem solving."
             },
             {
                 "name": "Material Testing Lab",
                 "icon": "fas fa-vials",
                 "color": "#1F2937",
-                "image": "WhatsApp_Image_2026-04-11_at_12.45.24_PM.jpeg",
+                "image": "WhatsApp_Image_2026-04-11_at_12.45.24_PM.webp",
                 "description": "The Material Testing Lab enables students to analyze the strength and properties of construction materials like cement, concrete, and steel. It helps develop practical skills in quality testing, safety standards, and real-world engineering applications."
             },
             {
                 "name": "Engineering Geology",
                 "icon": "fas fa-mountain",
                 "color": "#8D6E63",
-                "image": "WhatsApp_Image_2026-04-11_at_12.51.56_PM.jpeg",
+                "image": "WhatsApp_Image_2026-04-11_at_12.51.56_PM.webp",
                 "description": "The Engineering Geology Lab focuses on the study of rocks, minerals, and geological structures relevant to civil engineering projects. It helps students analyze site conditions, understand soil-rock interactions, and ensure safe and sustainable construction practices."
             },
             {
                 "name": "Soil Mechanics Lab",
                 "icon": "fas fa-layer-group",
                 "color": "#6D4C41",
-                "image": "WhatsApp_Image_2026-04-11_at_12.51.57_PM.jpeg",
+                "image": "WhatsApp_Image_2026-04-11_at_12.51.57_PM.webp",
                 "description": "The Soil Mechanics Lab studies soil behavior under different conditions, including compaction, permeability, and shear strength. It is essential for foundation design and geotechnical engineering applications."
             },
             {
                 "name": "Strength of Material Lab",
                 "icon": "fas fa-dumbbell",
                 "color": "#FB8C00",
-                "image": "WhatsApp_Image_2026-04-11_at_12.48.32_PM.jpeg",
+                "image": "WhatsApp_Image_2026-04-11_at_12.48.32_PM.webp",
                 "description": "This lab examines the mechanical properties of materials under various loads. Students perform tests to understand stress, strain, bending, and torsion for safe structural design."
             },
             {
                 "name": "Fluid Mechanics Lab",
                 "icon": "fas fa-water",
                 "color": "#0288D1",
-                "image": "WhatsApp_Image_2026-04-11_at_12.49.48_PM.jpeg",
+                "image": "WhatsApp_Image_2026-04-11_at_12.49.48_PM.webp",
                 "description": "The Fluid Mechanics Lab explores fluid behavior, pressure measurement, and flow dynamics. It helps students apply concepts to real-world systems like pipelines, open channels, and hydraulic machines."
             },
             {
@@ -267,7 +267,7 @@
                 "name": "Electrical Machine Lab",
                 "icon": "fas fa-charging-station",
                 "color": "#a855f7",
-                "image": "WhatsApp_Image_2026-04-12_at_6.28.33_PM.jpeg",
+                "image": "WhatsApp_Image_2026-04-12_at_6.28.33_PM.webp",
                 "description": "Equipped with various DC and AC machines, transformers, and control panels for practical studies in electrical machines and drives."
             },
             {
@@ -281,42 +281,42 @@
                 "name": "Power Electronics & Microprocessor Lab",
                 "icon": "fas fa-microchip",
                 "color": "#a855f7",
-                "image": "WhatsApp_Image_2026-04-12_at_6.29.07_PM.jpeg",
+                "image": "WhatsApp_Image_2026-04-12_at_6.29.07_PM.webp",
                 "description": "Features state-of-the-art power electronic modules and microprocessor kits for advanced digital control and conversion studies."
             },
             {
                 "name": "Project Lab",
                 "icon": "fas fa-project-diagram",
                 "color": "#a855f7",
-                "image": "WhatsApp_Image_2026-04-12_at_6.30.32_PM.jpeg",
+                "image": "WhatsApp_Image_2026-04-12_at_6.30.32_PM.webp",
                 "description": "Dedicated space for final year projects, prototyping, and innovative research development."
             },
             {
                 "name": "Instrumentation Lab",
                 "icon": "fas fa-tools",
                 "color": "#a855f7",
-                "image": "WhatsApp_Image_2026-04-12_at_6.30.59_PM.jpeg",
+                "image": "WhatsApp_Image_2026-04-12_at_6.30.59_PM.webp",
                 "description": "Equipped with sensors, transducers, and measuring instruments for studying measurement techniques and industrial automation."
             },
             {
                 "name": "Network Analysis & Control System Lab",
                 "icon": "fas fa-network-wired",
                 "color": "#a855f7",
-                "image": "WhatsApp_Image_2026-04-12_at_6.31.24_PM.jpeg",
+                "image": "WhatsApp_Image_2026-04-12_at_6.31.24_PM.webp",
                 "description": "Focuses on circuit analysis, network theorems, and the study of feedback control systems and their stability."
             },
             {
                 "name": "Power System Lab",
                 "icon": "fas fa-power-off",
                 "color": "#a855f7",
-                "image": "WhatsApp_Image_2026-04-12_at_6.32.05_PM.jpeg",
+                "image": "WhatsApp_Image_2026-04-12_at_6.32.05_PM.webp",
                 "description": "Provides facilities for studying power generation, transmission, distribution, and protection systems using digital simulators and hardware models."
             },
             {
                 "name": "CONTROL SYSTEM",
                 "icon": "fas fa-desktop",
                 "color": "#a855f7",
-                "image": "WhatsApp_Image_2026-04-12_at_6.32.51_PM.jpeg",
+                "image": "WhatsApp_Image_2026-04-12_at_6.32.51_PM.webp",
                 "description": "The Control Systems Lab provides practical understanding of system modeling, stability, and feedback control. It helps students analyze and design control systems used in automation and engineering applications."
             }
         ],
@@ -324,7 +324,7 @@
             "name": "Prof. Kapil Padlak",
             "role": "Head of Department",
             "quote": "\"Energizing the future with sustainable power solutions.\"",
-            "image": "WhatsApp_Image_2026-04-12_at_5.59.57_PM.jpeg",
+            "image": "WhatsApp_Image_2026-04-12_at_5.59.57_PM.webp",
             "faculty_id": "ee_hod_1"
         }
     },
@@ -344,28 +344,28 @@
                 "name": "INTRODUCTION TO COMPUTER SYSTEM",
                 "icon": "fas fa-tools",
                 "color": "#f59e0b",
-                "image": "WhatsApp_Image_2026-04-11_at_3.30.55_PM_1.jpeg",
+                "image": "WhatsApp_Image_2026-04-11_at_3.30.55_PM_1.webp",
                 "description": "This lab introduces students to the basic components and functioning of computer systems, including hardware, software, operating systems, and basic programming concepts. It helps build a strong foundation for further studies in computing."
             },
             {
                 "name": "APPLIED PHYSICS",
                 "icon": "fas fa-weight",
                 "color": "#f59e0b",
-                "image": "WhatsApp_Image_2026-04-12_at_6.20.20_PM.jpeg",
+                "image": "WhatsApp_Image_2026-04-12_at_6.20.20_PM.webp",
                 "description": "Study of forces, friction,"
             },
             {
                 "name": "APPLIED CHEMISTRY",
                 "icon": "fas fa-weight",
                 "color": "#f59e0b",
-                "image": "WhatsApp_Image_2026-04-12_at_6.20.51_PM.jpeg",
+                "image": "WhatsApp_Image_2026-04-12_at_6.20.51_PM.webp",
                 "description": "The Chemistry Lab provides practical knowledge of chemical principles, reactions, and analysis techniques. It helps students understand material properties, chemical processes, and their applications in engineering and industry."
             },
             {
                 "name": "FUNDAMENTAL E&E",
                 "icon": "fas fa-weight",
                 "color": "#f59e0b",
-                "image": "WhatsApp_Image_2026-04-12_at_6.22.50_PM.jpeg",
+                "image": "WhatsApp_Image_2026-04-12_at_6.22.50_PM.webp",
                 "description": "This lab introduces the basic concepts of electrical and electronics engineering, including circuits, components, and measurements. It helps students develop practical skills and understand the working of electrical systems and electronic devices."
             }
         ],
@@ -373,7 +373,7 @@
             "name": "Prof. Nitesh Barde",
             "role": "Head of Department",
             "quote": "\"Practical skills are the backbone of engineering excellence.\"",
-            "image": "WhatsApp_Image_2026-04-12_at_6.09.01_PM.jpeg",
+            "image": "WhatsApp_Image_2026-04-12_at_6.09.01_PM.webp",
             "faculty_id": "poly_hod_1"
         }
     },
@@ -393,42 +393,42 @@
                 "name": "Physics Lab",
                 "icon": "fas fa-atom",
                 "color": "#64748b",
-                "image": "Physics_Lab_-1.jpeg",
+                "image": "Physics_Lab_-1.webp",
                 "description": "Experiments related to optics, mechanics, and electronics for first-year students."
             },
             {
                 "name": "Chemistry Lab",
                 "icon": "fas fa-flask",
                 "color": "#64748b",
-                "image": "Chemistry_Lab_-1.jpeg",
+                "image": "Chemistry_Lab_-1.webp",
                 "description": "Focuses on chemical analysis, water testing, and material properties."
             },
             {
                 "name": "Language Lab",
                 "icon": "fas fa-headset",
                 "color": "#64748b",
-                "image": "Language_Lab_-2.jpeg",
+                "image": "Language_Lab_-2.webp",
                 "description": "Specialized facility for improving professional communication and soft skills."
             },
             {
                 "name": "BEEE",
                 "icon": "fas fa-headset",
                 "color": "#64748b",
-                "image": "BEE_Lab_1.jpeg",
+                "image": "BEE_Lab_1.webp",
                 "description": "The BEEE Lab provides hands-on experience in basic electrical and electronics concepts such as circuits, measurements, and components. It helps students understand fundamental principles and develop practical skills for real-world engineering applications."
             },
             {
                 "name": "ENGG. MECHANICS",
                 "icon": "fas fa-flask",
                 "color": "#64748b",
-                "image": "Engg_.Mechanics_Lab_-1_1.jpeg",
+                "image": "Engg_.Mechanics_Lab_-1_1.webp",
                 "description": "The Engineering Mechanics Lab provides practical understanding of forces, motion, and equilibrium. It helps students analyze mechanical systems and develop problem-solving skills through real-world experiments."
             },
             {
                 "name": "BCE",
                 "icon": "fas fa-headset",
                 "color": "#64748b",
-                "image": "WhatsApp_Image_2026-04-11_at_1.17.34_PM_1.jpeg",
+                "image": "WhatsApp_Image_2026-04-11_at_1.17.34_PM_1.webp",
                 "description": "The Basic Computer Engineering Lab provides fundamental knowledge of computer hardware, software, and programming basics. It helps students develop essential computing skills and understand the core concepts of modern computer systems."
             }
         ],
@@ -436,7 +436,7 @@
             "name": "Prof. VISHNUKANT MALVI",
             "role": "Head of Department",
             "quote": "\"Great engineering starts with a strong scientific foundation.\"",
-            "image": "sbitm_logo.png",
+            "image": "sbitm_logo.webp",
             "faculty_id": "797c7de4-1087-46ce-a6ff-a808bdd03079"
         }
     }

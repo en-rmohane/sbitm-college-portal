@@ -522,7 +522,7 @@ img {
 .hero {
     position: relative;
     min-height: 80vh;
-    background: linear-gradient(rgba(0, 51, 102, 0.85), rgba(0, 51, 102, 0.75)), url('../images/college_building.jpg');
+    background: linear-gradient(rgba(0, 51, 102, 0.85), rgba(0, 51, 102, 0.75)), url('../images/college_building.webp');
     background-size: cover;
     background-position: center;
     display: flex;
@@ -1089,7 +1089,7 @@ footer {
 
 /* Redesigned Academics Page Styles */
 .academics-hero {
-    background: linear-gradient(rgba(0, 51, 102, 0.9), rgba(0, 51, 102, 0.8)), url('../images/college_building.jpg');
+    background: linear-gradient(rgba(0, 51, 102, 0.9), rgba(0, 51, 102, 0.8)), url('../images/college_building.webp');
     background-size: cover;
     background-position: center;
     padding: 100px 0;
@@ -1858,4 +1858,4 @@ footer {
         padding: 20px;
     }
 }
-
+

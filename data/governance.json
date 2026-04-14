@@ -5,7 +5,7 @@
         "full_name": "All India Council for Technical Education",
         "type": "Approval Body",
         "description": "The statutory body and a national-level council for technical education, under Department of Higher Education.",
-        "logo": "aicte_logo.png",
+        "logo": "aicte_logo.webp",
         "website": "https://www.aicte-india.org/"
     },
     {
@@ -14,7 +14,7 @@
         "full_name": "Rajiv Gandhi Proudyogiki Vishwavidyalaya",
         "type": "Affiliating University",
         "description": "Technological University of the State of Madhya Pradesh, providing affiliation to technical institutions.",
-        "logo": "rgpv_logo.png",
+        "logo": "rgpv_logo.webp",
         "website": "https://www.rgpv.ac.in/"
     },
     {
@@ -23,7 +23,7 @@
         "full_name": "Directorate of Technical Education, Madhya Pradesh",
         "type": "Regulatory Body",
         "description": "Responsible for the development of technical education in the state of Madhya Pradesh.",
-        "logo": "dte_logo.png",
+        "logo": "dte_logo.webp",
         "website": "https://dte.mponline.gov.in/"
     }
 ]

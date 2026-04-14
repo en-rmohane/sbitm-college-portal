@@ -13,7 +13,7 @@
         "category": "cultural",
         "description": "A night of music, dance and drama.",
         "date": "2025-02-20",
-        "image": "DSC_6962.JPG"
+        "image": "DSC_6962.webp"
     },
     {
         "id": "b9fcc599-490a-4a8d-a0d5-b94f69597dd7",
@@ -29,7 +29,7 @@
         "category": "nss",
         "description": "NSS unit showing unity and discipline through field formation.",
         "date": "2025-10-31",
-        "image": "group_activity.jpg"
+        "image": "group_activity.webp"
     },
     {
         "id": "299ad5b7-4fba-42e3-9be5-ca47fcef4a4f",
@@ -37,7 +37,7 @@
         "category": "nss",
         "description": "Building a GREENER Tomorrow with our plantation initiative.",
         "date": "2026-04-12",
-        "image": "plantation_drive.jpg"
+        "image": "plantation_drive.webp"
     },
     {
         "id": "bc537dad-a122-45ed-b544-37c2d3dd3cf7",
@@ -45,7 +45,7 @@
         "category": "nss",
         "description": "Promoting mental and physical wellbeing among students.",
         "date": "2025-06-20",
-        "image": "yoga_session.jpg"
+        "image": "yoga_session.webp"
     },
     {
         "id": "a5eb0bba-c192-4034-9436-e56fe795bfa1",
@@ -53,6 +53,6 @@
         "category": "nss",
         "description": "Commemorating social service on NSS Day.",
         "date": "2025-09-24",
-        "image": "nss_day_poster.jpg"
+        "image": "nss_day_poster.webp"
     }
 ]

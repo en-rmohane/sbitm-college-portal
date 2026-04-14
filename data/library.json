@@ -5,7 +5,7 @@
         "designation": "Library Incharge",
         "qualification": "M.Lib.I.Sc",
         "experience": "10+ Years",
-        "image": "librarian.jpg",
+        "image": "librarian.webp",
         "message": "Our library is the heart of the institution, providing a rich repository of knowledge that empowers students to achieve academic excellence and foster a culture of lifelong learning."
     },
     "stats": {
@@ -25,9 +25,9 @@
         "Reprographic facility for students"
     ],
     "images": [
-        "library_1.jpeg",
-        "library_2.jpeg",
-        "library_3.jpeg",
-        "library_4.jpeg"
+        "library_1.webp",
+        "library_2.webp",
+        "library_3.webp",
+        "library_4.webp"
     ]
 }
