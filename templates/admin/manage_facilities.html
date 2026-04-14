@@ -80,7 +80,7 @@
                     <td>
                         <div class="facility-preview">
                             {% if facility.image %}
-                            <img src="{{ url_for('static', filename='images/facilities/' + facility.image) }}"
+                            <img loading="lazy" src="{{ url_for('static', filename='images/facilities/' + facility.image) }}"
                                 alt="img">
                             {% else %}
                             <div class="icon-fallback">

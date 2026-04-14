@@ -61,14 +61,14 @@
                 <div class="hod-img-box">
                     {% if member.image %}
                         {% if member.image.startswith('http') %}
-                        <img src="{{ member.image }}" onerror="this.src='{{ url_for('static', filename='images/faculty_placeholder.jpg') }}'" alt="{{ member.name }}">
+                        <img loading="lazy" src="{{ member.image }}" onerror="this.src='{{ url_for('static', filename='images/faculty_placeholder.jpg') }}'" alt="{{ member.name }}">
                         {% else %}
-                        <img src="{{ url_for('static', filename='images/faculty/' + member.image) }}"
+                        <img loading="lazy" src="{{ url_for('static', filename='images/faculty/' + member.image) }}"
                             onerror="this.src='{{ url_for('static', filename='images/faculty_placeholder.jpg') }}'"
                             alt="{{ member.name }}">
                         {% endif %}
                     {% else %}
-                    <img src="{{ url_for('static', filename='images/faculty_placeholder.jpg') }}" alt="Default">
+                    <img loading="lazy" src="{{ url_for('static', filename='images/faculty_placeholder.jpg') }}" alt="Default">
                     {% endif %}
                 </div>
                 <div class="hod-content">
@@ -99,14 +99,14 @@
                 <div class="faculty-img">
                     {% if member.image %}
                         {% if member.image.startswith('http') %}
-                        <img src="{{ member.image }}" onerror="this.src='{{ url_for('static', filename='images/faculty_placeholder.jpg') }}'" alt="{{ member.name }}">
+                        <img loading="lazy" src="{{ member.image }}" onerror="this.src='{{ url_for('static', filename='images/faculty_placeholder.jpg') }}'" alt="{{ member.name }}">
                         {% else %}
-                        <img src="{{ url_for('static', filename='images/faculty/' + member.image) }}"
+                        <img loading="lazy" src="{{ url_for('static', filename='images/faculty/' + member.image) }}"
                             onerror="this.src='{{ url_for('static', filename='images/faculty_placeholder.jpg') }}'"
                             alt="{{ member.name }}">
                         {% endif %}
                     {% else %}
-                    <img src="{{ url_for('static', filename='images/faculty_placeholder.jpg') }}" alt="Default">
+                    <img loading="lazy" src="{{ url_for('static', filename='images/faculty_placeholder.jpg') }}" alt="Default">
                     {% endif %}
 
                     <!-- Hover Overlay -->

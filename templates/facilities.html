@@ -14,7 +14,7 @@
             <div
                 style="height: 200px; background: #1e293b; display: flex; align-items: center; justify-content: center; overflow: hidden;">
                 {% if facility.image %}
-                <img src="{{ url_for('static', filename='images/facilities/' + facility.image) }}"
+                <img loading="lazy" src="{{ url_for('static', filename='images/facilities/' + facility.image) }}"
                     alt="{{ facility.name }}" style="width: 100%; height: 100%; object-fit: cover;">
                 {% else %}
                 <i class="{{ facility.icon }}" style="font-size: 4rem; color: #334155;"></i>

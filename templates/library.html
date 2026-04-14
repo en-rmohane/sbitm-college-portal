@@ -49,7 +49,7 @@
                     <i class="fas fa-quote-right"></i>
                 </div>
                 <div style="flex-shrink: 0; width: 140px; height: 140px; border-radius: 50%; overflow: hidden; border: 5px solid white; box-shadow: var(--shadow-md); position: relative; z-index: 1;">
-                    <img src="{{ url_for('static', filename='images/faculty/' + library.incharge.image) }}" 
+                    <img loading="lazy" src="{{ url_for('static', filename='images/faculty/' + library.incharge.image) }}" 
                          onerror="this.onerror=null;this.src='https://via.placeholder.com/200x200?text=Librarian'"
                          alt="{{ library.incharge.name }}"
                          style="width: 100%; height: 100%; object-fit: cover;">
@@ -93,7 +93,7 @@
         <div class="grid-3" style="gap: 24px;">
             {% for img in library.images %}
             <div class="clean-card" style="overflow: hidden; height: 250px; position: relative; cursor: pointer;" class="gallery-item">
-                <img src="{{ url_for('static', filename='images/library/' + img) }}" 
+                <img loading="lazy" src="{{ url_for('static', filename='images/library/' + img) }}" 
                      onerror="this.onerror=null;this.src='https://via.placeholder.com/800x600?text=Library+Facility'"
                      alt="Library Image" 
                      style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s;">

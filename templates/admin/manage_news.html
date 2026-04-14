@@ -78,9 +78,9 @@
                     <td>
                         <div class="news-thumb">
                             {% if item.image and item.image.startswith('http') %}
-                            <img src="{{ item.image }}" alt="news">
+                            <img loading="lazy" src="{{ item.image }}" alt="news">
                             {% else %}
-                            <img src="{{ url_for('static', filename='images/news/' + item.image) }}" alt="news">
+                            <img loading="lazy" src="{{ url_for('static', filename='images/news/' + item.image) }}" alt="news">
                             {% endif %}
                         </div>
                     </td>

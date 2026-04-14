@@ -149,9 +149,9 @@
                         <div style="display: flex; align-items: center; gap: 12px;">
                             <div class="student-thumb">
                                 {% if story.image and story.image.startswith('http') %}
-                                <img src="{{ story.image }}" alt="img">
+                                <img loading="lazy" src="{{ story.image }}" alt="img">
                                 {% else %}
-                                <img src="{{ url_for('static', filename='images/placements/' + story.image) }}"
+                                <img loading="lazy" src="{{ url_for('static', filename='images/placements/' + story.image) }}"
                                     alt="img">
                                 {% endif %}
                             </div>

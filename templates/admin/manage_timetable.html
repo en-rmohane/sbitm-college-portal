@@ -28,7 +28,7 @@
                 <div class="preview-container">
                     {% if timetable.get(dept.id) %}
                     <div class="current-timetable">
-                        <img src="{{ timetable[dept.id] if 'http' in timetable[dept.id] else url_for('serve_tmp_images', filename='timetable/' + timetable[dept.id]) }}" 
+                        <img loading="lazy" src="{{ timetable[dept.id] if 'http' in timetable[dept.id] else url_for('serve_tmp_images', filename='timetable/' + timetable[dept.id]) }}" 
                              alt="Timetable Preview">
                         <div class="status-overlay">
                             <i class="fas fa-check-circle" style="margin-right: 6px;"></i> Live on Site

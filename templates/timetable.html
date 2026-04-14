@@ -58,7 +58,7 @@
             {% if current_image %}
             <div class="timetable-viewer" style="background: white; border-radius: var(--radius-lg); padding: 10px; border: 1px solid var(--border); box-shadow: var(--shadow-md); position: relative;">
                 <div style="overflow: auto; max-width: 100%; border-radius: var(--radius-md);">
-                    <img src="{{ current_image if 'http' in current_image else url_for('serve_tmp_images', filename='timetable/' + current_image) }}" 
+                    <img loading="lazy" src="{{ current_image if 'http' in current_image else url_for('serve_tmp_images', filename='timetable/' + current_image) }}" 
                          alt="Timetable for {{ current_dept.name }}" 
                          style="width: 100%; height: auto; display: block; min-width: 800px; border-radius: var(--radius-sm);">
                 </div>

@@ -45,9 +45,9 @@
     <div class="gallery-premium-card">
         <div class="gallery-image-wrapper">
             {% if item.image.startswith('http') %}
-            <img src="{{ item.image }}" alt="gallery">
+            <img loading="lazy" src="{{ item.image }}" alt="gallery">
             {% else %}
-            <img src="{{ url_for('static', filename='images/gallery/' + item.image) }}" alt="gallery">
+            <img loading="lazy" src="{{ url_for('static', filename='images/gallery/' + item.image) }}" alt="gallery">
             {% endif %}
             <div class="gallery-overlay">
                 <a href="{{ url_for('delete_gallery', id=item.id) }}" class="delete-icon-btn" title="Delete Image"

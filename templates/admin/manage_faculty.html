@@ -115,7 +115,7 @@
                         <div style="display: flex; align-items: center; gap: 16px;">
                             <div class="faculty-thumb">
                                 {% if item.image %}
-                                <img src="{{ url_for('static', filename='images/faculty/' + item.image) }}" alt="img">
+                                <img loading="lazy" src="{{ url_for('static', filename='images/faculty/' + item.image) }}" alt="img">
                                 {% else %}
                                 <div class="initials">{{ item.name[:2]|upper }}</div>
                                 {% endif %}

@@ -40,9 +40,9 @@
         </div>
         <div class="clean-card" style="padding: 0; overflow: hidden; height: 400px; position: relative;">
             {% if activities %}
-            <img src="{{ url_for('serve_tmp_images', filename='activities/' + activities[0].image) }}" alt="NSS Camp" style="width: 100%; height: 100%; object-fit: cover; opacity: 1;">
+            <img loading="lazy" src="{{ url_for('serve_tmp_images', filename='activities/' + activities[0].image) }}" alt="NSS Camp" style="width: 100%; height: 100%; object-fit: cover; opacity: 1;">
             {% else %}
-            <img src="{{ url_for('static', filename='images/college_building.jpg') }}" alt="NSS Camp" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.8;">
+            <img loading="lazy" src="{{ url_for('static', filename='images/college_building.jpg') }}" alt="NSS Camp" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.8;">
             {% endif %}
             <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, var(--primary)); padding: 40px; color: white;">
                 <h3 style="color: white; margin: 0;">Unity & Discipline</h3>
@@ -63,7 +63,7 @@
         <div class="activity-gallery">
             {% for item in activities %}
             <div class="gallery-item">
-                <img src="{{ url_for('serve_tmp_images', filename='activities/' + item.image) }}" alt="{{ item.title }}">
+                <img loading="lazy" src="{{ url_for('serve_tmp_images', filename='activities/' + item.image) }}" alt="{{ item.title }}">
                 <div class="gallery-overlay">
                     <h4>{{ item.title }}</h4>
                     <p>{{ item.description }}</p>

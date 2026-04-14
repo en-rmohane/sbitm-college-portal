@@ -23,7 +23,7 @@
                             <div class="desk-image-container">
                                 <div class="principal-image-frame">
                                     {% if principal and principal.image %}
-                                        <img src="{{ url_for('static', filename='images/faculty/' + principal.image) if not principal.image.startswith('http') else principal.image }}" 
+                                        <img loading="lazy" src="{{ url_for('static', filename='images/faculty/' + principal.image) if not principal.image.startswith('http') else principal.image }}" 
                                              alt="{{ principal.name }}" class="img-fluid principal-img">
                                     {% else %}
                                         <div class="principal-placeholder">
@@ -92,7 +92,7 @@
             </div>
             <div class="col-md-6">
                 <div class="vision-image animate-on-scroll">
-                    <img src="{{ url_for('static', filename='images/college_building.jpg') }}" alt="Institution Vision" class="img-fluid rounded shadow-lg">
+                    <img loading="lazy" src="{{ url_for('static', filename='images/college_building.jpg') }}" alt="Institution Vision" class="img-fluid rounded shadow-lg">
                 </div>
             </div>
         </div>

@@ -115,11 +115,11 @@
                         <div class="leader-img-wrapper">
                             {% if leader.image %}
                                 {% if leader.image.startswith('http') %}
-                                <img src="{{ leader.image }}" alt="{{ leader.name }}">
+                                <img loading="lazy" src="{{ leader.image }}" alt="{{ leader.name }}">
                                 {% elif 'director' in leader.image.lower() %}
-                                <img src="{{ url_for('static', filename='images/' + leader.image) }}" alt="{{ leader.name }}">
+                                <img loading="lazy" src="{{ url_for('static', filename='images/' + leader.image) }}" alt="{{ leader.name }}">
                                 {% else %}
-                                <img src="{{ url_for('static', filename='images/faculty/' + leader.image) }}" alt="{{ leader.name }}">
+                                <img loading="lazy" src="{{ url_for('static', filename='images/faculty/' + leader.image) }}" alt="{{ leader.name }}">
                                 {% endif %}
                             {% else %}
                             <div class="leader-placeholder">

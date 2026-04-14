@@ -26,7 +26,7 @@
         <div
             style="display: flex; align-items: center; gap: 10px; background: var(--bg-body); padding: 6px 12px; border-radius: 100px; border: 1px solid var(--border);">
             <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted);">CURRENT PHOTO:</span>
-            <img src="{{ url_for('static', filename='images/faculty/' + faculty.image) }}"
+            <img loading="lazy" src="{{ url_for('static', filename='images/faculty/' + faculty.image) }}"
                 style="width: 24px; height: 24px; border-radius: 4px; object-fit: cover;">
         </div>
         {% endif %}
@@ -192,4 +192,4 @@
         color: var(--danger);
     }
 </style>
-{% endblock %}
+{% endblock %}

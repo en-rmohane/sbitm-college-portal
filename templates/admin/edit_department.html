@@ -114,7 +114,7 @@
                             <input type="hidden" name="lab_existing_image[]" value="{{ lab.image }}">
                             {% if lab.image %}
                             <div style="margin-bottom: 10px; display: flex; align-items: center; gap: 10px;">
-                                <img src="{{ url_for('static', filename='images/labs/' + lab.image) }}" style="width: 50px; height: 50px; border-radius: 6px; object-fit: cover; border: 1px solid var(--border);">
+                                <img loading="lazy" src="{{ url_for('static', filename='images/labs/' + lab.image) }}" style="width: 50px; height: 50px; border-radius: 6px; object-fit: cover; border: 1px solid var(--border);">
                                 <span style="font-size: 0.8rem; color: var(--text-muted); word-break: break-all;">{{ lab.image }}</span>
                             </div>
                             {% endif %}

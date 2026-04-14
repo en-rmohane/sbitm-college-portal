@@ -23,7 +23,7 @@
         {% if activity.image %}
         <div class="current-image-tag">
             <span>CURRENT PHOTO</span>
-            <img src="{{ url_for('serve_tmp_images', filename='activities/' + activity.image) }}" style="width: 32px; height: 32px; border-radius: 6px; object-fit: cover;">
+            <img loading="lazy" src="{{ url_for('serve_tmp_images', filename='activities/' + activity.image) }}" style="width: 32px; height: 32px; border-radius: 6px; object-fit: cover;">
         </div>
         {% endif %}
     </div>

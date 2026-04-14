@@ -92,9 +92,9 @@
                             <div class="leader-thumb">
                                 {% if leader.image %}
                                     {% if leader.image.startswith('http') %}
-                                    <img src="{{ leader.image }}" alt="img">
+                                    <img loading="lazy" src="{{ leader.image }}" alt="img">
                                     {% else %}
-                                    <img src="{{ url_for('static', filename='images/faculty/' + leader.image) }}" alt="img">
+                                    <img loading="lazy" src="{{ url_for('static', filename='images/faculty/' + leader.image) }}" alt="img">
                                     {% endif %}
                                 {% else %}
                                 <div class="initials">{{ leader.name[:2]|upper }}</div>
