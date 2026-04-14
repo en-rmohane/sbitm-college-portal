@@ -450,67 +450,7 @@ img {
     color: var(--primary) !important;
 }
 
-/* Notice Bar */
-.notice-bar {
-    background: var(--bg-light);
-    border-bottom: 1px solid var(--border);
-    height: 40px;
-    overflow: hidden;
-}
-
-.notice-container {
-    max-width: var(--container-width);
-    margin: 0 auto;
-    display: flex;
-    height: 100%;
-}
-
-.notice-label {
-    background: var(--primary);
-    color: white;
-    padding: 0 20px;
-    display: flex;
-    align-items: center;
-    font-size: 0.75rem;
-    font-weight: 700;
-    white-space: nowrap;
-    z-index: 10;
-    position: relative;
-    box-shadow: 10px 0 15px rgba(0,0,0,0.1);
-}
-
-.notice-scroller {
-    flex: 1;
-    overflow: hidden;
-    position: relative;
-    display: flex;
-    align-items: center;
-}
-
-.notice-content {
-    display: flex;
-    white-space: nowrap;
-    animation: scroll-notice 30s linear infinite;
-    padding-left: 100%;
-}
-
-.notice-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 0 40px;
-    font-size: 0.85rem;
-    color: var(--text-main);
-}
-
-@keyframes scroll-notice {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-100%); }
-}
-
-.notice-bar:hover .notice-content {
-    animation-play-state: paused;
-}
+/* Notice Bar - Consolidated below at line 989 */
 
 /* Mobile Menu Toggle */
 .menu-toggle {
@@ -1048,6 +988,8 @@ footer {
     display: flex;
     align-items: center;
     gap: 8px;
+    color: white !important; /* Forces high contrast on navy background */
+    font-weight: 500;
 }
 
 .notice-content:hover {
