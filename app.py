@@ -1468,5 +1468,9 @@ def delete_feedback(id):
     flash('Feedback entry deleted.', 'info')
     return redirect(url_for('manage_feedback'))
 
+@app.route('/examination')
+def examination():
+    return render_template('examination.html')
+
 if __name__ == '__main__':
     app.run(debug=True, port=5000)

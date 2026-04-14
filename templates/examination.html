@@ -1,0 +1,125 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="section-padding" style="position: relative; padding: 120px 0 80px; background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('{{ url_for('static', filename='images/examination_bg.webp') }}'); background-size: cover; background-position: center; background-attachment: fixed; color: white;">
+    <div class="container animate-on-scroll">
+        <div style="max-width: 800px;">
+            <span class="badge mb-3" style="background: var(--accent); color: white; padding: 6px 18px; border-radius: 50px; font-weight: 600; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px;">Academic Rigor & Integrity</span>
+            <h1 style="font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; line-height: 1.1; margin-bottom: 24px;">Examination <span style="color: var(--accent);">Cell</span></h1>
+            <p style="font-size: 1.25rem; opacity: 0.9; line-height: 1.6; margin-bottom: 32px;">The Examination Cell at SBITM is a pivotal administrative department that oversees the seamless conduct of all internal and external examinations with absolute transparency and efficiency.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Stats / Quick Info -->
+<div class="container" style="margin-top: -50px; position: relative; z-index: 10;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+        <div style="background: white; padding: 30px; border-radius: 16px; box-shadow: var(--shadow-lg); border-bottom: 4px solid var(--primary); text-align: center;">
+            <div style="width: 50px; height: 50px; background: var(--primary-light); color: var(--primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 1.5rem;">
+                <i class="fas fa-university"></i>
+            </div>
+            <h4 style="font-weight: 700; margin-bottom: 8px;">University Affiliation</h4>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Affiliated with RGPV, Bhopal for all Degree & Diploma Exams.</p>
+        </div>
+        <div style="background: white; padding: 30px; border-radius: 16px; box-shadow: var(--shadow-lg); border-bottom: 4px solid var(--accent); text-align: center;">
+            <div style="width: 50px; height: 50px; background: #fdf2f8; color: var(--accent); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 1.5rem;">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <h4 style="font-weight: 700; margin-bottom: 8px;">Zero Tolerance</h4>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Strict adherence to RGPV guidelines against malpractice (UFM).</p>
+        </div>
+        <div style="background: white; padding: 30px; border-radius: 16px; box-shadow: var(--shadow-lg); border-bottom: 4px solid var(--secondary); text-align: center;">
+            <div style="width: 50px; height: 50px; background: #f0fdf4; color: var(--secondary); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 1.5rem;">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h4 style="font-weight: 700; margin-bottom: 8px;">Timely Execution</h4>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Ensuring result processing and document distribution as per schedule.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<section class="section-padding">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;">
+            <div class="animate-on-scroll">
+                <div style="padding-right: 20px;">
+                    <h2 class="section-title text-left">Exam Cell <span style="color: var(--accent);">Activities</span></h2>
+                    <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 30px;">The Examination Cell is responsible for the overall planning and execution of mid-semester and university-level examinations. We act as a bridge between the university (RGPV) and the institutional departments.</p>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 20px;">
+                        <!-- Performance Points (Refined list from user image) -->
+                        <div style="display: flex; gap: 20px; align-items: start;">
+                            <div style="background: var(--primary); color: white; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 700; font-size: 0.9rem; margin-top: 4px;">01</div>
+                            <div>
+                                <h5 style="font-weight: 700; margin-bottom: 4px; color: var(--text-main);">Internal Assessment Management</h5>
+                                <p style="color: var(--text-muted); font-size: 0.95rem;">Conducts mid-semester examinations across all engineering and polytechnic departments.</p>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 20px; align-items: start;">
+                            <div style="background: var(--primary); color: white; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 700; font-size: 0.9rem; margin-top: 4px;">02</div>
+                            <div>
+                                <h5 style="font-weight: 700; margin-bottom: 4px; color: var(--text-main);">Registration & Enrollment</h5>
+                                <p style="color: var(--text-muted); font-size: 0.95rem;">Manages and forwards exam forms for regular students and those with backlogs to the university.</p>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 20px; align-items: start;">
+                            <div style="background: var(--primary); color: white; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 700; font-size: 0.9rem; margin-top: 4px;">03</div>
+                            <div>
+                                <h5 style="font-weight: 700; margin-bottom: 4px; color: var(--text-main);">Information Dissemination</h5>
+                                <p style="color: var(--text-muted); font-size: 0.95rem;">Coordinates theory and practical exam timetables from RGPV and ensures they reach every student.</p>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 20px; align-items: start;">
+                            <div style="background: var(--primary); color: white; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 700; font-size: 0.9rem; margin-top: 4px;">04</div>
+                            <div>
+                                <h5 style="font-weight: 700; margin-bottom: 4px; color: var(--text-main);">Practical Supervisions</h5>
+                                <p style="color: var(--text-muted); font-size: 0.95rem;">Conducts practical exams under the strict observation of external observers deputed by RGPV.</p>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 20px; align-items: start;">
+                            <div style="background: var(--primary); color: white; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 700; font-size: 0.9rem; margin-top: 4px;">05</div>
+                            <div>
+                                <h5 style="font-weight: 700; margin-bottom: 4px; color: var(--text-main);">Theory Exam Integrity</h5>
+                                <p style="color: var(--text-muted); font-size: 0.95rem;">Ensures the integrity of university theory exams with RGPV-deputed observers and flying squads.</p>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 20px; align-items: start;">
+                            <div style="background: var(--primary); color: white; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 700; font-size: 0.9rem; margin-top: 4px;">06</div>
+                            <div>
+                                <h5 style="font-weight: 700; margin-bottom: 4px; color: var(--text-main);">Document Certification</h5>
+                                <p style="color: var(--text-muted); font-size: 0.95rem;">Distributes semester marks sheets, provisional degrees, and migration certificates to graduating students.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="animate-on-scroll">
+                <div style="position: relative;">
+                    <!-- Image Card for visual interest -->
+                    <div style="background: white; padding: 12px; border-radius: 20px; box-shadow: var(--shadow-2xl); transform: perspective(1000px) rotateY(-5deg); transition: 0.5s;">
+                        <img loading="lazy" src="{{ url_for('static', filename='images/examination_bg.webp') }}" style="width: 100%; border-radius: 12px; display: block;" alt="Examination Hall">
+                    </div>
+                    <!-- Overlapping highlight card -->
+                    <div style="position: absolute; bottom: -30px; left: -30px; background: var(--primary); color: white; padding: 25px; border-radius: 16px; box-shadow: var(--shadow-lg); max-width: 250px;">
+                        <div style="font-size: 2rem; font-weight: 800; margin-bottom: 5px;">100%</div>
+                        <div style="font-size: 0.9rem; font-weight: 500; opacity: 0.8;">Compliance with RGPV Examination Guidelines</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .hod-card-wrapper { transition: 0.3s; }
+    .hod-card-wrapper:hover { transform: translateY(-5px); }
+</style>
+{% endblock %}
