@@ -1,0 +1,69 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container section-padding">
+    <div class="admin-header d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h2">Teacher & Facility Feedback</h1>
+            <p class="text-muted">Analyze ratings and comments from students and faculty.</p>
+        </div>
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Date</th>
+                            <th>Student</th>
+                            <th>Target</th>
+                            <th>Ratings (K / T / P / D)</th>
+                            <th>Comments</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for f in feedbacks %}
+                        <tr>
+                            <td class="small">{{ f.timestamp }}</td>
+                            <td>
+                                <strong>{{ f.student_name }}</strong><br>
+                                <span class="small text-muted">{{ f.student_id }}</span>
+                            </td>
+                            <td>
+                                <span class="badge bg-primary">{{ f.teacher_name }}</span><br>
+                                <span class="small text-muted">{{ f.department }}</span>
+                            </td>
+                            <td>
+                                <div class="d-flex gap-2">
+                                    <span class="badge bg-light text-dark" title="Knowledge">K: {{ f.ratings.knowledge }}</span>
+                                    <span class="badge bg-light text-dark" title="Teaching">T: {{ f.ratings.teaching }}</span>
+                                    <span class="badge bg-light text-dark" title="Punctuality">P: {{ f.ratings.punctuality }}</span>
+                                    <span class="badge bg-light text-dark" title="Doubt Solving">D: {{ f.ratings.doubt_solving }}</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div style="max-width: 200px; font-size: 0.85rem;" title="{{ f.comments }}">
+                                    {{ f.comments }}
+                                </div>
+                            </td>
+                            <td>
+                                <a href="{{ url_for('delete_feedback', id=f.id) }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this feedback?')">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center py-5">No feedback entries yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

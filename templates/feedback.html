@@ -1,0 +1,205 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container section-padding">
+    <!-- Hero Section -->
+    <div class="text-center animate-on-scroll fade-up" style="margin-bottom: 60px;">
+        <span style="color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">Excellence Through Feedback</span>
+        <h1 class="section-title">Online Student & Faculty Feedback Facility</h1>
+        <p style="color: var(--text-muted); max-width: 800px; margin: 0 auto;">
+            We value your input. This facility allows students to provide feedback on their learning experience and faculty to share their perspectives on institutional facilities.
+        </p>
+    </div>
+
+    <div class="clean-card" style="max-width: 900px; margin: 0 auto; border-top: 5px solid var(--primary); background: white; padding: 40px;">
+        <form action="{{ url_for('submit_feedback') }}" method="POST" id="feedbackForm">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            
+            <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 30px; padding: 15px; background: var(--bg-light); border-radius: var(--radius-sm);">
+                <i class="fas fa-info-circle" style="font-size: 1.5rem; color: var(--primary);"></i>
+                <p style="margin: 0; font-size: 0.9rem; color: var(--text-muted);">
+                    Your identity remains confidential unless you choose to provide it. This feedback is used for academic improvement and quality assurance.
+                </p>
+            </div>
+
+            <div class="grid-2" style="gap: 30px; margin-bottom: 30px;">
+                <!-- Student Info -->
+                <div>
+                    <div style="margin-bottom: 20px;">
+                        <label class="form-label">Full Name (Optional)</label>
+                        <input type="text" name="student_name" placeholder="Anonymous" class="form-control">
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <label class="form-label">Enrollment / Employee ID (Optional)</label>
+                        <input type="text" name="student_id" placeholder="Provide for follow-up" class="form-control">
+                    </div>
+                </div>
+
+                <!-- Academic Info -->
+                <div>
+                    <div style="margin-bottom: 20px;">
+                        <label class="form-label">Select Department *</label>
+                        <select name="department" id="deptSelect" required class="form-control">
+                            <option value="">Choose Department</option>
+                            {% for dept in departments %}
+                            <option value="{{ dept.name }}">{{ dept.name }}</option>
+                            {% endfor %}
+                            <option value="General">General / Other</option>
+                        </select>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <label class="form-label">Select Teacher / Staff *</label>
+                        <select name="teacher_name" id="teacherSelect" required class="form-control">
+                            <option value="">First choose department</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <hr style="border: none; border-top: 1px solid var(--border); margin: 30px 0;">
+
+            <h3 style="margin-bottom: 25px;"><i class="fas fa-star" style="color: var(--accent); margin-right: 10px;"></i> Performance Assessment</h3>
+            
+            <div class="rating-grid">
+                <div class="rating-item">
+                    <label>Subject Knowledge & Preparation</label>
+                    <div class="star-rating">
+                        <input type="radio" name="rating_knowledge" value="5" id="k5"><label for="k5">★</label>
+                        <input type="radio" name="rating_knowledge" value="4" id="k4"><label for="k4">★</label>
+                        <input type="radio" name="rating_knowledge" value="3" id="k3"><label for="k3">★</label>
+                        <input type="radio" name="rating_knowledge" value="2" id="k2"><label for="k2">★</label>
+                        <input type="radio" name="rating_knowledge" value="1" id="k1"><label for="k1">★</label>
+                    </div>
+                </div>
+                
+                <div class="rating-item">
+                    <label>Teaching Methodology & Clarity</label>
+                    <div class="star-rating">
+                        <input type="radio" name="rating_teaching" value="5" id="t5"><label for="t5">★</label>
+                        <input type="radio" name="rating_teaching" value="4" id="t4"><label for="t4">★</label>
+                        <input type="radio" name="rating_teaching" value="3" id="t3"><label for="t3">★</label>
+                        <input type="radio" name="rating_teaching" value="2" id="t2"><label for="t2">★</label>
+                        <input type="radio" name="rating_teaching" value="1" id="t1"><label for="t1">★</label>
+                    </div>
+                </div>
+
+                <div class="rating-item">
+                    <label>Punctuality & Regularity</label>
+                    <div class="star-rating">
+                        <input type="radio" name="rating_punctuality" value="5" id="p5"><label for="p5">★</label>
+                        <input type="radio" name="rating_punctuality" value="4" id="p4"><label for="p4">★</label>
+                        <input type="radio" name="rating_punctuality" value="3" id="p3"><label for="p3">★</label>
+                        <input type="radio" name="rating_punctuality" value="2" id="p2"><label for="p2">★</label>
+                        <input type="radio" name="rating_punctuality" value="1" id="p1"><label for="p1">★</label>
+                    </div>
+                </div>
+
+                <div class="rating-item">
+                    <label>Interaction & Doubt Solving</label>
+                    <div class="star-rating">
+                        <input type="radio" name="rating_doubt_solving" value="5" id="d5"><label for="d5">★</label>
+                        <input type="radio" name="rating_doubt_solving" value="4" id="d4"><label for="d4">★</label>
+                        <input type="radio" name="rating_doubt_solving" value="3" id="d3"><label for="d3">★</label>
+                        <input type="radio" name="rating_doubt_solving" value="2" id="d2"><label for="d2">★</label>
+                        <input type="radio" name="rating_doubt_solving" value="1" id="d1"><label for="d1">★</label>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 30px;">
+                <label class="form-label">Suggestions / Comments</label>
+                <textarea name="comments" placeholder="Any additional comments or suggestions for improvement..." rows="4" class="form-control" style="resize: vertical;"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px; font-size: 1.1rem; border-radius: var(--radius-sm); margin-top: 40px;">
+                <i class="fas fa-check-circle" style="margin-right: 10px;"></i> Submit Feedback
+            </button>
+        </form>
+    </div>
+</div>
+
+<style>
+    .rating-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+    }
+    .rating-item {
+        background: #f8fafc;
+        padding: 20px;
+        border-radius: var(--radius-sm);
+    }
+    .rating-item label {
+        display: block;
+        margin-bottom: 15px;
+        font-weight: 600;
+        color: var(--primary-dark);
+    }
+    .star-rating {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: flex-end;
+    }
+    .star-rating input { display: none; }
+    .star-rating label {
+        font-size: 2rem;
+        color: #cbd5e1;
+        cursor: pointer;
+        padding: 0 5px;
+        transition: color 0.2s;
+        margin-bottom: 0;
+    }
+    .star-rating input:checked ~ label,
+    .star-rating label:hover,
+    .star-rating label:hover ~ label {
+        color: #fbbf24;
+    }
+
+    .form-label {
+        display: block; 
+        margin-bottom: 8px; 
+        font-weight: 600; 
+        font-size: 0.9rem;
+    }
+    .form-control {
+        width: 100%; 
+        padding: 12px; 
+        border: 1px solid var(--border); 
+        border-radius: var(--radius-sm); 
+        font-family: inherit;
+    }
+    .clean-card {
+        box-shadow: var(--shadow-xl);
+        border-radius: var(--radius-lg);
+    }
+    @media (max-width: 768px) {
+        .rating-grid { grid-template-columns: 1fr; }
+        .grid-2 { grid-template-columns: 1fr; }
+    }
+</style>
+
+<script>
+    const teachers = {{ faculty | tojson }};
+    const deptSelect = document.getElementById('deptSelect');
+    const teacherSelect = document.getElementById('teacherSelect');
+
+    deptSelect.addEventListener('change', function() {
+        const selectedDept = this.value;
+        teacherSelect.innerHTML = '<option value="">Select Teacher</option>';
+        
+        if (selectedDept === 'General') {
+            teacherSelect.innerHTML += '<option value="General Administration">General Administration</option>';
+            teacherSelect.innerHTML += '<option value="Library Services">Library Services</option>';
+            teacherSelect.innerHTML += '<option value="Laboratory Services">Laboratory Services</option>';
+        } else {
+            const filtered = teachers.filter(t => t.department === selectedDept);
+            filtered.forEach(t => {
+                const opt = document.createElement('option');
+                opt.value = t.name;
+                opt.textContent = t.name;
+                teacherSelect.appendChild(opt);
+            });
+        }
+    });
+</script>
+{% endblock %}

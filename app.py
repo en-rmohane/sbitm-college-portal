@@ -282,7 +282,10 @@ def admin_dashboard():
     stats = {
         'faculty': len(utils.load_json('faculty.json')),
         'news': len(utils.load_json('news.json')),
-        'activities': len(utils.load_json('activities.json'))
+        'activities': len(utils.load_json('activities.json')),
+        'grievances': len(utils.load_json('grievances.json')),
+        'feedback': len(utils.load_json('feedback.json')),
+        'enquiries': len(utils.load_json('enquiries.json'))
     }
     return render_template('admin/dashboard.html', stats=stats)
 
@@ -1372,6 +1375,98 @@ def manage_timetable():
     return render_template('admin/manage_timetable.html', 
                           timetable=timetable_data, 
                           departments=departments_list)
+
+# --- Grievance & Feedback Facility ---
+@app.route('/online-grievance')
+def online_grievance():
+    committees_data = utils.load_json('committees.json')
+    student_welfare = committees_data.get('Student Welfare', [])
+    committee = next((c for c in student_welfare if "Grievance Redressal" in c.get('name', '')), None)
+    return render_template('grievance_redressal.html', committee=committee)
+
+@app.route('/submit-grievance', methods=['POST'])
+def submit_grievance():
+    data = {
+        "id": str(uuid.uuid4()),
+        "name": request.form.get('name'),
+        "phone": request.form.get('phone'),
+        "email": request.form.get('email'),
+        "type": request.form.get('type'),
+        "description": request.form.get('description'),
+        "timestamp": datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
+        "status": "Pending"
+    }
+    
+    grievances = utils.load_json('grievances.json')
+    if not isinstance(grievances, list): grievances = []
+    grievances.append(data)
+    utils.save_json('grievances.json', grievances)
+    
+    flash('Your grievance has been submitted successfully and sent to the Principal.', 'success')
+    return redirect(url_for('online_grievance'))
+
+@app.route('/feedback')
+def feedback():
+    departments = utils.load_json('departments.json')
+    faculty = utils.load_json('faculty.json')
+    return render_template('feedback.html', departments=departments, faculty=faculty)
+
+@app.route('/submit-feedback', methods=['POST'])
+def submit_feedback():
+    data = {
+        "id": str(uuid.uuid4()),
+        "student_name": request.form.get('student_name', 'Anonymous'),
+        "student_id": request.form.get('student_id', ''),
+        "department": request.form.get('department'),
+        "teacher_name": request.form.get('teacher_name'),
+        "ratings": {
+            "knowledge": request.form.get('rating_knowledge'),
+            "teaching": request.form.get('rating_teaching'),
+            "punctuality": request.form.get('rating_punctuality'),
+            "doubt_solving": request.form.get('rating_doubt_solving')
+        },
+        "comments": request.form.get('comments'),
+        "timestamp": datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+    }
+    
+    feedbacks = utils.load_json('feedback.json')
+    if not isinstance(feedbacks, list): feedbacks = []
+    feedbacks.append(data)
+    utils.save_json('feedback.json', feedbacks)
+    
+    flash('Thank you for your valuable feedback!', 'success')
+    return redirect(url_for('feedback'))
+
+# --- Admin Management for Grievances & Feedback ---
+@app.route('/admin/grievances')
+@login_required
+def manage_grievances():
+    grievances = utils.load_json('grievances.json')
+    return render_template('admin/manage_grievances.html', grievances=grievances)
+
+@app.route('/admin/grievance/delete/<id>')
+@login_required
+def delete_grievance(id):
+    grievances = utils.load_json('grievances.json')
+    grievances = [g for g in grievances if g['id'] != id]
+    utils.save_json('grievances.json', grievances)
+    flash('Grievance deleted.', 'info')
+    return redirect(url_for('manage_grievances'))
+
+@app.route('/admin/feedback')
+@login_required
+def manage_feedback():
+    feedbacks = utils.load_json('feedback.json')
+    return render_template('admin/manage_feedback.html', feedbacks=feedbacks)
+
+@app.route('/admin/feedback/delete/<id>')
+@login_required
+def delete_feedback(id):
+    feedbacks = utils.load_json('feedback.json')
+    feedbacks = [f for f in feedbacks if f['id'] != id]
+    utils.save_json('feedback.json', feedbacks)
+    flash('Feedback entry deleted.', 'info')
+    return redirect(url_for('manage_feedback'))
 
 if __name__ == '__main__':
     app.run(debug=True, port=5000)

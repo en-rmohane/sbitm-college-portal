@@ -1,0 +1,17 @@
+[
+    {
+        "id": "dad48156-dcbb-454a-9b7b-401cc59cd93f",
+        "student_name": "aersdtfyugi",
+        "student_id": "zsdfxcgvhbj",
+        "department": "AI & Data Science",
+        "teacher_name": "RAVI MOHANE",
+        "ratings": {
+            "knowledge": "5",
+            "teaching": "5",
+            "punctuality": "5",
+            "doubt_solving": "5"
+        },
+        "comments": "",
+        "timestamp": "2026-04-14 10:42:40"
+    }
+]
