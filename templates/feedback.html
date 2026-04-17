@@ -5,7 +5,7 @@
     <!-- Hero Section -->
     <div class="text-center animate-on-scroll fade-up" style="margin-bottom: 60px;">
         <span style="color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">Excellence Through Feedback</span>
-        <h1 class="section-title">Online Student & Faculty Feedback Facility</h1>
+        <h1 class="section-title">Feedback Student/Faculty</h1>
         <p style="color: var(--text-muted); max-width: 800px; margin: 0 auto;">
             We value your input. This facility allows students to provide feedback on their learning experience and faculty to share their perspectives on institutional facilities.
         </p>
@@ -178,8 +178,9 @@
     }
 </style>
 
+<script type="application/json" id="teachersJson">{{ faculty | tojson }}</script>
 <script>
-    const teachers = {{ faculty | tojson }};
+    const teachers = JSON.parse(document.getElementById('teachersJson').textContent || '[]');
     const deptSelect = document.getElementById('deptSelect');
     const teacherSelect = document.getElementById('teacherSelect');
 

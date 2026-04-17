@@ -14,6 +14,36 @@ from email.mime.multipart import MIMEMultipart
 from datetime import datetime
 import json
 
+# Load local .env (for SMTP/local development). This file is git-ignored by .gitignore.
+def load_local_env(env_path=".env"):
+    try:
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+        full_path = os.path.join(base_dir, env_path)
+        if not os.path.exists(full_path):
+            return
+
+        with open(full_path, "r", encoding="utf-8") as f:
+            for raw_line in f:
+                line = raw_line.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+
+                key, value = line.split("=", 1)
+                key = key.strip()
+                value = value.strip()
+
+                # Remove surrounding quotes (e.g. "abc" or 'abc')
+                if (value.startswith('"') and value.endswith('"')) or (value.startswith("'") and value.endswith("'")):
+                    value = value[1:-1]
+
+                # Don't override real environment variables already set in the shell
+                if key and key not in os.environ:
+                    os.environ[key] = value
+    except Exception as e:
+        print(f"Warning: failed to load .env: {e}")
+
+load_local_env()
+
 app = Flask(__name__)
 
 # Security Requirements Configuration
@@ -155,9 +185,32 @@ def index():
     announcements = utils.load_json('announcements.json')
     return render_template('index.html', news=news_items, stories=stories, announcements=announcements)
 
-def send_enquiry_email(data):
-    """Sends an email to the admission head with enquiry details."""
-    recipient = os.environ.get('ADMISSION_HEAD_EMAIL', 'admissionhead@sbitm.in')
+def get_admission_recipient():
+    # Admission enquiry receiver
+    return (
+        os.environ.get('ADMISSION_TO_EMAIL')
+        or os.environ.get('ADMISSION_HEAD_EMAIL')
+        or os.environ.get('SMTP_TO_EMAIL')
+        or 'admissionhead@sbitm.in'
+    )
+
+def get_principal_recipient():
+    # Principal receiver (feedback + general grievances)
+    return (
+        os.environ.get('PRINCIPAL_TO_EMAIL')
+        or os.environ.get('SMTP_TO_EMAIL')
+        or 'principal@sbitm.ac.in'
+    )
+
+def get_women_redressal_recipient():
+    # Women redressal receiver (separate inbox)
+    return (
+        os.environ.get('WOMEN_REDRESSAL_TO_EMAIL')
+        or os.environ.get('SMTP_TO_EMAIL')
+        or 'womenredressal@sbitm.ac.in'
+    )
+
+def send_smtp_email(to_email, subject, body):
     smtp_server = os.environ.get('SMTP_SERVER', 'smtp.gmail.com')
     smtp_port = int(os.environ.get('SMTP_PORT', 587))
     smtp_user = os.environ.get('SMTP_USER')
@@ -169,19 +222,8 @@ def send_enquiry_email(data):
 
     msg = MIMEMultipart()
     msg['From'] = smtp_user
-    msg['To'] = recipient
-    msg['Subject'] = f"New Admission Enquiry: {data['name']}"
-
-    body = f"""
-    New Admission Enquiry Received:
-    
-    Name: {data['name']}
-    Email: {data['email']}
-    Phone: {data['phone']}
-    Course: {data['course']}
-    Message: {data['message']}
-    Date: {data['timestamp']}
-    """
+    msg['To'] = to_email
+    msg['Subject'] = subject
     msg.attach(MIMEText(body, 'plain'))
 
     try:
@@ -194,6 +236,114 @@ def send_enquiry_email(data):
     except Exception as e:
         print(f"Error sending email: {e}")
         return False
+
+def send_feedback_email(data):
+    recipient = get_principal_recipient()
+    ratings = data.get('ratings') or {}
+    subject = f"New Feedback Submission - {data.get('department', '')}"
+    body = f"""
+New Feedback Submission Received:
+
+Student Name: {data.get('student_name', 'Anonymous')}
+Student ID: {data.get('student_id', '')}
+Department: {data.get('department', '')}
+Teacher/Staff: {data.get('teacher_name', '')}
+
+Ratings:
+ - Knowledge: {ratings.get('knowledge', '')}
+ - Teaching: {ratings.get('teaching', '')}
+ - Punctuality: {ratings.get('punctuality', '')}
+ - Doubt Solving: {ratings.get('doubt_solving', '')}
+
+Comments:
+{data.get('comments', '')}
+
+Date: {data.get('timestamp', '')}
+"""
+    send_smtp_email(recipient, subject, body)
+
+def send_grievance_email(data):
+    recipient = get_principal_recipient()
+    subject = f"New Grievance - {data.get('type', '')}"
+    body = f"""
+New Grievance Received:
+
+Name: {data.get('name', '')}
+Phone: {data.get('phone', '')}
+Email: {data.get('email', '')}
+Type: {data.get('type', '')}
+
+Description:
+{data.get('description', '')}
+
+Date: {data.get('timestamp', '')}
+"""
+    send_smtp_email(recipient, subject, body)
+
+def send_women_redressal_email(data):
+    recipient = get_women_redressal_recipient()
+    subject = f"New Women Redressal Grievance - {data.get('type', '')}"
+    body = f"""
+New Women Redressal Grievance Received:
+
+Name: {data.get('name', '')}
+Phone: {data.get('phone', '')}
+Email: {data.get('email', '')}
+Type: {data.get('type', '')}
+
+Description:
+{data.get('description', '')}
+
+Date: {data.get('timestamp', '')}
+"""
+    send_smtp_email(recipient, subject, body)
+
+def send_enquiry_email(data):
+    """Sends an email to the configured recipient with enquiry details."""
+
+    def get_notification_recipient():
+        return get_admission_recipient()
+
+    def send_smtp_email(to_email, subject, body):
+        smtp_server = os.environ.get('SMTP_SERVER', 'smtp.gmail.com')
+        smtp_port = int(os.environ.get('SMTP_PORT', 587))
+        smtp_user = os.environ.get('SMTP_USER')
+        smtp_pass = os.environ.get('SMTP_PASS')
+
+        if not smtp_user or not smtp_pass:
+            print("Warning: SMTP credentials not set. Skipping email sending.")
+            return False
+
+        msg = MIMEMultipart()
+        msg['From'] = smtp_user
+        msg['To'] = to_email
+        msg['Subject'] = subject
+        msg.attach(MIMEText(body, 'plain'))
+
+        try:
+            server = smtplib.SMTP(smtp_server, smtp_port)
+            server.starttls()
+            server.login(smtp_user, smtp_pass)
+            server.send_message(msg)
+            server.quit()
+            return True
+        except Exception as e:
+            print(f"Error sending email: {e}")
+            return False
+
+    recipient = get_notification_recipient()
+    subject = f"New Admission Enquiry: {data.get('name', '')}"
+    body = f"""
+New Admission Enquiry Received:
+
+Name: {data.get('name', '')}
+Email: {data.get('email', '')}
+Phone: {data.get('phone', '')}
+Course: {data.get('course', '')}
+Message: {data.get('message', '')}
+Date: {data.get('timestamp', '')}
+"""
+    return send_smtp_email(recipient, subject, body)
 
 @app.route('/submit-enquiry', methods=['POST'])
 def submit_enquiry():
@@ -226,8 +376,14 @@ def submit_enquiry():
     # Send Email
     send_enquiry_email(new_enquiry)
 
-    from flask import jsonify
-    return jsonify({'status': 'success', 'message': 'Enquiry submitted successfully'})
+    # If the request came from JS `fetch()` (layout modal), return JSON.
+    # Otherwise do a normal redirect (admission page quick enquiry).
+    if request.headers.get('X-CSRFToken'):
+        from flask import jsonify
+        return jsonify({'status': 'success', 'message': 'Enquiry submitted successfully'})
+
+    flash('Enquiry submitted successfully! Our admission head will contact you shortly.', 'success')
+    return redirect(url_for('admission'))
 
 # --- Admin Routes ---
 @app.route('/admin/login', methods=['GET', 'POST'])
@@ -1401,9 +1557,37 @@ def submit_grievance():
     if not isinstance(grievances, list): grievances = []
     grievances.append(data)
     utils.save_json('grievances.json', grievances)
+
+    # Email notification via SMTP
+    send_grievance_email(data)
     
     flash('Your grievance has been submitted successfully and sent to the Principal.', 'success')
     return redirect(url_for('online_grievance'))
+
+@app.route('/submit-women-redressal', methods=['POST'])
+def submit_women_redressal():
+    data = {
+        "id": str(uuid.uuid4()),
+        "name": request.form.get('name'),
+        "phone": request.form.get('phone'),
+        "email": request.form.get('email'),
+        "type": request.form.get('type'),
+        "description": request.form.get('description'),
+        "timestamp": datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
+        "status": "Pending"
+    }
+
+    women_redressals = utils.load_json('women_redressal.json')
+    if not isinstance(women_redressals, list):
+        women_redressals = []
+    women_redressals.append(data)
+    utils.save_json('women_redressal.json', women_redressals)
+
+    # Email notification via SMTP
+    send_women_redressal_email(data)
+
+    flash('Your grievance has been submitted successfully and sent to the Women Redressal Committee.', 'success')
+    return redirect(url_for('online_women_redressal'))
 
 @app.route('/feedback')
 def feedback():
@@ -1433,6 +1617,9 @@ def submit_feedback():
     if not isinstance(feedbacks, list): feedbacks = []
     feedbacks.append(data)
     utils.save_json('feedback.json', feedbacks)
+
+    # Email notification via SMTP
+    send_feedback_email(data)
     
     flash('Thank you for your valuable feedback!', 'success')
     return redirect(url_for('feedback'))

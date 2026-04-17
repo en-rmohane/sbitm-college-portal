@@ -177,8 +177,8 @@
             <div class="animate-on-scroll">
                 <div class="clean-card" style="border-top: 5px solid var(--accent);">
                     <h3 style="margin-bottom: 20px; text-align: center;">Quick Enquiry</h3>
-                    <form action="https://formsubmit.co/Sisodiya.pankaj90@gmail.com" method="POST">
-                        <input type="hidden" name="_subject" value="New Admission Enquiry">
+                    <form action="{{ url_for('submit_enquiry') }}" method="POST">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
                         <div style="margin-bottom: 20px;">
                             <label style="display: block; margin-bottom: 8px; font-weight: 500;">Full Name</label>
@@ -189,6 +189,12 @@
                         <div style="margin-bottom: 20px;">
                             <label style="display: block; margin-bottom: 8px; font-weight: 500;">Phone Number</label>
                             <input type="tel" name="phone" required placeholder="Enter mobile number"
+                                style="width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 4px; background: var(--bg-body); color: var(--text-main);">
+                        </div>
+
+                        <div style="margin-bottom: 20px;">
+                            <label style="display: block; margin-bottom: 8px; font-weight: 500;">Email Address</label>
+                            <input type="email" name="email" required placeholder="Enter your email"
                                 style="width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 4px; background: var(--bg-body); color: var(--text-main);">
                         </div>
 
@@ -205,6 +211,12 @@
                                 <option value="EX">B.Tech Electrical</option>
                                 <option value="Poly">Polytechnic Diploma</option>
                             </select>
+                        </div>
+
+                        <div style="margin-bottom: 25px;">
+                            <label style="display: block; margin-bottom: 8px; font-weight: 500;">Any Message (Optional)</label>
+                            <textarea name="message" placeholder="Tell us more about your enquiry..." rows="4"
+                                style="width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 4px; background: var(--bg-body); color: var(--text-main); resize: vertical;"></textarea>
                         </div>
 
                         <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Enquiry</button>
