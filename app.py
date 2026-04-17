@@ -49,7 +49,7 @@ app = Flask(__name__)
 # Security Requirements Configuration
 app.secret_key = os.environ.get('FLASK_SECRET_KEY', 'default-dev-key-change-it-in-prod')
 app.config['MAX_CONTENT_LENGTH'] = 10 * 1024 * 1024 # 10MB limit
-ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif', 'pdf', 'doc', 'docx'}
+ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif', 'webp', 'pdf', 'doc', 'docx'}
 
 # Security Middlewares
 csrf = CSRFProtect(app)
@@ -71,8 +71,8 @@ app.config['DOCS_FOLDER'] = 'static/docs/affiliations'
 app.config['TIMETABLE_FOLDER'] = 'static/images/timetable'
 
 # Admin Credentials (Fetched from Environment Variables in Production)
-app.config['ADMIN_USERNAME'] = os.environ.get('ADMIN_USERNAME', 'SBITM_Guardian_X77')
-app.config['ADMIN_PASSWORD_HASH'] = os.environ.get('ADMIN_PASSWORD_HASH', 'scrypt:32768:8:1$pj9xdTqHz0XvKMdJ$38bfd9346810f703c929a5502f12c8512e9eedecd961267795b109e423afb1cfefd82cfc5f40e123f70d6f5137bef3c149fa7673ee6e7ede0e624dc41e354c8c')
+app.config['ADMIN_USERNAME'] = os.environ.get('ADMIN_USERNAME', 'SBITM_Admin_2024')
+app.config['ADMIN_PASSWORD_HASH'] = os.environ.get('ADMIN_PASSWORD_HASH', 'scrypt:32768:8:1$lqF8uUiiiQ2eIgnV$3dff12560d19732731cdbd4ba10434d3dfc029d9d58e8c23de3240811abde40a617d9b12cf397015cf768867d35d4afdfc9e2b650c07d8c4c4fe5564a84556a7')
 
 # Helper for directory creation
 def safe_makedirs(path):
