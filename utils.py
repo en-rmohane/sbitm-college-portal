@@ -31,9 +31,14 @@ if not firebase_admin._apps:
     if cred:
         # Construct the most common Firebase RTDB URL format
         db_url = f'https://{cred.project_id}-default-rtdb.firebaseio.com/'
+        
+        # Determine the storage bucket (configurable via environment variable)
+        default_bucket = f'{cred.project_id}.appspot.com'
+        bucket_url = os.environ.get('FIREBASE_STORAGE_BUCKET', default_bucket)
+        
         firebase_admin.initialize_app(cred, {
             'databaseURL': db_url,
-            'storageBucket': f'{cred.project_id}.appspot.com'
+            'storageBucket': bucket_url
         })
     else:
         print("Warning: Firebase not initialized. Using local filesystem fallback.")

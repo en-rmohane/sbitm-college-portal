@@ -490,6 +490,10 @@
                 <i class="fas fa-file-contract"></i>
                 <span>Affiliations</span>
             </a>
+            <a href="{{ url_for('manage_disclosures') }}" class="nav-item {% if request.endpoint == 'manage_disclosures' %}active{% endif %}">
+                <i class="fas fa-bullhorn"></i>
+                <span>Statutory Disclosures</span>
+            </a>
         </nav>
 
         <div class="sidebar-footer">

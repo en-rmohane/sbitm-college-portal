@@ -14,35 +14,10 @@ from email.mime.multipart import MIMEMultipart
 from datetime import datetime
 import json
 
+from dotenv import load_dotenv
+
 # Load local .env (for SMTP/local development). This file is git-ignored by .gitignore.
-def load_local_env(env_path=".env"):
-    try:
-        base_dir = os.path.dirname(os.path.abspath(__file__))
-        full_path = os.path.join(base_dir, env_path)
-        if not os.path.exists(full_path):
-            return
-
-        with open(full_path, "r", encoding="utf-8") as f:
-            for raw_line in f:
-                line = raw_line.strip()
-                if not line or line.startswith("#") or "=" not in line:
-                    continue
-
-                key, value = line.split("=", 1)
-                key = key.strip()
-                value = value.strip()
-
-                # Remove surrounding quotes (e.g. "abc" or 'abc')
-                if (value.startswith('"') and value.endswith('"')) or (value.startswith("'") and value.endswith("'")):
-                    value = value[1:-1]
-
-                # Don't override real environment variables already set in the shell
-                if key and key not in os.environ:
-                    os.environ[key] = value
-    except Exception as e:
-        print(f"Warning: failed to load .env: {e}")
-
-load_local_env()
+load_dotenv()
 
 app = Flask(__name__)
 
@@ -57,7 +32,8 @@ limiter = Limiter(
     get_remote_address,
     app=app,
     default_limits=["2000 per day", "500 per hour"],
-    storage_uri="memory://"
+    storage_uri="memory://",
+    default_limits_exempt_when=lambda: request.path.startswith('/static')
 )
 
 app.config['UPLOAD_FOLDER'] = 'static/images/faculty'
@@ -1371,9 +1347,47 @@ def faculty():
     grouped_faculty = utils.get_faculty_by_dept(faculty_list)
     return render_template('faculty.html', grouped_faculty=grouped_faculty, filter_type=filter_type)
 
+@app.route('/sc-st-committee')
+def sc_st_committee():
+    all_committees = utils.load_json('committees.json')
+    committee_data = None
+    for category in all_committees.values():
+        for comm in category:
+            if "SC/ST" in comm['name']:
+                committee_data = comm
+                break
+    
+    disclosures = utils.load_json('disclosures.json')
+    pdf_filename = disclosures.get('sc_st_pdf', '')
+    
+    return render_template('sc_st_committee.html', committee=committee_data, pdf_filename=pdf_filename)
+
+@app.route('/icc-committee')
+def icc_committee():
+    all_committees = utils.load_json('committees.json')
+    committee_data = None
+    for category in all_committees.values():
+        for comm in category:
+            if "Internal Complaint" in comm['name'] or "ICC" in comm['name']:
+                committee_data = comm
+                break
+    
+    disclosures = utils.load_json('disclosures.json')
+    pdf_filename = disclosures.get('icc_pdf', '')
+    
+    return render_template('icc_committee.html', committee=committee_data, pdf_filename=pdf_filename)
+
 @app.route('/public-disclosure')
 def public_disclosure():
-    return render_template('public_disclosure.html')
+    disclosures = utils.load_json('disclosures.json')
+    public_docs = disclosures.get('public_docs', [])
+    return render_template('public_disclosure.html', public_docs=public_docs)
+
+@app.route('/mandatory-disclosure')
+def mandatory_disclosure():
+    disclosures = utils.load_json('disclosures.json')
+    filename = disclosures.get('mandatory_pdf', 'Mandatory_Disclosure_2025-26_1.pdf')
+    return render_template('mandatory_disclosure.html', md_filename=filename)
 
 @app.route('/principal-desk')
 def principal_desk():
@@ -1476,6 +1490,62 @@ def manage_affiliations():
         
     affiliations_list = utils.load_json('affiliations.json')
     return render_template('admin/manage_affiliations.html', affiliations=affiliations_list)
+
+@app.route('/admin/disclosures', methods=['GET', 'POST'])
+@login_required
+def manage_disclosures():
+    disclosures = utils.load_json('disclosures.json')
+    if not disclosures:
+        disclosures = {"mandatory_pdf": "", "public_docs": []}
+    if 'public_docs' not in disclosures:
+        disclosures['public_docs'] = []
+
+    if request.method == 'POST':
+        type = request.form.get('type')
+        title = request.form.get('title', 'Public Document')
+        file = request.files.get('pdf_file')
+        
+        if file and file.filename != '':
+            filename = save_file_safely(file, app.config['DOCS_FOLDER'])
+            if filename:
+                if type == 'mandatory':
+                    disclosures["mandatory_pdf"] = filename
+                    flash('Mandatory Disclosure updated!', 'success')
+                elif type == 'sc_st':
+                    disclosures["sc_st_pdf"] = filename
+                    flash('SC/ST Committee Order updated!', 'success')
+                elif type == 'icc':
+                    disclosures["icc_pdf"] = filename
+                    flash('ICC Committee Order updated!', 'success')
+                elif type == 'public':
+                    new_doc = {
+                        "id": str(uuid.uuid4()),
+                        "title": title,
+                        "filename": filename
+                    }
+                    disclosures["public_docs"].append(new_doc)
+                    flash('Public Disclosure document added!', 'success')
+                
+                disclosures['last_updated'] = utils.get_current_date() if hasattr(utils, 'get_current_date') else "2024-04-12"
+                utils.save_json('disclosures.json', disclosures)
+            else:
+                flash('File upload failed.', 'danger')
+        else:
+            flash('No file selected.', 'warning')
+            
+        return redirect(url_for('manage_disclosures'))
+
+    return render_template('admin/manage_disclosures.html', disclosures=disclosures)
+
+@app.route('/admin/disclosures/delete-public/<id>')
+@login_required
+def delete_public_disclosure(id):
+    disclosures = utils.load_json('disclosures.json')
+    if disclosures and 'public_docs' in disclosures:
+        disclosures['public_docs'] = [doc for doc in disclosures['public_docs'] if doc['id'] != id]
+        utils.save_json('disclosures.json', disclosures)
+        flash('Document deleted successfully.', 'success')
+    return redirect(url_for('manage_disclosures'))
 
 @app.route('/admin/affiliations/delete/<id>')
 @login_required

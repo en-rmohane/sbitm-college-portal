@@ -1,0 +1,110 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<!-- Committee Hero -->
+<section class="section-padding bg-primary text-center" style="background: linear-gradient(rgba(133, 77, 14, 0.9), rgba(66, 32, 6, 0.95)), url('{{ url_for('static', filename='images/college_building.webp') }}'); background-size: cover; background-position: center; color: white;">
+    <div class="container animate-on-scroll">
+        <span class="badge mb-2" style="background: #fef3c7; color: #92400e; padding: 5px 15px; border-radius: 50px; font-weight: 700; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1.5px;">Institutional Governance</span>
+        <h1 class="text-white" style="font-size: 3.5rem; margin-bottom: 20px; font-weight: 800;">SC/ST Committee</h1>
+        <p style="max-width: 800px; margin: 0 auto; opacity: 0.9; font-size: 1.1rem; line-height: 1.6;">
+            Dedicated to safeguarding the interests of students from Scheduled Castes and Scheduled Tribes and ensuring an inclusive, non-discriminatory campus environment.
+        </p>
+    </div>
+</section>
+
+<div class="container section-padding">
+    <div class="grid-12" style="display: grid; grid-template-columns: repeat(12, 1fr); gap: 50px;">
+        
+        <!-- Member List -->
+        <div style="grid-column: span 8;" class="animate-on-scroll">
+            <h2 style="color: var(--primary-dark); margin-bottom: 30px; display: flex; align-items: center; gap: 15px;">
+                <i class="fas fa-users" style="color: #b45309;"></i> Committee Members
+            </h2>
+            
+            <div class="clean-card" style="padding: 0; overflow: hidden; border: 1px solid var(--border);">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: #fffbeb; border-bottom: 2px solid #fde68a;">
+                            <th style="padding: 20px 25px; text-align: left; color: #92400e; font-weight: 800;">Name</th>
+                            <th style="padding: 20px 25px; text-align: left; color: #92400e; font-weight: 800;">Position</th>
+                            <th style="padding: 20px 25px; text-align: left; color: #92400e; font-weight: 800;">Designation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if committee and committee.members %}
+                            {% for member in committee.members %}
+                            <tr style="border-bottom: 1px solid #f1f5f9;">
+                                <td style="padding: 18px 25px; font-weight: 700; color: var(--primary-dark);">{{ member.name }}</td>
+                                <td style="padding: 18px 25px;"><span class="badge" style="background: #fef3c7; color: #92400e; font-size: 0.8rem;">{{ member.post }}</span></td>
+                                <td style="padding: 18px 25px; color: var(--text-muted); font-size: 0.9rem;">{{ member.designation }}</td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr><td colspan="3" style="padding: 40px; text-align: center; color: var(--text-muted);">Member details coming soon.</td></tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+            
+            <div style="margin-top: 50px;">
+                <h3 style="color: var(--primary-dark); margin-bottom: 25px;">Key Responsibilities</h3>
+                <div class="grid-2" style="gap: 20px;">
+                    <div style="padding: 20px; background: var(--bg-off-white); border-radius: 12px; border-left: 4px solid #b45309;">
+                        <h5 style="color: #92400e; margin-bottom: 8px;">Grievance Redressal</h5>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">Addressing specific complaints regarding discrimination or harassment based on caste.</p>
+                    </div>
+                    <div style="padding: 20px; background: var(--bg-off-white); border-radius: 12px; border-left: 4px solid #b45309;">
+                        <h5 style="color: #92400e; margin-bottom: 8px;">Welfare Schemes</h5>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">Assisting students in obtaining scholarships, stipends and other governmental benefits.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Download & Order Details -->
+        <div style="grid-column: span 4;" class="animate-on-scroll">
+            <div class="sticky-top" style="top: 100px;">
+                <h3 style="color: var(--primary-dark); margin-bottom: 25px;">Official Order</h3>
+                
+                <div class="clean-card" style="padding: 30px; text-align: center; border: 2px solid #fde68a; background: #fffbeb;">
+                    <div style="width: 70px; height: 70px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: #ef4444; font-size: 1.8rem; box-shadow: var(--shadow-sm);">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <h4 style="color: #92400e; margin-bottom: 10px;">Committee Order</h4>
+                    <p style="color: #b45309; font-size: 0.85rem; margin-bottom: 25px; font-weight: 500;">
+                        Download the official document regarding the formation and mandate of this committee.
+                    </p>
+                    
+                    {% if pdf_filename %}
+                    <a href="{{ url_for('static', filename='docs/affiliations/' + pdf_filename) }}" target="_blank" class="download-link-committee" style="display: block; padding: 15px; background: #b45309; color: white; text-decoration: none; border-radius: 10px; font-weight: 700; transition: 0.3s;">
+                        <i class="fas fa-download mr-2"></i> Download Order PDF
+                    </a>
+                    {% else %}
+                    <div style="padding: 12px; border: 1px dashed #d97706; border-radius: 8px; color: #d97706; font-size: 0.85rem;">
+                        <i class="fas fa-clock mr-1"></i> Order PDF will be uploaded soon.
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <div style="margin-top: 30px; padding: 20px; border: 1px solid var(--border); border-radius: 15px; background: white;">
+                    <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">
+                        <strong>Compliance Note:</strong> This committee is formed as per the guidelines of AICTE and the UGC (Promotion of Equity in Higher Educational Institutions) Regulations.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    .download-link-committee:hover { background: #92400e; transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .sticky-top { position: sticky; top: 20px; }
+    @media (max-width: 992px) {
+        .grid-12 { display: block; }
+        div[style*="span 8"] { margin-bottom: 50px; }
+        div[style*="span 8"], div[style*="span 4"] { grid-column: span 12 !important; }
+        .sticky-top { position: static; }
+    }
+</style>
+{% endblock %}

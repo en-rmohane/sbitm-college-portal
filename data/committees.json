@@ -161,6 +161,29 @@
                 {"name": "Ms. Sonali Rathore", "post": "Executive member", "designation": "Assistant Professor, AD"},
                 {"name": "Ms. Kanchan Narware", "post": "Executive member", "designation": "Assistant Professor, CSE"}
             ]
+        },
+        {
+            "name": "SC/ST Committee",
+            "members": [
+                {"name": "Mr. Hemant Kumar Badode", "post": "Incharge", "designation": "SC Category"},
+                {"name": "Ms. Nikita Chandelkar", "post": "Member", "designation": "SC Women Category"},
+                {"name": "Mr. Omkar Dhurwey", "post": "Member", "designation": "ST Category"},
+                {"name": "Mr. Sourabh Rathore", "post": "Member", "designation": "Open Category"},
+                {"name": "Mr. Nilesh Mishra", "post": "Member", "designation": "OBC Category"}
+            ]
+        },
+        {
+            "name": "Internal Complaint Committee (ICC)",
+            "members": [
+                {"name": "Ms. Meena Sune", "post": "Incharge", "designation": "Presiding Officer \u2013 Female Faculty Member"},
+                {"name": "Mr. Vinodkumar Pandey", "post": "Member", "designation": "Teaching Faculty"},
+                {"name": "Mr. Vishnukant Malvi", "post": "Member", "designation": "Teaching Faculty"},
+                {"name": "Mr. Pankaj Waghmare", "post": "Member", "designation": "Non-Teaching Employee"},
+                {"name": "Mr. Gurdas Vilayatkar", "post": "Member", "designation": "Non-Teaching Employee"},
+                {"name": "Mr. Pranay Solanki", "post": "Member", "designation": "Final Year Undergraduate Student"},
+                {"name": "Miss. Arya Gupta", "post": "Member", "designation": "Pre-Final Year Undergraduate Student"},
+                {"name": "Mr. Nitin Buwade", "post": "Member", "designation": "Diploma Student"}
+            ]
         }
     ],
     "Co-curricular & Skills": [

@@ -22,8 +22,13 @@
         <div class="grid-2" style="gap: 30px;">
             {% for committee in committees %}
             <div class="clean-card" style="padding: 0; display: flex; flex-direction: column;">
-                <div style="background: var(--bg-off-white); padding: 20px 30px; border-bottom: 1px solid var(--border);">
+                <div style="background: var(--bg-off-white); padding: 20px 30px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between;">
                     <h3 style="margin: 0; color: var(--primary-dark); font-size: 1.25rem;">{{ committee.name }}</h3>
+                    {% if "SC/ST" in committee.name %}
+                    <a href="{{ url_for('sc_st_committee') }}" class="btn-detail" style="font-size: 0.75rem; text-decoration: none; background: var(--accent); color: var(--primary-dark); padding: 5px 12px; border-radius: 5px; font-weight: 700;">View Details →</a>
+                    {% elif "Internal Complaint" in committee.name or "ICC" in committee.name %}
+                    <a href="{{ url_for('icc_committee') }}" class="btn-detail" style="font-size: 0.75rem; text-decoration: none; background: #be185d; color: white; padding: 5px 12px; border-radius: 5px; font-weight: 700;">View Details →</a>
+                    {% endif %}
                 </div>
                 <div style="padding: 30px; flex-grow: 1;">
                     <div style="overflow-x: auto;">

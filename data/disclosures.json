@@ -1,0 +1,38 @@
+{
+    "mandatory_pdf": "Mandatory_Disclosure_2025-26_2.pdf",
+    "public_docs": [
+        {
+            "id": "init-001",
+            "title": "Society Registration",
+            "filename": "Sociaty_Registration.pdf"
+        },
+        {
+            "id": "b6b745ca-2b42-497d-acd2-f3bfa4bcebc2",
+            "title": "FEM",
+            "filename": "FEM.pdf"
+        },
+        {
+            "id": "19aa5d4d-a1ea-4b42-9513-cc2df05b44d7",
+            "title": "AISHE",
+            "filename": "AISHE.pdf"
+        },
+        {
+            "id": "b4bfb3ea-9820-49eb-a592-f41555b1672d",
+            "title": "QUALITY MANAGEMENT SYSTEM",
+            "filename": "Quality_Management_system.pdf"
+        },
+        {
+            "id": "1447f9b9-5221-45d5-8706-08593528ded3",
+            "title": "E - Waste Recycling",
+            "filename": "E_-_Waste_Recycling.pdf"
+        },
+        {
+            "id": "fdcf1c9b-2f35-412c-887b-7ab283816eb2",
+            "title": "Green & Energy Audit",
+            "filename": "Green__Energy_Audit.pdf"
+        }
+    ],
+    "sc_st_pdf": "5._Establishment_of_Committee_For_SC_ST.pdf",
+    "icc_pdf": "5._Establishment_of_Committee_For_SC_ST.pdf",
+    "last_updated": "2024-04-12"
+}
