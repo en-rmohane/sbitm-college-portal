@@ -191,7 +191,7 @@ def get_admission_recipient():
         os.environ.get('ADMISSION_TO_EMAIL')
         or os.environ.get('ADMISSION_HEAD_EMAIL')
         or os.environ.get('SMTP_TO_EMAIL')
-        or 'admissionhead@sbitm.in'
+        or 'sisodiya.pankaj90@gmail.com'
     )
 
 def get_principal_recipient():
@@ -199,7 +199,7 @@ def get_principal_recipient():
     return (
         os.environ.get('PRINCIPAL_TO_EMAIL')
         or os.environ.get('SMTP_TO_EMAIL')
-        or 'principal@sbitm.ac.in'
+        or 'sbitmprincipal@gmail.com'
     )
 
 def get_women_redressal_recipient():
@@ -207,7 +207,7 @@ def get_women_redressal_recipient():
     return (
         os.environ.get('WOMEN_REDRESSAL_TO_EMAIL')
         or os.environ.get('SMTP_TO_EMAIL')
-        or 'womenredressal@sbitm.ac.in'
+        or 'meenasune3009@gmail.com'
     )
 
 def send_smtp_email(to_email, subject, body):
