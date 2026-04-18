@@ -239,7 +239,7 @@
         "department": "AI & Data Science",
         "role": "Faculty",
         "designation": "ASSITANT PROFESSOR",
-        "image": "",
+        "image": "WhatsApp_Image_2026-04-12_at_2.41.44_PM.webp",
         "bio": "",
         "experience": "3+",
         "email": "",
@@ -276,11 +276,12 @@
         "department": "AI & Data Science",
         "role": "Faculty",
         "designation": "Asst Professor",
-        "image": "",
+        "image": "WhatsApp_Image_2026-04-18_at_10.29.23_AM.webp",
         "bio": "",
         "experience": "",
         "email": "",
-        "qualification": ""
+        "qualification": "",
+        "specialization": ""
     },
     {
         "id": "60a3cb06-6c74-40f2-bb74-c78ccabb5663",
@@ -378,11 +379,12 @@
         "department": "Computer Science & Engineering",
         "role": "Faculty",
         "designation": "Asst Professor",
-        "image": "",
+        "image": "WhatsApp_Image_2026-04-18_at_8.13.53_AM_1.webp",
         "bio": "",
         "experience": "",
         "email": "",
-        "qualification": ""
+        "qualification": "",
+        "specialization": ""
     },
     {
         "id": "05a49a78-66c7-4283-8272-88c2694a5eae",
@@ -414,11 +416,12 @@
         "department": "Computer Science & Engineering",
         "role": "Faculty",
         "designation": "Asst Professor",
-        "image": "",
+        "image": "WhatsApp_Image_2026-04-18_at_9.33.47_AM.webp",
         "bio": "",
         "experience": "",
         "email": "",
-        "qualification": ""
+        "qualification": "",
+        "specialization": ""
     },
     {
         "id": "884cf436-8d21-4128-9e98-7510637574f5",
@@ -450,11 +453,12 @@
         "department": "Computer Science & Engineering",
         "role": "Faculty",
         "designation": "Asst Professor",
-        "image": "",
+        "image": "WhatsApp_Image_2026-04-18_at_8.17.50_AM.webp",
         "bio": "",
         "experience": "",
         "email": "",
-        "qualification": ""
+        "qualification": "",
+        "specialization": ""
     },
     {
         "id": "27a790db-c31b-4ae0-b0fe-2b14a55c3793",
@@ -462,11 +466,12 @@
         "department": "Computer Science & Engineering",
         "role": "Faculty",
         "designation": "Asst Professor",
-        "image": "",
+        "image": "WhatsApp_Image_2026-04-18_at_8.16.06_AM.webp",
         "bio": "",
         "experience": "",
         "email": "",
-        "qualification": ""
+        "qualification": "",
+        "specialization": ""
     },
     {
         "id": "af2d0838-5123-43a0-b85d-df14a172c6b5",
@@ -499,11 +504,12 @@
         "department": "Electrical & Electronics Engineering",
         "role": "Faculty",
         "designation": "Associate Professor",
-        "image": "",
+        "image": "IMG_20260409_130428769.jpg.webp",
         "bio": "",
         "experience": "",
         "email": "",
-        "qualification": ""
+        "qualification": "",
+        "specialization": ""
     },
     {
         "id": "2d429394-1a9c-4cb0-9e31-6fd2ada0a95a",
@@ -885,10 +891,11 @@
         "department": "Polytechnic (Diploma)",
         "role": "Faculty",
         "designation": "Asst Professor",
-        "image": "",
+        "image": "WhatsApp_Image_2026-04-17_at_4.41.42_PM.jpeg",
         "bio": "",
         "experience": "",
         "email": "",
-        "qualification": ""
+        "qualification": "",
+        "specialization": ""
     }
 ]
