@@ -1386,8 +1386,9 @@ def public_disclosure():
 @app.route('/mandatory-disclosure')
 def mandatory_disclosure():
     disclosures = utils.load_json('disclosures.json')
+    md_data = utils.load_json('mandatory_disclosure_content.json')
     filename = disclosures.get('mandatory_pdf', 'Mandatory_Disclosure_2025-26_1.pdf')
-    return render_template('mandatory_disclosure.html', md_filename=filename)
+    return render_template('mandatory_disclosure.html', md_filename=filename, md_data=md_data)
 
 @app.route('/principal-desk')
 def principal_desk():

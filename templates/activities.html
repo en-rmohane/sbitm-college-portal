@@ -101,7 +101,15 @@
     .activity-image {
         position: relative;
         height: 240px;
+        width: 100%;
         overflow: hidden;
+    }
+
+    @media (max-width: 768px) {
+        .activity-image {
+            height: auto;
+            aspect-ratio: 16/9;
+        }
     }
 
     .activity-image img {

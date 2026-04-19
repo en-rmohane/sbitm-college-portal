@@ -1801,3 +1801,52 @@ footer {
     }
 }
 
+
+/* --- MOBILE RESPONSIVENESS PATCH (Only affects < 768px) --- */
+@media (max-width: 768px) {
+    /* Hero Section Responsive */
+    .hero {
+        min-height: 50vh;
+        padding: 40px 0;
+        background-position: center top; /* Ensure building is visible */
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    /* Faculty Image Responsive */
+    .faculty-img {
+        height: auto !important;
+        aspect-ratio: 1/1 !important;
+    }
+
+    .faculty-img img {
+        object-fit: cover;
+    }
+
+    /* Principal/Leadership Images */
+    .principal-image-frame {
+        height: auto !important;
+        aspect-ratio: 4/5 !important;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+
+    /* Newsletter/News Images */
+    .news-img-container {
+        height: auto !important;
+        aspect-ratio: 16/9 !important;
+    }
+
+    /* Welcome Section Image (index.html override) */
+    .animate-on-scroll img[alt="SBITM Campus"] {
+        height: auto !important;
+        aspect-ratio: 16/9 !important;
+    }
+}
+
+/* Specific Fix for Professor Vinodkumar Pandey's Image */
+img[src*="IMG_20260409_130428769"] {
+    object-position: center 25% !important;
+}

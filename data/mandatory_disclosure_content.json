@@ -1,0 +1,428 @@
+{
+    "date": "25th November, 2025",
+    "institution": {
+        "name": "Shri Balaji Institute of Technology & Management, Betul",
+        "aicte_file": "Central/1-44642781241/2025/EOA, 5th April, 2025",
+        "address": "8th Mile Stone, Gram Gohchi, Betul-Bhopal Highway, Betul",
+        "telephone": "07141315579",
+        "mobile": "09479722987",
+        "email": "info@sbjit.edu.in",
+        "trust": "Gaurav Shikhar Shiksha Evem Samaj Kalayan Seva Samiti",
+        "trust_address": "13, Sudhar Nayash Complex, Sadar Bazar, Betul",
+        "trust_telephone": "07141316832",
+        "affiliating_university": "Rajiv Gandhi Proudyogiki Vishwavidyalaya, Bhopal",
+        "university_address": "Airport Bypass Road, Bhopal",
+        "university_website": "https://rgpv.ac.in/"
+    },
+    "principal": {
+        "name": "Dr. Paresh J. Shah",
+        "address": "Uday Amrik Homes, Behind SBI Bank, Genda Chowk, Sadar, Betul",
+        "telephone": "07141315579",
+        "mobile": "09890094045",
+        "email": "sbitmprincipal@gmail.com",
+        "profile": {
+            "dob": "11/08/1967",
+            "qualifications": "Ph.D.(Electrical Engineering)",
+            "experience": "Teaching: 14, Research: 10, Industry: 01",
+            "specialization": "Electrical Engineering",
+            "papers": "National: 01, Int. Conf: 20, Int. Journal: 56, National Journal: 01",
+            "guided": "UG: 100, PG: 14, Ph.D: 06",
+            "patents": "Filed: 03, Granted: 03",
+            "books": "02"
+        }
+    },
+    "governance": {
+        "governing_body": [
+            {"sn": 1, "name": "Mr. Rishiraj Parihar", "designation": "Chairman"},
+            {"sn": 2, "name": "Mr. Sunil Udaypure", "designation": "Member"},
+            {"sn": 3, "name": "Mrs. Abhilasha Bajpai", "designation": "Member"},
+            {"sn": 4, "name": "Nominee AICTE Regional Officer", "designation": "Member (Ex-Officio)"},
+            {"sn": 5, "name": "Nominee of AICTE Chairman", "designation": "Member (Technologist/Educationist)"},
+            {"sn": 6, "name": "Nominee of State Govt", "designation": "Member (Industrialist/Technologist)"},
+            {"sn": 7, "name": "Dr. S.C Choubey", "designation": "Member"},
+            {"sn": 8, "name": "Dr. Shailendra Sharma", "designation": "Member"},
+            {"sn": 9, "name": "Representative of donors", "designation": "Member"},
+            {"sn": 10, "name": "Dr. Jitendra Agrawal", "designation": "Member"},
+            {"sn": 11, "name": "Dr. Arvind Singh Tomar", "designation": "Member"},
+            {"sn": 12, "name": "Mr. A. J. Thakur", "designation": "Member"},
+            {"sn": 13, "name": "Mr. V.K Pandey", "designation": "Member"},
+            {"sn": 14, "name": "Dr. P. J. Shah", "designation": "Ex-officio Member Secretary"}
+        ],
+        "committees": {
+            "grievance_faculty_external": [
+                {"sn": 1, "name": "Dr. Paresh J Shah", "role": "Chairperson", "email": "sbitmprincipal@gmail.com"},
+                {"sn": 2, "name": "Senior University Official", "role": "Awaited", "email": "--"},
+                {"sn": 3, "name": "University Members", "role": "Awaited", "email": "--"},
+                {"sn": 4, "name": "Prof. V K Pandey", "role": "Member", "email": "vkpandey11@gmail.com"}
+            ],
+            "grievance_faculty_internal": [
+                {"sn": 1, "name": "Dr. P.J.Shah", "role": "Chairman", "email": "sbitmprincipal@gmail.com"},
+                {"sn": 2, "name": "Mr. Bhavesh Khasdev", "role": "Coordinator", "email": "bkhasdev0822@gmail.com"},
+                {"sn": 3, "name": "Dr. Pankaj Singh Sisodiya", "role": "Member", "email": "sisodiya.pankaj90@gmail.com"},
+                {"sn": 4, "name": "Mr. Nitesh Barde", "role": "Member", "email": "barde.nitesh1@gmail.vom"},
+                {"sn": 5, "name": "Mr. V. K. Malvi", "role": "Member", "email": "malvivk7@gmail.com"},
+                {"sn": 6, "name": "Mr. Mahesh Pal", "role": "Member", "email": "maheshpal2594@gmail.com"},
+                {"sn": 7, "name": "Mr. Rajesh Barange", "role": "Member", "email": "srbarange@gmail.com"},
+                {"sn": 8, "name": "Mr. Hemant Badode", "role": "Member", "email": "er.hemant14@gmail.com"}
+            ],
+            "grievance_student_redressal": [
+                {"sn": 1, "name": "Mr. Shashank Mane", "role": "Chairperson", "email": "mane.shashank@gmail.com"},
+                {"sn": 2, "name": "Mr. Bhavesh Khasdev", "role": "Member", "email": "bkhasdev0822@gmail.com"},
+                {"sn": 3, "name": "Mr. V. K. Malvi", "role": "Member", "email": "malvivk7@gmail.com"},
+                {"sn": 4, "name": "Dr. Pankaj Singh Sisodiya", "role": "Member", "email": "sisodiya.pankaj90@gmail.com"}
+            ],
+            "anti_ragging": [
+                {"sn": 1, "name": "Dr. P.J.Shah", "role": "Chairman (Head of Institution)"},
+                {"sn": 2, "name": "Mr. Paramjeet Singh Bagga", "role": "Member (NGO Representative )"},
+                {"sn": 3, "name": "Mr. Ajay Lokhande", "role": "Member (Local Media )"},
+                {"sn": 4, "name": "Ms. Meena Sune", "role": "Member"},
+                {"sn": 5, "name": "Mr. Nitesh Barde", "role": "Member"},
+                {"sn": 6, "name": "Mr. Gurudas Vilaytkar", "role": "Member"}
+            ],
+            "discipline": [
+                {"sn": 1, "name": "Mr. Nilesh Mishra", "role": "Co-coordinator"},
+                {"sn": 2, "name": "Mr. Satish Chadokar", "role": "Executive member"},
+                {"sn": 3, "name": "Mr. Sandeep Karole", "role": "Executive member"},
+                {"sn": 4, "name": "Ms. Kanchan Narware", "role": "Executive member"},
+                {"sn": 5, "name": "Mr. Hemant Dawande", "role": "Executive member"},
+                {"sn": 6, "name": "Mr. Nitesh Barde", "role": "Executive member"},
+                {"sn": 7, "name": "Mr. Brajesh Pandey", "role": "Executive member"}
+            ],
+            "icc": [
+                {"sn": 1, "name": "Ms. Meena Sune", "post": "Incharge", "role": "Presiding Officer \u2013 Female Faculty Member"},
+                {"sn": 2, "name": "Mr. Vinodkumar Pandey", "post": "Member", "role": "Teaching Faculty"},
+                {"sn": 3, "name": "Mr. Vishnukant Malvi", "post": "Member", "role": "Teaching Faculty"},
+                {"sn": 4, "name": "Mr. Pankaj Waghmare", "post": "Member", "role": "Non-Teaching Employee"},
+                {"sn": 5, "name": "Mr. Gurdas Vilayatkar", "post": "Member", "role": "Non-Teaching Employee"},
+                {"sn": 6, "name": "Mr. Pranay Solanki", "post": "Member", "role": "Final Year Undergraduate Student"},
+                {"sn": 7, "name": "Miss. Arya Gupta", "post": "Member", "role": "Pre-Final Year Undergraduate Student"},
+                {"sn": 8, "name": "Mr. Nitin Buwade", "post": "Member", "role": "Diploma Student"}
+            ],
+            "library": [
+                {"sn": 1, "name": "Mr. V. K. Pandey", "post": "Chairman"},
+                {"sn": 2, "name": "Mr. Prakash Balapure", "post": "Coordinator"},
+                {"sn": 3, "name": "Mr. Rakesh Yadav", "post": "Executive member"},
+                {"sn": 4, "name": "Mr. Alok Nagle", "post": "Executive member"}
+            ],
+            "nss": [
+                {"sn": 1, "name": "Dr. P. J. Shah", "post": "Head"},
+                {"sn": 2, "name": "Mr. Nilesh Mishra", "post": "Coordinator"},
+                {"sn": 3, "name": "Ms. Meena Sune", "post": "NSS SBITM President"},
+                {"sn": 4, "name": "Mr. Kapil Padlak", "post": "Executive member"},
+                {"sn": 5, "name": "Mr. Mahesh Pal", "post": "Executive member"},
+                {"sn": 6, "name": "Mr. Shashank Deshmukh", "post": "Executive member"},
+                {"sn": 7, "name": "Ms. Sonali Rathore", "post": "Executive member"},
+                {"sn": 8, "name": "Ms. Kanchan Narware", "post": "Executive member"}
+            ],
+            "exam_degree": [
+                {"sn": 1, "name": "Dr. P. J. Shah", "post": "Senior Superintendent"},
+                {"sn": 2, "name": "Mr. V. K. Malvi", "post": "Examination Superintendent"},
+                {"sn": 3, "name": "Mr. Lalit Arya", "post": "Dy. Examination Superintendent"},
+                {"sn": 4, "name": "Mr. Hemant Badode", "post": "Executive member"},
+                {"sn": 5, "name": "Mr. Satish Chadokar", "post": "Executive member"},
+                {"sn": 6, "name": "Mr. Rajesh Barange", "post": "Executive member"},
+                {"sn": 7, "name": "Mrs. Sonali Rathore", "post": "Executive member"},
+                {"sn": 8, "name": "Mr. Baliram Yadav", "post": "Assistant"},
+                {"sn": 9, "name": "Mr. Om Waghmare", "post": "Assistant"},
+                {"sn": 10, "name": "Mr. Umesh Mohabe", "post": "Peon"}
+            ],
+            "exam_diploma": [
+                {"sn": 1, "name": "Dr. P. J. Shah", "post": "Examination Superintendent"},
+                {"sn": 2, "name": "Mr. Nitesh Barde", "post": "Dy. Examination Superintendent"},
+                {"sn": 3, "name": "Mr. Mahesh Pal", "post": "Executive member"},
+                {"sn": 4, "name": "Mr. Rakesh Yadav", "post": "Executive member"}
+            ],
+            "tp_cell": [
+                {"sn": 1, "name": "Mr. Bhavesh Khasdev", "post": "Coordinator"},
+                {"sn": 2, "name": "Mr. Ashish Gawande", "post": "Departmental Coordinator"},
+                {"sn": 3, "name": "Mrs. Pramila Gharjale", "post": "Departmental Coordinator"},
+                {"sn": 4, "name": "Mr. Shashank Deshmukh", "post": "Departmental Coordinator"},
+                {"sn": 5, "name": "Mr. Hemant Dawande", "post": "Departmental Coordinator"},
+                {"sn": 6, "name": "Mr. Anirudha Darudkar", "post": "Departmental Coordinator"}
+            ],
+            "iii_cell": [
+                {"sn": 1, "name": "Mr. Nilesh Mishra", "post": "President"},
+                {"sn": 2, "name": "Mr. Kapil Padlak", "post": "Convernor"},
+                {"sn": 3, "name": "Mr. Hemant Kumar Badode", "post": "IPI Coordinator"}
+            ],
+            "alumni": [
+                {"sn": 1, "name": "Mr. Mahesh Pal", "post": "Coordinator"},
+                {"sn": 2, "name": "Mr. Saurabh Rathore", "post": "Co-coordinator"},
+                {"sn": 3, "name": "Mr. Lalit Arya", "post": "Executive member"},
+                {"sn": 4, "name": "Ms. Meena Sune", "post": "Executive member"},
+                {"sn": 5, "name": "Mr. Om Dhurwey", "post": "Executive member"},
+                {"sn": 6, "name": "Mr. Satish Chadokar", "post": "Executive member"},
+                {"sn": 7, "name": "Mr. Brajesh Pandey", "post": "Executive member"}
+            ],
+            "sports": [
+                {"sn": 1, "name": "Mr. Sandeep Karole", "post": "Coordinator"},
+                {"sn": 2, "name": "Mr. Anirudha Darudkar", "post": "Co-coordinator"},
+                {"sn": 3, "name": "Mr. Lalit Arya", "post": "Executive member"},
+                {"sn": 4, "name": "Mr. Ankur Rathore", "post": "Executive member"},
+                {"sn": 5, "name": "Mr. Satish Chadokar", "post": "Executive member"},
+                {"sn": 6, "name": "Ms. Meena Sune", "post": "Executive member"},
+                {"sn": 7, "name": "Mrs. Sonali Rathore", "post": "Executive member"}
+            ],
+            "rd_cell": [
+                {"sn": 1, "name": "Dr. Pankaj Singh sisodiya", "post": "Coordinator"},
+                {"sn": 2, "name": "Mr. Hemant Dawande", "post": "Executive member"},
+                {"sn": 3, "name": "Mr. Hansraj Dhadse", "post": "Executive member"}
+            ],
+            "finance": [
+                {"sn": 1, "name": "Mr. A. J. Thakur", "post": "Chairman"},
+                {"sn": 2, "name": "Mr. Shashank Mane", "post": "Coordinator"},
+                {"sn": 3, "name": "Mr. Nilesh Mishra", "post": "Executive member"},
+                {"sn": 4, "name": "Mr. Pankaj Waghmare", "post": "Executive member"},
+                {"sn": 5, "name": "Mr. Gurudas Vilayatkar", "post": "Executive member"}
+            ],
+            "iqac": [
+                {"name": "Dr. Paresh J Shah", "post": "IQAC Chairman", "designation": "Principal, SBITM, Betul"},
+                {"name": "Prof. V. K. Pandey", "post": "IQAC Member of Management", "designation": "Director, SBITM, Betul"},
+                {"name": "Prof. Shashank Mane", "post": "IQAC Coordinator", "designation": "Assistant Professor & Vice Principal"},
+                {"name": "Prof. Bhavesh Khasdev", "post": "IQAC CoCoordinator", "designation": "Assistant Professor & Academic Dean"},
+                {"name": "Dr. Pankaj Singh Sisodiya", "post": "IQAC Member", "designation": "HoD, CSE & AI-DS"},
+                {"name": "Prof. Hemant Dawande", "post": "IQAC Member", "designation": "HoD, Mechanical Engineering"},
+                {"name": "Prof. Kapil Padlak", "post": "IQAC Member", "designation": "HoD, Electrical & Electronics Engineering"},
+                {"name": "Prof. Hemant Kumar Badode", "post": "IQAC Member", "designation": "HoD, Civil Engineering"},
+                {"name": "Prof. Nitesh Barde", "post": "IQAC Member", "designation": "HoD, Polytechnic"},
+                {"name": "Dr. Chandrashekhar Meshram", "post": "IQAC Member", "designation": "Local Society Member"},
+                {"name": "Arya Gupta", "post": "IQAC Member", "designation": "Student Member"},
+                {"name": "Mr. Abhishek Soni", "post": "IQAC Member", "designation": "Alumni Member"},
+                {"name": "Mr. Gaurav Singh Kiledar", "post": "IQAC Member", "designation": "Employer / Industrialist"},
+                {"name": "Dr. Prashant V Thakre", "post": "IQAC Member", "designation": "Senior Administrative Officer"}
+            ],
+            "sc_st": [
+                {"name": "Mr. Hemant Kumar Badode", "post": "Incharge", "designation": "SC Category"},
+                {"name": "Ms. Ankita Borban", "post": "Member", "designation": "ST Women Category"},
+                {"name": "Mr. Omkar Dhurwey", "post": "Member", "designation": "ST Category"},
+                {"name": "Mr. Sourabh Rathore", "post": "Member", "designation": "Open Category"},
+                {"name": "Mr. Nilesh Mishra", "post": "Member", "designation": "OBC Category"}
+            ],
+            "innovation": [
+                {"name": "Mr. Bhavesh Khasdev", "post": "Incharge"},
+                {"name": "Mr. Mahesh Pal", "post": "Member"},
+                {"name": "Mr. Ashish Gawande", "post": "Member"},
+                {"name": "Ms. Pramila Gharjale", "post": "Member"},
+                {"name": "Mr. Alok Nagle", "post": "Member"}
+            ],
+            "social_media": [
+                {"name": "Mr.Hansraj Dhadse", "post": "Coordinator"},
+                {"name": "Mr. Ankit Khasdev", "post": "Co-coordinator"},
+                {"name": "Ms. Rishu Dangi", "post": "Executive member"},
+                {"name": "Mrs. Sonali Rathore", "post": "Executive member"}
+            ]
+        }
+    },
+    "programmes": {
+        "ug": [
+            {"program": "Civil Engineering", "intake": 30, "year": 2009, "aicte": "Yes", "nba": "No"},
+            {"program": "Computer Science and Engineering", "intake": 90, "year": 2009, "aicte": "Yes", "nba": "No"},
+            {"program": "Artificial Intelligence and Data Science", "intake": 60, "year": 2021, "aicte": "Yes", "nba": "No"},
+            {"program": "Electrical and Electronics Engineering", "intake": 60, "year": 2012, "aicte": "Yes", "nba": "No"},
+            {"program": "Mechanical Engineering", "intake": 30, "year": 2009, "aicte": "Yes", "nba": "No"}
+        ],
+        "diploma": [
+            {"program": "Civil Engineering", "intake": 30, "year": 2012, "aicte": "Yes", "nba": "No"},
+            {"program": "Mechanical Engineering", "intake": 60, "year": 2012, "aicte": "Yes", "nba": "No"}
+        ],
+        "diploma_wp": [
+            {"program": "Mechanical Engineering", "intake": 30, "year": 2024, "aicte": "Yes", "nba": "No"}
+        ]
+    },
+    "fees": [
+        {"program": "B.Tech", "fees": "55000/-"},
+        {"program": "Diploma( Polytechnic)", "fees": "25000/-"},
+        {"program": "Diploma Working Professional", "fees": "25000/-"}
+    ],
+    "placements": {
+        "btech": {"placed": 5, "min": "2.40 LPA", "avg": "3.36 LPA", "max": "5.27 LPA"},
+        "diploma": {"placed": 2, "min": "1.80 LPA", "avg": "2.26 LPA", "max": "2.26 LPA"}
+    },
+    "faculty": {
+        "total": 76,
+        "ratio": "1 : 20",
+        "list": [
+            {"title": "Mr.", "name": "BHAVESH KHASDEV", "designation": "ASST PROFESSOR", "branch": "AI & DS"},
+            {"title": "Mr.", "name": "SHASHANK MANE", "designation": "ASST PROFESSOR", "branch": "AI & DS"},
+            {"title": "Mr.", "name": "NILESH MISHRA", "designation": "ASST PROFESSOR", "branch": "AI & DS"},
+            {"title": "Ms.", "name": "SONALI RATHORE", "designation": "ASST PROFESSOR", "branch": "AI & DS"},
+            {"title": "Mr.", "name": "ASHISH GAWANDE", "designation": "ASST PROFESSOR", "branch": "AI & DS"},
+            {"title": "Mr.", "name": "RAVI MOHANE", "designation": "ASST PROFESSOR", "branch": "AI & DS"},
+            {"title": "Ms.", "name": "POOJA PANDEY", "designation": "ASST PROFESSOR", "branch": "AI & DS"},
+            {"title": "Mr.", "name": "BHAVISHYA RATHORE", "designation": "ASST PROFESSOR", "branch": "AI & DS"},
+            {"title": "Mr.", "name": "JITENDRA BARMASE", "designation": "ASST PROFESSOR", "branch": "AI & DS"},
+            {"title": "Mr.", "name": "HEMANT BADODE", "designation": "ASST PROFESSOR", "branch": "Civil"},
+            {"title": "Mr.", "name": "MAHESH PAL", "designation": "ASST PROFESSOR", "branch": "Civil"},
+            {"title": "Mr.", "name": "LALIT ARYA", "designation": "ASST PROFESSOR", "branch": "Civil"},
+            {"title": "Mr.", "name": "SOURABH RATHORE", "designation": "ASST PROFESSOR", "branch": "Civil"},
+            {"title": "Mr.", "name": "BRAJESH PANDEY", "designation": "ASST PROFESSOR", "branch": "Civil"},
+            {"title": "Mr.", "name": "ABHISHEK KILEDAR", "designation": "ASST PROFESSOR", "branch": "Civil"},
+            {"title": "Mr.", "name": "MAHENDRA VAIDYA", "designation": "ASST PROFESSOR", "branch": "Civil"},
+            {"title": "Mr.", "name": "KRISHNA KUMAR CHOUHAN", "designation": "ASST PROFESSOR", "branch": "Civil"},
+            {"title": "Mr.", "name": "SHASHANK DESHMUKH", "designation": "ASST PROFESSOR", "branch": "Civil"},
+            {"title": "Dr.", "name": "PANKAJ SISODIYA", "designation": "ASST PROFESSOR", "branch": "CSE"},
+            {"title": "Mr.", "name": "SATISH KUMAR", "designation": "ASST PROFESSOR", "branch": "CSE"},
+            {"title": "Mr.", "name": "SHAILESH CHOUDHARY", "designation": "ASST PROFESSOR", "branch": "CSE"},
+            {"title": "Mr.", "name": "RICHA UDAYPUREY", "designation": "ASST PROFESSOR", "branch": "CSE"},
+            {"title": "Ms.", "name": "KANCHAN NARWARE", "designation": "ASST PROFESSOR", "branch": "CSE"},
+            {"title": "Miss", "name": "PRAMILA GHARJALE", "designation": "ASST PROFESSOR", "branch": "CSE"},
+            {"title": "Mrs.", "name": "DEEPIKA MALVIYA", "designation": "ASST PROFESSOR", "branch": "CSE"},
+            {"title": "Ms.", "name": "SHEETAL VERMA", "designation": "ASST PROFESSOR", "branch": "CSE"},
+            {"title": "Mr.", "name": "VINAY SAHU", "designation": "ASST PROFESSOR", "branch": "CSE"},
+            {"title": "Mr.", "name": "JAMVANT SINGH KUMRE", "designation": "ASST PROFESSOR", "branch": "CSE"},
+            {"title": "Mr.", "name": "LOKESH NARWARE", "designation": "ASST PROFESSOR", "branch": "CSE"},
+            {"title": "Ms.", "name": "POOJA KOKATE", "designation": "ASST PROFESSOR", "branch": "CSE"},
+            {"title": "Ms.", "name": "CHITARANJANA BHUMARKAR", "designation": "ASST PROFESSOR", "branch": "CSE"},
+            {"title": "Ms.", "name": "ALKA", "designation": "ASST PROFESSOR", "branch": "CSE"},
+            {"title": "Dr.", "name": "PARESH SHAH", "designation": "PRINCIPAL/DIRECTOR", "branch": "EX"},
+            {"title": "Mr.", "name": "VINODKUMAR PANDEY", "designation": "ASSOCIATE PROFESSOR", "branch": "EX"},
+            {"title": "Mr.", "name": "AMARSINGH THAKUR", "designation": "ASSOCIATE PROFESSOR", "branch": "EX"},
+            {"title": "Mr.", "name": "ANUPAM BAJPAI", "designation": "ASST PROFESSOR", "branch": "EX"},
+            {"title": "Mr.", "name": "KAPIL PADLAK", "designation": "ASST PROFESSOR", "branch": "EX"},
+            {"title": "Ms.", "name": "MEENA SUNE", "designation": "ASST PROFESSOR", "branch": "EX"},
+            {"title": "Mrs.", "name": "TANUSHREE PATEL", "designation": "ASST PROFESSOR", "branch": "EX"},
+            {"title": "Ms.", "name": "RANU BARASKAR", "designation": "ASST PROFESSOR", "branch": "EX"},
+            {"title": "Mr.", "name": "VISHNUKANT MALVI", "designation": "ASST PROFESSOR", "branch": "FY"},
+            {"title": "Mr.", "name": "ANKUR RATHORE", "designation": "ASST PROFESSOR", "branch": "FY"},
+            {"title": "Mr.", "name": "ANIRUDHA DARUDKAR", "designation": "ASST PROFESSOR", "branch": "FY"},
+            {"title": "Mr.", "name": "HANSRAJ DHADSE", "designation": "ASST PROFESSOR", "branch": "FY"},
+            {"title": "Dr.", "name": "RITIKA CHAUHAN", "designation": "ASST PROFESSOR", "branch": "FY"},
+            {"title": "Dr.", "name": "ABHILASHA BAJPAI", "designation": "ASST PROFESSOR", "branch": "FY"},
+            {"title": "Mr.", "name": "VIVEK KALE", "designation": "ASST PROFESSOR", "branch": "FY"},
+            {"title": "Mr.", "name": "ANKIT KHASDEV", "designation": "ASST PROFESSOR", "branch": "FY"},
+            {"title": "Miss", "name": "RISHU DANGI", "designation": "ASST PROFESSOR", "branch": "FY"},
+            {"title": "Mr.", "name": "PRAKASH BALAPURE", "designation": "ASST PROFESSOR", "branch": "FY"},
+            {"title": "Ms.", "name": "ANKITA BORBAN", "designation": "ASST PROFESSOR", "branch": "FY"},
+            {"title": "Ms.", "name": "KHUSBU PARTE", "designation": "ASST PROFESSOR", "branch": "FY"},
+            {"title": "Mr.", "name": "RAJESH BARANGE", "designation": "ASST PROFESSOR", "branch": "Mechanical"},
+            {"title": "Mr.", "name": "SANDEEP KAROLE", "designation": "ASST PROFESSOR", "branch": "Mechanical"},
+            {"title": "Mr.", "name": "HEMANT DAWANDE", "designation": "ASST PROFESSOR", "branch": "Mechanical"},
+            {"title": "Mr.", "name": "BHARAT JHARIYA", "designation": "ASST PROFESSOR", "branch": "Mechanical"},
+            {"title": "Mr.", "name": "AMIT UDAYPURE", "designation": "ASST PROFESSOR", "branch": "Mechanical"},
+            {"title": "Mr.", "name": "OMKAR DHURWEY", "designation": "ASST PROFESSOR", "branch": "Mechanical"},
+            {"title": "Mr.", "name": "ALOK NAGLE", "designation": "ASST PROFESSOR", "branch": "Mechanical"},
+            {"title": "Mr.", "name": "NITESH BARDE", "designation": "ASST PROFESSOR", "branch": "Polytechnic"},
+            {"title": "Mr.", "name": "RAKESH YADAV", "designation": "ASST PROFESSOR", "branch": "Polytechnic"},
+            {"title": "Mr.", "name": "RAJENDRA WASNIK", "designation": "ASST PROFESSOR", "branch": "Polytechnic"},
+            {"title": "Mr.", "name": "VIKAS MALVIYA", "designation": "ASST PROFESSOR", "branch": "Polytechnic"},
+            {"title": "Mr.", "name": "SATPAL MAGARDE", "designation": "ASST PROFESSOR", "branch": "Polytechnic"},
+            {"title": "Mr.", "name": "NAMAN UDAYPURAY", "designation": "ASST PROFESSOR", "branch": "Polytechnic"},
+            {"title": "Mr.", "name": "DEEPAK UDAYPURE", "designation": "ASST PROFESSOR", "branch": "Polytechnic"},
+            {"title": "Mr.", "name": "NISHCHAL RATHORE", "designation": "ASST PROFESSOR", "branch": "Polytechnic"},
+            {"title": "Mr.", "name": "SHIVAM SHIVHARE", "designation": "ASST PROFESSOR", "branch": "Polytechnic"},
+            {"title": "Mr.", "name": "SULABH KUMRE", "designation": "ASST PROFESSOR", "branch": "Polytechnic"},
+            {"title": "Mr.", "name": "RAMSINGH RANA", "designation": "ASST PROFESSOR", "branch": "Polytechnic"},
+            {"title": "Mr.", "name": "MOHIT RATHORE", "designation": "ASST PROFESSOR", "branch": "Polytechnic"},
+            {"title": "Ms.", "name": "DEEKSHA RATHORE", "designation": "ASST PROFESSOR", "branch": "Polytechnic"},
+            {"title": "Ms.", "name": "SUNAYNA ARYA", "designation": "ASST PROFESSOR", "branch": "Polytechnic"},
+            {"title": "Ms.", "name": "PUSHPA MONGARKAR", "designation": "ASST PROFESSOR", "branch": "Polytechnic"},
+            {"title": "Mrs.", "name": "SWARUP KAKDE", "designation": "ASST PROFESSOR", "branch": "Polytechnic"},
+            {"title": "Ms.", "name": "MUSKAN PAWAR", "designation": "ASST PROFESSOR", "branch": "Polytechnic"}
+        ]
+    },
+    "fee_waivers": {
+        "ug": [
+            {"year": "2025-26", "count": 8},
+            {"year": "2024-25", "count": 3},
+            {"year": "2023-24", "count": 3}
+        ],
+        "diploma": [
+            {"year": "2025-26", "count": 6},
+            {"year": "2024-25", "count": 3},
+            {"year": "2023-24", "count": 3}
+        ]
+    },
+    "infrastructure": {
+        "classrooms": [
+            {"room_no": "CR1-013", "type": "Classroom", "area": 81.37},
+            {"room_no": "CR10-214", "type": "Classroom", "area": 79},
+            {"room_no": "CR2-014", "type": "Classroom", "area": 79},
+            {"room_no": "CR3-033", "type": "Classroom", "area": 88.74},
+            {"room_no": "CR4-034", "type": "Classroom", "area": 88.74},
+            {"room_no": "CR5-035", "type": "Classroom", "area": 88.74},
+            {"room_no": "CR6-036", "type": "Classroom", "area": 88.74},
+            {"room_no": "CR7-037", "type": "Classroom", "area": 88.74},
+            {"room_no": "CR8-038", "type": "Classroom", "area": 88.74},
+            {"room_no": "CR9-213", "type": "Classroom", "area": 81.37},
+            {"room_no": "CRD1-108", "type": "Classroom", "area": 82.62},
+            {"room_no": "CRD2-109", "type": "Classroom", "area": 82.29},
+            {"room_no": "CRD3-110", "type": "Classroom", "area": 82.62},
+            {"room_no": "CRD3-123", "type": "Classroom", "area": 80}
+        ],
+        "tutorials": [
+            {"room_no": "TR1-216", "type": "Tutorial Room", "area": 55.08},
+            {"room_no": "TR2-217", "type": "Tutorial Room", "area": 54.07},
+            {"room_no": "TR3-218", "type": "Tutorial Room", "area": 53.48},
+            {"room_no": "TRD1-112", "type": "Tutorial Room", "area": 55.08}
+        ],
+        "laboratories": [
+            {"room_no": "AIDS1-129A", "area": 67.2}, {"room_no": "AIDS2-129B", "area": 67.2},
+            {"room_no": "AIDS3-131A", "area": 67.2}, {"room_no": "AIDS4-131B", "area": 67.2},
+            {"room_no": "BEE-106C", "area": 66}, {"room_no": "CEDL01-111", "area": 82.62},
+            {"room_no": "CEDL02-116", "area": 104.12}, {"room_no": "CEDL03-117", "area": 69.41},
+            {"room_no": "CEDL04-118", "area": 69.41}, {"room_no": "CEDL05-119", "area": 69.41},
+            {"room_no": "CEDL06-120", "area": 69.41}, {"room_no": "CEL1-009A", "area": 68.11},
+            {"room_no": "CEL2-009B", "area": 66.24}, {"room_no": "CEL3-012", "area": 79},
+            {"room_no": "CEL4-015", "area": 79}, {"room_no": "CEL5-016", "area": 81.37},
+            {"room_no": "CEL6-022C", "area": 75.6}, {"room_no": "CHEM-021", "area": 146.82},
+            {"room_no": "CSEL1-132A", "area": 67}, {"room_no": "CSEL2-132B", "area": 67},
+            {"room_no": "CSEL3-134A", "area": 67}, {"room_no": "CSEL4-134B", "area": 67},
+            {"room_no": "CSEL5-212", "area": 79}, {"room_no": "CSEL6-215", "area": 79},
+            {"room_no": "ECL1-206A", "area": 71.78}, {"room_no": "ECL2-207", "area": 66.82},
+            {"room_no": "EM-024", "area": 82.8}, {"room_no": "EXL01-201", "area": 72.52},
+            {"room_no": "EXL02-202B", "area": 66.64}, {"room_no": "EXL03-203", "area": 66.82},
+            {"room_no": "EXL04-204A", "area": 66.3}, {"room_no": "EXL05-204B", "area": 66},
+            {"room_no": "EXL06-205A", "area": 75.27}, {"room_no": "MEDL01-121", "area": 69.41},
+            {"room_no": "MEDL02-122", "area": 84.24}, {"room_no": "MEDL03-124", "area": 83.4},
+            {"room_no": "MEDL04-128", "area": 92.34}, {"room_no": "MEDL05-209", "area": 72.52},
+            {"room_no": "MEDL06-127", "area": 92.34}, {"room_no": "MEL1-022D", "area": 75.6},
+            {"room_no": "MEL2-022E", "area": 75.82}, {"room_no": "MEL3-026", "area": 81.37},
+            {"room_no": "MEL4-028", "area": 88.29}, {"room_no": "MEL5-029", "area": 83.43},
+            {"room_no": "MEL6-032", "area": 92.34}, {"room_no": "PHYLAB-031", "area": 92.34}
+        ],
+        "workshops": [
+            {"room_no": "WS-022A", "area": 200},
+            {"room_no": "WSD1-125,126", "area": 223.56},
+            {"room_no": "AWD1-106B", "type": "Add. Workshop", "area": 150},
+            {"room_no": "AWS1-022B", "type": "Add. Workshop", "area": 200}
+        ],
+        "halls": [
+            {"room_no": "DH1-105", "type": "CAD Center", "area": 175},
+            {"room_no": "DHD1-104", "type": "CAD Center", "area": 135},
+            {"room_no": "SH1-001", "type": "Seminar Hall", "area": 188.1},
+            {"room_no": "SHD1-115", "type": "Seminar Hall", "area": 243.98}
+        ],
+        "common": [
+            {"room_no": "CCC-101", "type": "Computer Center", "area": 188.1},
+            {"room_no": "LIB-219", "type": "Library", "area": 420},
+            {"room_no": "LNGLAB-004", "type": "Language Lab", "area": 65.04}
+        ]
+    },
+    "library": {
+        "volumes": 19729,
+        "titles": 3074,
+        "journals": [
+            "Journal of Ethical and Explainable AI Systems", "Intellectum: Advances in General Intelligence Systems", "Journal of Artificial Intelligence, Machine Learning and Soft Computing", "Journal of AI Insights: Advances in Artificial Intelligence", "International Journal of Smart Computing and Artificial Intelligence", "Journal of Data Mining and knowledge Engineering", "International Journal of Data Science and Analytics Innovations", "Journal of Intelligent Edge Devices and IoT Systems", "International Journal of Programming Languages and Internet of Things", "Journal of Computer, Internet and Network Security", "International Journal of Cyber Security, Digital Trust and Cyber Defense", "Journal of Cloud Computing and Internet of Things", "Journal of Blockchain Systems and Smart Contracts", "International Journal of Software and Computer Science Engineering", "Journal of Android, IOS Development and Testing", "Journal of Research in Computer Science and Engineering", "Journal of Transportation Engineering and its Applications", "Journal of Water Resource Engineering and Pollution Studies", "International Journal of Advance Civil Engineering and Technology", "Journal of Research in Mechanical Engineering and Applied Mechanics", "Journal of Product Design, Quality Engineering & Technology", "International Journal of Advanced Mechanical and Thermal Systems", "International Journal of Robotics and Autonomous Systems", "International Journal of Mechatronics and Manufacturing Technology", "Journal of Material Science & Manufacturing Technology", "Journal of Industrial Engineering and Its Applications", "Journal of Computer Aided Manufacturing and Automation", "Journal of Research in Electrical Circuits and Systems", "Journal of Electrical Power System Engineering & Technology", "Journal of Renewable Energy and Resources", "Journal of Research in Instrumentation and Control Engineering", "International Journal of Smart Power and Renewable Energy", "Journal of Power Electronics and Drives", "Journal of Intelligent Power Systems and Embedded Control", "International Journal of Research in Electrical, Electronics and Communication Engineering", "Journal of Research in Applied Chemistry", "Journal of Engineering Mathematics & Statistics", "Journal of Research in Physics and Applied Sciences", "Journal of Nano Technology and Its Application in Engineering"
+        ]
+    },
+    "computing": {
+        "student_computers": 153,
+        "faculty_computers": 77,
+        "admin_computers": 10,
+        "library_computers": 10,
+        "language_lab_computers": 30,
+        "bandwidth": "300 MBPS"
+    },
+    "enrolment": [
+        {"year": "2025-26", "enrolled": 15, "placed": 5},
+        {"year": "2024-25", "enrolled": 12, "placed": 2},
+        {"year": "2023-24", "enrolled": 30, "placed": 0}
+    ],
+    "mous": [
+        {"name": "Shivalkar Vatech Pvt. Ltd., Borgaon, Chhindwara", "date": "25/02/2019"},
+        {"name": "SP Bhave Engineers and Contractors, Nagpur", "date": "20/02/2019"},
+        {"name": "Shree Jee Industries, Betul", "date": "12/02/2019"},
+        {"name": "Rajdeep Construction Company, Betul", "date": "06/02/2019"},
+        {"name": "Rajendra singh Likedar Pvt, Ltd, Betul", "date": "31/01/2019"}
+    ]
+}
