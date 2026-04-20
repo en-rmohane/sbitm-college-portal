@@ -16,6 +16,7 @@
             <button class="filter-btn active" data-filter="all">All Activities</button>
             <button class="filter-btn" data-filter="sports">Sports</button>
             <button class="filter-btn" data-filter="cultural">Cultural</button>
+            <button class="filter-btn" data-filter="others">Others</button>
         </div>
 
         <div class="activities-grid" id="activitiesGrid">
@@ -136,6 +137,10 @@
         letter-spacing: 0.05em;
         backdrop-filter: blur(4px);
         box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .activity-card[data-category="others"] .activity-badge {
+        color: #64748b;
     }
 
     .activity-info {
