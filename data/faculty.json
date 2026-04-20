@@ -999,5 +999,18 @@
         "email": "",
         "qualification": "M.Tech",
         "specialization": "Civil Engineering, Structural Maintenance"
+    },
+    {
+        "id": "5a187c30-406c-4e77-bb3a-f416fdb117f9",
+        "name": "Md. Datta",
+        "department": "Basic Humanities & Sciences",
+        "role": "Faculty",
+        "designation": "Students counselor",
+        "image": "WhatsApp_Image_2026-04-20_at_12.24.29_PM.jpeg",
+        "bio": "",
+        "experience": "",
+        "email": "",
+        "qualification": "",
+        "specialization": ""
     }
 ]
