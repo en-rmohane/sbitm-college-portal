@@ -4,24 +4,26 @@
         "name": "Dr.Pankaj Singh Sisodiya",
         "department": "Computer Science & Engineering",
         "role": "HOD",
-        "designation": "Head of Department",
+        "designation": "Associate Professor",
         "image": "Screenshot_2026-01-15-15-57-44-89_96b26121e545231a3c569311a54cda96.webp",
         "bio": "Dr. Pankaj Singh Sisodiya\r\n\r\nDr. Pankaj Singh Sisodiya is a distinguished academician and researcher in the field of Computer Science & Engineering, holding a Ph.D. in Computer Science Engineering with over 10 years of teaching experience at undergraduate and postgraduate levels. He has consistently demonstrated excellence in teaching, research, and academic leadership.\r\n\r\nHis core areas of specialization include Machine Learning, Data Structures & Algorithms, Compiler Design, and Operating Systems. Dr. Sisodiya is known for his strong conceptual teaching approach and his ability to bridge theoretical knowledge with practical applications, enabling students to develop both analytical and problem-solving skills.\r\n\r\nHe is the author of a Data Structures book, widely appreciated for its clarity and structured presentation. In addition to his authorship, he has published more than 25 research papers in reputed national and international journals and conferences, reflecting his active involvement in research and innovation.\r\n\r\nIn recognition of his outstanding academic contributions, Dr. Sisodiya has been honored with the prestigious Srijan Award of Excellence by Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV). His dedication to education, research, and student mentorship continues to make a significant impact in the academic community.\r\n",
         "experience": "10+ Years",
         "email": "Sisodiya.pankaj90@gmail.com",
-        "qualification": "PHD , Mtech"
+        "qualification": "PHD , Mtech",
+        "specialization": ""
     },
     {
         "id": "8ed053a5-baa7-466c-b6ef-54b370f75316-aids",
         "name": "Dr.Pankaj Singh Sisodiya",
         "department": "AI & Data Science",
         "role": "HOD",
-        "designation": "Head of Department",
+        "designation": "Associate Professor",
         "image": "Screenshot_2026-01-15-15-57-44-89_96b26121e545231a3c569311a54cda96.webp",
         "bio": "Dr. Pankaj Singh Sisodiya is a distinguished academician and researcher... [Same as CSE Profile]",
         "experience": "10+ Years",
         "email": "Sisodiya.pankaj90@gmail.com",
-        "qualification": "PHD , Mtech"
+        "qualification": "PHD , Mtech",
+        "specialization": ""
     },
     {
         "id": "adcb20e0-a38c-4b3c-893a-6b8fa53ed548",
@@ -485,13 +487,14 @@
         "id": "af2d0838-5123-43a0-b85d-df14a172c6b5",
         "name": "Dr. Paresh J. Shah",
         "department": "Electrical & Electronics Engineering",
-        "role": "Principal",
-        "designation": "Principal/Director",
+        "role": "Faculty",
+        "designation": "Professor",
         "image": "dr_paresh_j_shah.webp",
         "bio": "Dr. Paresh J. Shah is a visionary leader and academician with extensive experience in technical education and institutional growth. Under his guidance, SBITM has reached new heights in academic excellence and industry integration.",
         "experience": "20+ Years",
         "email": "principal@sbitm.ac.in",
-        "qualification": "Ph.D., M.Tech"
+        "qualification": "Ph.D., M.Tech",
+        "specialization": ""
     },
     {
         "id": "5f9c89c2-7f52-4c9b-93e6-a2c80f3e8fd0",
@@ -941,7 +944,7 @@
         "department": "Basic Humanities & Sciences",
         "role": "Faculty",
         "designation": "Assistant Professor",
-        "image": "",
+        "image": "ChatGPT_Image_Apr_21_2026_08_10_07_AM.webp",
         "bio": "",
         "experience": "",
         "email": "",
