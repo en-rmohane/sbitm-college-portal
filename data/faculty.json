@@ -1015,5 +1015,18 @@
         "email": "",
         "qualification": "",
         "specialization": ""
+    },
+    {
+        "id": "abc611ae-664b-4756-be06-a32d8b2c2b91",
+        "name": "Motilal masram",
+        "department": "Polytechnic (Diploma)",
+        "role": "Faculty",
+        "designation": "Assistant professor",
+        "image": "WhatsApp_Image_2026-04-22_at_9.50.26_AM_1.jpeg",
+        "bio": "",
+        "experience": "",
+        "email": "",
+        "qualification": "",
+        "specialization": ""
     }
 ]
