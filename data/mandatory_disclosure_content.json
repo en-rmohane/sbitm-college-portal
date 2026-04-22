@@ -2,11 +2,11 @@
     "date": "25th November, 2025",
     "institution": {
         "name": "Shri Balaji Institute of Technology & Management, Betul",
-        "aicte_file": "Central/1-44642781241/2025/EOA, 5th April, 2025",
-        "address": "8th Mile Stone, Gram Gohchi, Betul-Bhopal Highway, Betul",
+        "aicte_file": "F.No.Central/1-44642781241/2025/EOA, 5th April, 2025",
+        "address": "8th Mile Stone, Gram Gohachi, Betul-Bhopal Highway, Betul",
         "telephone": "07141315579",
         "mobile": "09479722987",
-        "email": "info@sbjit.edu.in",
+        "email": "sbitm0545@gmail.com",
         "trust": "Gaurav Shikhar Shiksha Evem Samaj Kalayan Seva Samiti",
         "trust_address": "13, Sudhar Nayash Complex, Sadar Bazar, Betul",
         "trust_telephone": "07141316832",
@@ -36,12 +36,12 @@
             {"sn": 1, "name": "Mr. Rishiraj Parihar", "designation": "Chairman"},
             {"sn": 2, "name": "Mr. Sunil Udaypure", "designation": "Member"},
             {"sn": 3, "name": "Mrs. Abhilasha Bajpai", "designation": "Member"},
-            {"sn": 4, "name": "Nominee AICTE Regional Officer", "designation": "Member (Ex-Officio)"},
-            {"sn": 5, "name": "Nominee of AICTE Chairman", "designation": "Member (Technologist/Educationist)"},
-            {"sn": 6, "name": "Nominee of State Govt", "designation": "Member (Industrialist/Technologist)"},
+            {"sn": 4, "name": "Nominee All India Council For Technical Education Regional Officer(Ex-Officio)", "designation": "Member"},
+            {"sn": 5, "name": "An Industrialist/Technologist/Educationist form the region to be nominated by the concerned Regional Committee as nominee of the Council, out of the panel approved by the chairman of the all India Council for Technical Education", "designation": "Member"},
+            {"sn": 6, "name": "An Industrialist/Technologist/Educationist for region nominated by the State Government", "designation": "Member"},
             {"sn": 7, "name": "Dr. S.C Choubey", "designation": "Member"},
             {"sn": 8, "name": "Dr. Shailendra Sharma", "designation": "Member"},
-            {"sn": 9, "name": "Representative of donors", "designation": "Member"},
+            {"sn": 9, "name": "Representative of the donors of the College", "designation": "Member"},
             {"sn": 10, "name": "Dr. Jitendra Agrawal", "designation": "Member"},
             {"sn": 11, "name": "Dr. Arvind Singh Tomar", "designation": "Member"},
             {"sn": 12, "name": "Mr. A. J. Thakur", "designation": "Member"},
@@ -56,7 +56,7 @@
                 {"sn": 4, "name": "Prof. V K Pandey", "role": "Member", "email": "vkpandey11@gmail.com"}
             ],
             "grievance_faculty_internal": [
-                {"sn": 1, "name": "Dr. P.J.Shah", "role": "Chairman", "email": "sbitmprincipal@gmail.com"},
+                {"sn": 1, "name": "Dr.P.J.Shah", "role": "Chairman", "email": "sbitmprincipal@gmail.com"},
                 {"sn": 2, "name": "Mr. Bhavesh Khasdev", "role": "Coordinator", "email": "bkhasdev0822@gmail.com"},
                 {"sn": 3, "name": "Dr. Pankaj Singh Sisodiya", "role": "Member", "email": "sisodiya.pankaj90@gmail.com"},
                 {"sn": 4, "name": "Mr. Nitesh Barde", "role": "Member", "email": "barde.nitesh1@gmail.vom"},
@@ -72,7 +72,7 @@
                 {"sn": 4, "name": "Dr. Pankaj Singh Sisodiya", "role": "Member", "email": "sisodiya.pankaj90@gmail.com"}
             ],
             "anti_ragging": [
-                {"sn": 1, "name": "Dr. P.J.Shah", "role": "Chairman (Head of Institution)"},
+                {"sn": 1, "name": "Dr.P.J.Shah", "role": "Chairman (Head of Institution)"},
                 {"sn": 2, "name": "Mr. Paramjeet Singh Bagga", "role": "Member (NGO Representative )"},
                 {"sn": 3, "name": "Mr. Ajay Lokhande", "role": "Member (Local Media )"},
                 {"sn": 4, "name": "Ms. Meena Sune", "role": "Member"},
@@ -89,7 +89,7 @@
                 {"sn": 7, "name": "Mr. Brajesh Pandey", "role": "Executive member"}
             ],
             "icc": [
-                {"sn": 1, "name": "Ms. Meena Sune", "post": "Incharge", "role": "Presiding Officer \u2013 Female Faculty Member"},
+                {"sn": 1, "name": "Ms. Meena Sune", "post": "Incharge", "role": "Presiding Officer – Female Faculty Member"},
                 {"sn": 2, "name": "Mr. Vinodkumar Pandey", "post": "Member", "role": "Teaching Faculty"},
                 {"sn": 3, "name": "Mr. Vishnukant Malvi", "post": "Member", "role": "Teaching Faculty"},
                 {"sn": 4, "name": "Mr. Pankaj Waghmare", "post": "Member", "role": "Non-Teaching Employee"},
@@ -117,7 +117,7 @@
             "exam_degree": [
                 {"sn": 1, "name": "Dr. P. J. Shah", "post": "Senior Superintendent"},
                 {"sn": 2, "name": "Mr. V. K. Malvi", "post": "Examination Superintendent"},
-                {"sn": 3, "name": "Mr. Lalit Arya", "post": "Dy. Examination Superintendent"},
+                {"sn": 3, "name": "Mr. Lalit Arya", "post": "Dy.Examination Superintendent"},
                 {"sn": 4, "name": "Mr. Hemant Badode", "post": "Executive member"},
                 {"sn": 5, "name": "Mr. Satish Chadokar", "post": "Executive member"},
                 {"sn": 6, "name": "Mr. Rajesh Barange", "post": "Executive member"},
@@ -128,7 +128,7 @@
             ],
             "exam_diploma": [
                 {"sn": 1, "name": "Dr. P. J. Shah", "post": "Examination Superintendent"},
-                {"sn": 2, "name": "Mr. Nitesh Barde", "post": "Dy. Examination Superintendent"},
+                {"sn": 2, "name": "Mr. Nitesh Barde", "post": "Dy.Examination Superintendent"},
                 {"sn": 3, "name": "Mr. Mahesh Pal", "post": "Executive member"},
                 {"sn": 4, "name": "Mr. Rakesh Yadav", "post": "Executive member"}
             ],
@@ -206,7 +206,7 @@
                 {"name": "Mr. Alok Nagle", "post": "Member"}
             ],
             "social_media": [
-                {"name": "Mr.Hansraj Dhadse", "post": "Coordinator"},
+                {"name": "Mr. Hansraj Dhadse", "post": "Coordinator"},
                 {"name": "Mr. Ankit Khasdev", "post": "Co-coordinator"},
                 {"name": "Ms. Rishu Dangi", "post": "Executive member"},
                 {"name": "Mrs. Sonali Rathore", "post": "Executive member"}
@@ -414,9 +414,9 @@
         "bandwidth": "300 MBPS"
     },
     "enrolment": [
-        {"year": "2025-26", "enrolled": 15, "placed": 5},
-        {"year": "2024-25", "enrolled": 12, "placed": 2},
-        {"year": "2023-24", "enrolled": 30, "placed": 0}
+        {"year": "2025-26", "enrolled": 260, "placed": 15},
+        {"year": "2024-25", "enrolled": 0, "placed": 12},
+        {"year": "2023-24", "enrolled": 0, "placed": 30}
     ],
     "mous": [
         {"name": "Shivalkar Vatech Pvt. Ltd., Borgaon, Chhindwara", "date": "25/02/2019"},
