@@ -562,19 +562,6 @@
         "specialization": ""
     },
     {
-        "id": "cbd41970-7a87-4afb-b9ff-470c317cc0d8",
-        "name": "OM RATHOR",
-        "department": "Basic Humanities & Sciences",
-        "role": "Faculty",
-        "designation": "Asst Professor",
-        "image": "WhatsApp_Image_2026-04-20_at_11.41.31_AM.jpeg",
-        "bio": "",
-        "experience": "",
-        "email": "",
-        "qualification": "",
-        "specialization": ""
-    },
-    {
         "id": "1cf32969-23aa-449e-adf1-a50a5ff20ac5",
         "name": "Dr. ABHILASHA BAJPAI",
         "department": "Basic Humanities & Sciences",
@@ -1023,6 +1010,19 @@
         "role": "Faculty",
         "designation": "Assistant professor",
         "image": "WhatsApp_Image_2026-04-22_at_9.50.26_AM_1.jpeg",
+        "bio": "",
+        "experience": "",
+        "email": "",
+        "qualification": "",
+        "specialization": ""
+    },
+    {
+        "id": "d14e1f03-be39-4896-9935-e7fdc57cd9f7",
+        "name": "Ruchi Sawal",
+        "department": "Electrical & Electronics Engineering",
+        "role": "Faculty",
+        "designation": "assistant professor",
+        "image": "WhatsApp_Image_2026-04-23_at_10.39.16_PM.webp",
         "bio": "",
         "experience": "",
         "email": "",

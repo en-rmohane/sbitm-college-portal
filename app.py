@@ -87,14 +87,15 @@ def save_file_safely(file, folder):
             
             # Reset file pointer and upload
             file.seek(0)
-            blob.upload_from_file(file, content_type=file.content_type)
+            # Use a shorter timeout (e.g., 5 seconds) for faster fallback when offline
+            blob.upload_from_file(file, content_type=file.content_type, timeout=5)
             
             # Make the blob publicly viewable
             blob.make_public()
             print(f"Uploaded to Firebase: {blob.public_url}")
             return blob.public_url
     except Exception as e:
-        print(f"Firebase Storage upload error: {e}")
+        print(f"Firebase Storage upload error (failing fast): {e}")
 
     # Fallback to local /tmp on Vercel or local static folder
     try:
@@ -130,6 +131,10 @@ def favicon_ico():
 @app.route('/favicon.png')
 def favicon_png():
     return app.send_static_file('favicon.png')
+
+@app.route('/service-worker.js')
+def service_worker():
+    return app.send_static_file('js/service-worker.js')
 
 # Ensure upload directory exists locally (won't affect Vercel root but good for local)
 if not os.environ.get('VERCEL'):

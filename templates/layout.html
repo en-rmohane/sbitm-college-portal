@@ -384,6 +384,16 @@
             }
         });
     </script>
+    <script>
+        // Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(reg => console.log('Service Worker registered', reg))
+                    .catch(err => console.log('Service Worker registration failed', err));
+            });
+        }
+    </script>
     <!-- Admission Modal -->
     <div class="admission-overlay" id="admissionModal">
         <div class="admission-modal">
