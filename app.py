@@ -1136,7 +1136,8 @@ def governance_nss():
 @app.route('/committees')
 def committees():
     committees_data = utils.load_json('committees.json')
-    return render_template('committees.html', committee_categories=committees_data)
+    disclosures = utils.load_json('disclosures.json')
+    return render_template('committees.html', committee_categories=committees_data, disclosures=disclosures)
 
 @app.route('/governance/women-redressal')
 def online_women_redressal():
@@ -1393,7 +1394,8 @@ def mandatory_disclosure():
     disclosures = utils.load_json('disclosures.json')
     md_data = utils.load_json('mandatory_disclosure_content.json')
     filename = disclosures.get('mandatory_pdf', 'Mandatory_Disclosure_2025-26_1.pdf')
-    return render_template('mandatory_disclosure.html', md_filename=filename, md_data=md_data)
+    grievance_faculty_pdf = disclosures.get('grievance_faculty_pdf', '')
+    return render_template('mandatory_disclosure.html', md_filename=filename, md_data=md_data, grievance_faculty_pdf=grievance_faculty_pdf)
 
 @app.route('/principal-desk')
 def principal_desk():
@@ -1523,6 +1525,9 @@ def manage_disclosures():
                 elif type == 'icc':
                     disclosures["icc_pdf"] = filename
                     flash('ICC Committee Order updated!', 'success')
+                elif type == 'grievance_faculty':
+                    disclosures["grievance_faculty_pdf"] = filename
+                    flash('Faculty Grievance Committee Order updated!', 'success')
                 elif type == 'public':
                     new_doc = {
                         "id": str(uuid.uuid4()),

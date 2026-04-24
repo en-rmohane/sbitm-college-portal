@@ -183,6 +183,42 @@
         </div>
     </div>
 
+    <!-- Faculty Grievance Committee Order -->
+    <div class="premium-card">
+        <div style="padding: 25px; border-bottom: 1px solid var(--border); background: #f0fdf4;">
+            <h3 style="color: #166534; display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-user-shield"></i> Faculty Grievance Order
+            </h3>
+        </div>
+        <div style="padding: 25px;">
+            <div style="margin-bottom: 25px; padding: 15px; background: #f0fdf4; border-radius: 10px; border: 1px solid #dcfce7;">
+                <p style="font-size: 0.85rem; color: #166534; font-weight: 600;">Current Active File:</p>
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 8px;">
+                    <span style="font-family: monospace; font-size: 0.9rem; color: #1e293b; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 250px;">
+                        {{ disclosures.grievance_faculty_pdf or 'Not Set' }}
+                    </span>
+                    {% if disclosures.grievance_faculty_pdf %}
+                    <a href="{{ url_for('static', filename='docs/affiliations/' + disclosures.grievance_faculty_pdf) }}" target="_blank" class="btn-action view" style="color: #15803d;">
+                        <i class="fas fa-external-link-alt"></i>
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <form action="{{ url_for('manage_disclosures') }}" method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="type" value="grievance_faculty">
+                <div class="form-group">
+                    <label class="form-label">Upload New Order (PDF)</label>
+                    <input type="file" name="pdf_file" class="form-control" accept=".pdf" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 15px; background: #15803d; border-color: #15803d;">
+                    <i class="fas fa-upload mr-2"></i> Update Faculty Order
+                </button>
+            </form>
+        </div>
+    </div>
+
 </div>
 
 <style>

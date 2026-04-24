@@ -113,7 +113,14 @@
                     {% for key, list in md_data.governance.committees.items() %}
                     {% if list|length > 0 %}
                     <div class="clean-card nested-card">
-                        <h5 style="text-transform: capitalize;">{{ key.replace('_', ' ') }}</h5>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                            <h5 style="text-transform: capitalize; margin: 0;">{{ key.replace('_', ' ') }}</h5>
+                            {% if key == 'grievance_faculty_internal' and grievance_faculty_pdf %}
+                            <a href="{{ url_for('static', filename='docs/affiliations/' + grievance_faculty_pdf) }}" target="_blank" class="badge" style="background: #f0fdf4; color: #166534; text-decoration: none; font-size: 0.7rem; display: flex; align-items: center; gap: 5px;">
+                                <i class="fas fa-file-pdf"></i> View Order
+                            </a>
+                            {% endif %}
+                        </div>
                         <ul class="member-list" style="max-height: 250px; overflow-y: auto;">
                             {% for m in list %}
                             <li>

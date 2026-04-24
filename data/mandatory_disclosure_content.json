@@ -1,5 +1,5 @@
 {
-    "date": "25th November, 2025",
+    "date": "24th April, 2026",
     "institution": {
         "name": "Shri Balaji Institute of Technology & Management, Betul",
         "aicte_file": "F.No.Central/1-44642781241/2025/EOA, 5th April, 2025",
@@ -50,26 +50,24 @@
         ],
         "committees": {
             "grievance_faculty_external": [
-                {"sn": 1, "name": "Dr. Paresh J Shah", "role": "Chairperson", "email": "sbitmprincipal@gmail.com"},
-                {"sn": 2, "name": "Senior University Official", "role": "Awaited", "email": "--"},
-                {"sn": 3, "name": "University Members", "role": "Awaited", "email": "--"},
-                {"sn": 4, "name": "Prof. V K Pandey", "role": "Member", "email": "vkpandey11@gmail.com"}
+                {"sn": 1, "name": "Dr. Paresh J. Shah", "role": "Chairperson", "email": "sbitmprincipal@gmail.com"},
+                {"sn": 2, "name": "Prof. A. C. Tiwari", "role": "Member (Sr. Professor, UIT, RGPV, Bhopal)", "email": "--"},
+                {"sn": 3, "name": "DTE State Official", "role": "Member (Official from State DTE, M.P.)", "email": "--"},
+                {"sn": 4, "name": "Shri V. K. Pandey", "role": "Member (Associate Professor, SBITM, Betul)", "email": "vkpandey11@gmail.com"}
             ],
             "grievance_faculty_internal": [
-                {"sn": 1, "name": "Dr.P.J.Shah", "role": "Chairman", "email": "sbitmprincipal@gmail.com"},
-                {"sn": 2, "name": "Mr. Bhavesh Khasdev", "role": "Coordinator", "email": "bkhasdev0822@gmail.com"},
-                {"sn": 3, "name": "Dr. Pankaj Singh Sisodiya", "role": "Member", "email": "sisodiya.pankaj90@gmail.com"},
-                {"sn": 4, "name": "Mr. Nitesh Barde", "role": "Member", "email": "barde.nitesh1@gmail.vom"},
-                {"sn": 5, "name": "Mr. V. K. Malvi", "role": "Member", "email": "malvivk7@gmail.com"},
-                {"sn": 6, "name": "Mr. Mahesh Pal", "role": "Member", "email": "maheshpal2594@gmail.com"},
-                {"sn": 7, "name": "Mr. Rajesh Barange", "role": "Member", "email": "srbarange@gmail.com"},
-                {"sn": 8, "name": "Mr. Hemant Badode", "role": "Member", "email": "er.hemant14@gmail.com"}
+                {"sn": 1, "name": "Dr. Paresh J. Shah", "role": "Chairperson", "email": "sbitmprincipal@gmail.com"},
+                {"sn": 2, "name": "Prof. A. C. Tiwari", "role": "Member (Sr. Professor, UIT, RGPV, Bhopal)", "email": "--"},
+                {"sn": 3, "name": "DTE State Official", "role": "Member (Official from State DTE, M.P.)", "email": "--"},
+                {"sn": 4, "name": "Shri V. K. Pandey", "role": "Member (Associate Professor, SBITM, Betul)", "email": "vkpandey11@gmail.com"}
             ],
             "grievance_student_redressal": [
-                {"sn": 1, "name": "Mr. Shashank Mane", "role": "Chairperson", "email": "mane.shashank@gmail.com"},
-                {"sn": 2, "name": "Mr. Bhavesh Khasdev", "role": "Member", "email": "bkhasdev0822@gmail.com"},
-                {"sn": 3, "name": "Mr. V. K. Malvi", "role": "Member", "email": "malvivk7@gmail.com"},
-                {"sn": 4, "name": "Dr. Pankaj Singh Sisodiya", "role": "Member", "email": "sisodiya.pankaj90@gmail.com"}
+                {"sn": 1, "name": "Dr. Paresh J. Shah", "role": "Chairperson", "email": "sbitmprincipal@gmail.com"},
+                {"sn": 2, "name": "Shri V. K. Pandey", "role": "Senior Member", "email": "vkpandey11@gmail.com"},
+                {"sn": 3, "name": "Prof. Meena Sune", "role": "Female Member", "email": "meenasune@gmail.com"},
+                {"sn": 4, "name": "Mr. Hemant Badode", "role": "SC Member", "email": "er.hemant14@gmail.com"},
+                {"sn": 5, "name": "Mr. Harshit Lokahnde", "role": "Male Student Member", "email": "--"},
+                {"sn": 6, "name": "Ms. Apurva Parihar", "role": "Female Student Member", "email": "--"}
             ],
             "anti_ragging": [
                 {"sn": 1, "name": "Dr.P.J.Shah", "role": "Chairman (Head of Institution)"},

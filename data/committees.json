@@ -91,6 +91,15 @@
                 {"name": "Mr. Pankaj Waghmare", "post": "Executive member", "designation": "Accountant"},
                 {"name": "Mr. Gurudas Vilaytkar", "post": "Executive member", "designation": "Accountant"}
             ]
+        },
+        {
+            "name": "Grievance Redressal Committee (Faculty)",
+            "members": [
+                {"name": "Dr. Paresh J. Shah", "post": "Chairperson", "designation": "Principal"},
+                {"name": "Prof. A. C. Tiwari", "post": "Member", "designation": "Sr. Professor, UIT, RGPV"},
+                {"name": "DTE Official", "post": "Member", "designation": "Official from State DTE"},
+                {"name": "Shri V. K. Pandey", "post": "Member", "designation": "Associate Professor"}
+            ]
         }
     ],
     "Student Welfare": [
@@ -106,12 +115,14 @@
             ]
         },
         {
-            "name": "Grievance Redressal Committee",
+            "name": "Student Grievance Redressal Committee",
             "members": [
-                {"name": "Mr. Shashank Mane", "post": "Chairperson", "designation": "Assistant Professor, AD"},
-                {"name": "Mr. Bhavesh Khasdev", "post": "Member (OBC Member)", "designation": "Assistant Professor, AD"},
-                {"name": "Mr. V. K. Malvi", "post": "Member (OBC Member)", "designation": "Associate Professor, FY"},
-                {"name": "Dr. Pankaj Singh Sisodiya", "post": "Member (OBC Member)", "designation": "Assistant Professor, CSE"}
+                {"name": "Dr. Paresh J. Shah", "post": "Chairperson", "designation": "Principal"},
+                {"name": "Shri V. K. Pandey", "post": "Senior Member", "designation": "Associate Professor"},
+                {"name": "Prof. Meena Sune", "post": "Female Member", "designation": "Assistant Professor"},
+                {"name": "Mr. Hemant Badode", "post": "SC Member", "designation": "Assistant Professor"},
+                {"name": "Mr. Harshit Lokahnde", "post": "Male Student Member", "designation": "Student, AIADS"},
+                {"name": "Ms. Apurva Parihar", "post": "Female Student Member", "designation": "Student, CSE"}
             ]
         },
         {
