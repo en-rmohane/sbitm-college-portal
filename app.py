@@ -48,7 +48,7 @@ app.config['TIMETABLE_FOLDER'] = 'static/images/timetable'
 
 # Admin Credentials (Fetched from Environment Variables in Production)
 app.config['ADMIN_USERNAME'] = os.environ.get('ADMIN_USERNAME', 'SBITM_Admin_2024')
-app.config['ADMIN_PASSWORD_HASH'] = os.environ.get('ADMIN_PASSWORD_HASH', 'scrypt:32768:8:1$lqF8uUiiiQ2eIgnV$3dff12560d19732731cdbd4ba10434d3dfc029d9d58e8c23de3240811abde40a617d9b12cf397015cf768867d35d4afdfc9e2b650c07d8c4c4fe5564a84556a7')
+app.config['ADMIN_PASSWORD_HASH'] = os.environ.get('ADMIN_PASSWORD_HASH', 'scrypt:32768:8:1$RtEVojwDRtevw5yN$7ce51bcb9b60561ee98e406c9fb08c365c5864314ba78673bd3df3b313181420b745d0c0635cda2b5c14bf4490f64fff1094fcbbaa4f3b18aa9246424197c378')
 
 # Helper for directory creation
 def safe_makedirs(path):
