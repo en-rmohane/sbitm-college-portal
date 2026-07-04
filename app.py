@@ -36,6 +36,53 @@ limiter = Limiter(
     default_limits_exempt_when=lambda: request.path.startswith('/static')
 )
 
+# --- Suspension Settings ---
+# Set to True to suspend the website and block all page links. Set to False to make it live.
+IS_SUSPENDED = True
+
+@app.before_request
+def check_suspension():
+    if not IS_SUSPENDED:
+        return
+        
+    # Allow static files just in case
+    if request.path.startswith('/static') or request.path == '/favicon.ico':
+        return
+    
+    html = """<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Unavailable</title>
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #000000;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+        h1 {
+            font-size: 24px;
+            font-weight: 500;
+            line-height: 1.5;
+            max-width: 600px;
+        }
+    </style>
+</head>
+<body>
+    <h1>This website has been taken down by the developers.</h1>
+</body>
+</html>"""
+    return html, 402
+
 app.config['UPLOAD_FOLDER'] = 'static/images/faculty'
 app.config['GALLERY_FOLDER'] = 'static/images/gallery'
 app.config['NEWS_FOLDER'] = 'static/images/news'
