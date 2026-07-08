@@ -38,7 +38,7 @@ limiter = Limiter(
 
 # --- Suspension Settings ---
 # Set to True to suspend the website and block all page links. Set to False to make it live.
-IS_SUSPENDED = True
+IS_SUSPENDED = False
 
 @app.before_request
 def check_suspension():
