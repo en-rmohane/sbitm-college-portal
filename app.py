@@ -158,17 +158,17 @@ def save_file_safely(file, folder):
         print(f"Fallback save error: {e}")
         return ""
 
-# Custom route to serve static files from /tmp on Vercel
-@app.route('/static/images/<path:filename>')
-def serve_tmp_images(filename):
+# Custom route to serve static files (handles static folder and /tmp on Vercel)
+@app.route('/static/<path:filename>')
+def serve_static_files(filename):
     from flask import send_from_directory
     # Try standard static first
-    static_folder = os.path.join(app.root_path, 'static', 'images')
+    static_folder = os.path.join(app.root_path, 'static')
     if os.path.exists(os.path.join(static_folder, filename)):
         return send_from_directory(static_folder, filename)
     
     # Fallback to /tmp
-    tmp_folder = os.path.join('/tmp', 'static', 'images')
+    tmp_folder = os.path.join('/tmp', 'static')
     return send_from_directory(tmp_folder, filename)
 
 @app.route('/favicon.ico')
