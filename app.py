@@ -660,6 +660,24 @@ def delete_announcement(id):
     flash('Announcement deleted.', 'info')
     return redirect(url_for('manage_announcements'))
 
+@app.route('/admin/announcements/edit/<id>', methods=['GET', 'POST'])
+@login_required
+def edit_announcement(id):
+    announcements = utils.load_json('announcements.json')
+    item = next((a for a in announcements if str(a.get('id')) == str(id)), None)
+    
+    if not item:
+        flash('Announcement not found.', 'danger')
+        return redirect(url_for('manage_announcements'))
+
+    if request.method == 'POST':
+        item['text'] = request.form.get('text')
+        utils.save_json('announcements.json', announcements)
+        flash('Announcement updated successfully!', 'success')
+        return redirect(url_for('manage_announcements'))
+        
+    return render_template('admin/edit_announcement.html', item=item)
+
 # --- Gallery Management ---
 @app.route('/admin/gallery', methods=['GET', 'POST'])
 @login_required

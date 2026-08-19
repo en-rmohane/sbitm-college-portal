@@ -68,28 +68,29 @@ def load_json(filename):
         return []
 
 def save_json(filename, data):
-    """Saves data to Firebase RTDB if available, otherwise to local JSON."""
+    """Saves data to local JSON file, and syncs to Firebase RTDB if available."""
     key = filename.replace('.json', '')
     
+    # Save to local JSON first
+    filepath = os.path.join(BASE_DIR, 'data', filename)
+    saved_locally = False
+    try:
+        os.makedirs(os.path.dirname(filepath), exist_ok=True)
+        with open(filepath, 'w', encoding='utf-8') as f:
+            json.dump(data, f, indent=4, ensure_ascii=False)
+        saved_locally = True
+    except OSError as e:
+        print(f"Local save error for {filename}: {e}")
+
+    # Sync to Firebase if initialized
     if firebase_admin._apps:
         try:
             ref = db.reference(key)
             ref.set(data)
-            return True
         except Exception as e:
             print(f"Firebase save error for {key}: {e}")
 
-    # Fallback to local
-    filepath = os.path.join(BASE_DIR, 'data', filename)
-    try:
-        # Ensure data dir exists
-        os.makedirs(os.path.dirname(filepath), exist_ok=True)
-        with open(filepath, 'w', encoding='utf-8') as f:
-            json.dump(data, f, indent=4, ensure_ascii=False)
-        return True
-    except OSError as e:
-        print(f"Local save error for {filename}: {e}")
-        return False
+    return saved_locally
 
 def get_faculty_by_dept(faculty_list):
     """Groups faculty by department for display, prioritizing Administration and sorting by role."""

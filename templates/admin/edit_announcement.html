@@ -1,0 +1,36 @@
+{% extends "admin/layout_admin.html" %}
+
+{% block title %}Edit Announcement{% endblock %}
+{% block admin_title %}Live Announcements{% endblock %}
+{% block heading %}Edit Announcement{% endblock %}
+{% block subheading %}Update the scrolling announcement text visible on the home page header.{% endblock %}
+
+{% block content %}
+<div class="premium-card">
+    <form method="POST" style="padding: 32px;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="form-group">
+            <label class="premium-label">Announcement Text (HTML allowed)</label>
+            <textarea name="text" rows="4" class="premium-input" style="resize: vertical;" required>{{ item.text }}</textarea>
+            <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 8px;">
+                <i class="fas fa-info-circle"></i> You can use <code>&lt;strong&gt;text&lt;/strong&gt;</code> for bolding parts of the announcement.
+            </p>
+        </div>
+
+        <div style="margin-top: 24px; display: flex; justify-content: flex-end; gap: 12px;">
+            <a href="{{ url_for('manage_announcements') }}" class="premium-btn" style="background: var(--bg-off-white); color: var(--text-main); border: 1.5px solid var(--border);">Cancel</a>
+            <button type="submit" class="premium-btn" style="background: var(--accent); box-shadow: 0 4px 6px rgba(139, 92, 246, 0.2);">
+                <i class="fas fa-save" style="margin-right: 8px;"></i> Save Announcement
+            </button>
+        </div>
+    </form>
+</div>
+
+<style>
+    .premium-label { font-size: 0.85rem; font-weight: 600; color: var(--text-main); margin-bottom: 8px; display: block; }
+    .premium-input { width: 100%; padding: 12px 16px; background: var(--bg-body); border: 1.5px solid var(--border); border-radius: 10px; color: var(--text-main); font-size: 0.9rem; transition: all 0.2s; }
+    .premium-input:focus { outline: none; border-color: var(--accent); background: white; box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1); }
+    .premium-btn { border: none; padding: 12px 24px; border-radius: 10px; color: white; background: var(--primary); font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s; text-decoration: none; }
+    .premium-btn:hover { transform: translateY(-2px); }
+</style>
+{% endblock %}
