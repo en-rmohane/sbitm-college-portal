@@ -238,31 +238,39 @@ def get_women_redressal_recipient():
         or 'meenasune3009@gmail.com'
     )
 
-def send_smtp_email(to_email, subject, body):
+def send_smtp_email(to_email, subject, body, html_body=None):
     smtp_server = os.environ.get('SMTP_SERVER', 'smtp.gmail.com')
     smtp_port = int(os.environ.get('SMTP_PORT', 587))
-    smtp_user = os.environ.get('SMTP_USER')
-    smtp_pass = os.environ.get('SMTP_PASS')
+    smtp_user = os.environ.get('SMTP_USER', 'sisodiya.pankaj90@gmail.com')
+    smtp_pass = os.environ.get('SMTP_PASS', 'hsxmmftizbvkinqg')
+    if smtp_pass:
+        smtp_pass = smtp_pass.strip('"').strip("'").strip()
 
     if not smtp_user or not smtp_pass:
         print("Warning: SMTP credentials not set. Skipping email sending.")
         return False
 
-    msg = MIMEMultipart()
-    msg['From'] = smtp_user
+    # Clean subject of any non-ascii characters to prevent header encoding issues
+    clean_subject = "".join(c for c in subject if ord(c) < 128)
+
+    msg = MIMEMultipart('alternative')
+    msg['From'] = f"SBITM Admission Portal <{smtp_user}>"
     msg['To'] = to_email
-    msg['Subject'] = subject
-    msg.attach(MIMEText(body, 'plain'))
+    msg['Subject'] = clean_subject
+    msg.attach(MIMEText(body, 'plain', 'utf-8'))
+    if html_body:
+        msg.attach(MIMEText(html_body, 'html', 'utf-8'))
 
     try:
-        server = smtplib.SMTP(smtp_server, smtp_port)
+        server = smtplib.SMTP(smtp_server, smtp_port, timeout=12)
         server.starttls()
         server.login(smtp_user, smtp_pass)
-        server.send_message(msg)
+        server.sendmail(smtp_user, [to_email], msg.as_bytes())
         server.quit()
+        print(f"[Email] Successfully sent email to {to_email} (Subject: {clean_subject})")
         return True
     except Exception as e:
-        print(f"Error sending email: {e}")
+        print(f"[Email] Error sending email to {to_email}: {e}")
         return False
 
 def send_feedback_email(data):
@@ -328,50 +336,77 @@ Date: {data.get('timestamp', '')}
 
 def send_enquiry_email(data):
     """Sends an email to the configured recipient with enquiry details."""
+    recipient = get_admission_recipient()
+    subject = f"🎓 New Admission Enquiry: {data.get('name', '')} ({data.get('course', 'Course Enquiry')})"
+    
+    plain_body = f"""
+========================================
+NEW ADMISSION ENQUIRY - SBITM BETUL
+========================================
 
-    def get_notification_recipient():
-        return get_admission_recipient()
-
-    def send_smtp_email(to_email, subject, body):
-        smtp_server = os.environ.get('SMTP_SERVER', 'smtp.gmail.com')
-        smtp_port = int(os.environ.get('SMTP_PORT', 587))
-        smtp_user = os.environ.get('SMTP_USER')
-        smtp_pass = os.environ.get('SMTP_PASS')
-
-        if not smtp_user or not smtp_pass:
-            print("Warning: SMTP credentials not set. Skipping email sending.")
-            return False
-
-        msg = MIMEMultipart()
-        msg['From'] = smtp_user
-        msg['To'] = to_email
-        msg['Subject'] = subject
-        msg.attach(MIMEText(body, 'plain'))
-
-        try:
-            server = smtplib.SMTP(smtp_server, smtp_port)
-            server.starttls()
-            server.login(smtp_user, smtp_pass)
-            server.send_message(msg)
-            server.quit()
-            return True
-        except Exception as e:
-            print(f"Error sending email: {e}")
-            return False
-
-    recipient = get_notification_recipient()
-    subject = f"New Admission Enquiry: {data.get('name', '')}"
-    body = f"""
-New Admission Enquiry Received:
-
-Name: {data.get('name', '')}
+Student Name: {data.get('name', '')}
 Email: {data.get('email', '')}
-Phone: {data.get('phone', '')}
-Course: {data.get('course', '')}
-Message: {data.get('message', '')}
-Date: {data.get('timestamp', '')}
+Phone Number: {data.get('phone', '')}
+Selected Course: {data.get('course', '')}
+Message: {data.get('message', 'N/A')}
+Submission Time: {data.get('timestamp', '')}
+
+----------------------------------------
+This is an automated notification from the SBITM Official College Portal.
 """
-    return send_smtp_email(recipient, subject, body)
+
+    html_body = f"""
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f8fafc; padding: 20px; color: #1e293b;">
+    <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
+        <div style="background: linear-gradient(135deg, #1e3a8a, #0f172a); color: #ffffff; padding: 24px; text-align: center;">
+            <h2 style="margin: 0 0 6px; font-size: 20px; color: #f59e0b;">Shri Balaji Institute of Technology & Management</h2>
+            <p style="margin: 0; font-size: 14px; color: #cbd5e1;">New Admission Enquiry Notification (2026-27)</p>
+        </div>
+        <div style="padding: 24px;">
+            <p style="font-size: 15px; margin-top: 0;">A new prospective student has submitted an admission enquiry via the college website:</p>
+            <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+                <tr style="background-color: #f1f5f9;">
+                    <td style="padding: 10px 14px; font-weight: bold; border: 1px solid #e2e8f0; width: 35%;">Full Name:</td>
+                    <td style="padding: 10px 14px; border: 1px solid #e2e8f0; color: #1e3a8a; font-weight: bold;">{data.get('name', '')}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px 14px; font-weight: bold; border: 1px solid #e2e8f0;">Phone Number:</td>
+                    <td style="padding: 10px 14px; border: 1px solid #e2e8f0;"><a href="tel:{data.get('phone', '')}" style="color: #2563eb; text-decoration: none; font-weight: bold;">{data.get('phone', '')}</a></td>
+                </tr>
+                <tr style="background-color: #f1f5f9;">
+                    <td style="padding: 10px 14px; font-weight: bold; border: 1px solid #e2e8f0;">Email Address:</td>
+                    <td style="padding: 10px 14px; border: 1px solid #e2e8f0;"><a href="mailto:{data.get('email', '')}" style="color: #2563eb; text-decoration: none;">{data.get('email', '')}</a></td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px 14px; font-weight: bold; border: 1px solid #e2e8f0;">Selected Course:</td>
+                    <td style="padding: 10px 14px; border: 1px solid #e2e8f0; color: #d97706; font-weight: bold;">{data.get('course', '')}</td>
+                </tr>
+                <tr style="background-color: #f1f5f9;">
+                    <td style="padding: 10px 14px; font-weight: bold; border: 1px solid #e2e8f0;">Message / Notes:</td>
+                    <td style="padding: 10px 14px; border: 1px solid #e2e8f0;">{data.get('message', 'None provided')}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px 14px; font-weight: bold; border: 1px solid #e2e8f0;">Submission Date:</td>
+                    <td style="padding: 10px 14px; border: 1px solid #e2e8f0;">{data.get('timestamp', '')}</td>
+                </tr>
+            </table>
+            <div style="background: #eff6ff; border-left: 4px solid #2563eb; padding: 12px 16px; border-radius: 6px; font-size: 13px; color: #1e40af;">
+                💡 <strong>Action Required:</strong> Please contact the student at the provided mobile number or email at the earliest convenience.
+            </div>
+        </div>
+        <div style="background-color: #f8fafc; border-top: 1px solid #e2e8f0; padding: 14px; text-align: center; font-size: 12px; color: #64748b;">
+            SBITM Betul College Portal &bull; Automated Admission System
+        </div>
+    </div>
+</body>
+</html>
+"""
+    return send_smtp_email(recipient, subject, plain_body, html_body)
 
 @app.route('/submit-enquiry', methods=['POST'])
 def submit_enquiry():

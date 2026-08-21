@@ -12,7 +12,9 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- CSS -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style_v2.css', v='2.1') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style_v2.css', v='2.2') }}">
+    <!-- CSRF Token for AJAX Requests -->
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
     <link rel="shortcut icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
@@ -331,35 +333,129 @@
             initScrollAnimations();
         }
 
-        // Induction Program Welcome Banner Logic
+        // Sequential Modal Logic: Induction Banner -> Admission Enquiry Modal
         document.addEventListener('DOMContentLoaded', () => {
-            const modal = document.getElementById('admissionModal');
-            const closeBtn = document.getElementById('closeAdmission');
+            const inductionModal = document.getElementById('inductionModal');
+            const admissionModal = document.getElementById('admissionModal');
+            const closeInductionBtn = document.getElementById('closeInduction');
+            const btnCloseInduction = document.getElementById('btnCloseInduction');
+            const btnEnquireFromInduction = document.getElementById('btnEnquireFromInduction');
+            const closeAdmissionBtn = document.getElementById('closeAdmission');
+            const enquiryForm = document.getElementById('enquiryForm');
+            const enquirySuccess = document.getElementById('enquirySuccess');
+            const submitBtn = document.getElementById('submitEnquiry');
 
-            // Show banner ONLY on homepage and ONLY ONCE per session
-            const isHomePage = window.location.pathname === '/' || window.location.pathname === '/index';
+            function showModal(modal) {
+                if (modal) {
+                    modal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }
+            }
+
+            function hideModal(modal) {
+                if (modal) {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            }
+
+            function transitionInductionToAdmission() {
+                hideModal(inductionModal);
+                setTimeout(() => {
+                    showModal(admissionModal);
+                }, 350);
+            }
+
+            // Show Induction Banner on Homepage
+            const isHomePage = window.location.pathname === '/' || window.location.pathname === '/index' || window.location.pathname === '';
             const alreadyShown = sessionStorage.getItem('inductionBannerShown');
 
             if (isHomePage && !alreadyShown) {
                 setTimeout(() => {
-                    if (modal) {
-                        modal.classList.add('active');
-                        sessionStorage.setItem('inductionBannerShown', 'true');
-                    }
-                }, 1500);
+                    showModal(inductionModal);
+                    sessionStorage.setItem('inductionBannerShown', 'true');
+                }, 1200);
             }
 
-            if (closeBtn) {
-                closeBtn.addEventListener('click', () => {
-                    if (modal) modal.classList.remove('active');
+            // Closing induction banner transitions to admission enquiry
+            if (closeInductionBtn) {
+                closeInductionBtn.addEventListener('click', transitionInductionToAdmission);
+            }
+            if (btnCloseInduction) {
+                btnCloseInduction.addEventListener('click', transitionInductionToAdmission);
+            }
+            if (btnEnquireFromInduction) {
+                btnEnquireFromInduction.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    transitionInductionToAdmission();
                 });
             }
 
+            // Outside click on Induction Modal
             window.addEventListener('click', (e) => {
-                if (e.target === modal) {
-                    modal.classList.remove('active');
+                if (e.target === inductionModal) {
+                    transitionInductionToAdmission();
+                } else if (e.target === admissionModal) {
+                    hideModal(admissionModal);
                 }
             });
+
+            // Close admission modal
+            if (closeAdmissionBtn) {
+                closeAdmissionBtn.addEventListener('click', () => {
+                    hideModal(admissionModal);
+                });
+            }
+
+            // Global trigger for any button to open Admission Modal
+            document.querySelectorAll('.open-admission-modal, a[href="#admissionModal"]').forEach(el => {
+                el.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    showModal(admissionModal);
+                });
+            });
+
+            // Handle Admission Form AJAX Submission with instant feedback
+            if (enquiryForm) {
+                enquiryForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    if (submitBtn) {
+                        submitBtn.disabled = true;
+                        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting & Sending Email...';
+                    }
+
+                    const formData = new FormData(enquiryForm);
+                    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+
+                    try {
+                        const response = await fetch('/submit-enquiry', {
+                            method: 'POST',
+                            headers: {
+                                'X-CSRFToken': csrfToken
+                            },
+                            body: formData
+                        });
+
+                        const result = await response.json();
+                        if (response.ok && result.status === 'success') {
+                            enquiryForm.style.display = 'none';
+                            if (enquirySuccess) {
+                                enquirySuccess.style.display = 'block';
+                            }
+                        } else {
+                            alert(result.message || 'There was an error submitting your enquiry. Please try again.');
+                            if (submitBtn) {
+                                submitBtn.disabled = false;
+                                submitBtn.innerHTML = 'Submit Admission Enquiry';
+                            }
+                        }
+                    } catch (err) {
+                        console.error('Submission error:', err);
+                        // Fallback: Submit form normally if fetch fails
+                        enquiryForm.submit();
+                    }
+                });
+            }
         });
     </script>
     <script>
@@ -372,12 +468,13 @@
             });
         }
     </script>
-    <!-- New Student Induction Program 2026 Welcome Banner Modal -->
-    <div class="admission-overlay" id="admissionModal">
+
+    <!-- 1. Induction Program 2026 Welcome Banner Modal -->
+    <div class="admission-overlay" id="inductionModal">
         <div class="admission-modal" style="max-width: 650px; border-radius: 20px; overflow: hidden; border: 2px solid var(--accent); box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.5);">
             <!-- Banner Header -->
             <div class="admission-header" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); padding: 28px 32px; border-bottom: 3px solid var(--accent); position: relative; text-align: left;">
-                <span class="close-admission" id="closeAdmission" style="top: 15px; right: 20px; font-size: 1.8rem; color: #cbd5e1;">&times;</span>
+                <span class="close-admission" id="closeInduction" style="top: 15px; right: 20px; font-size: 1.8rem; color: #cbd5e1;" title="Close & Enquire">&times;</span>
                 
                 <div style="display: inline-flex; align-items: center; background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.4); padding: 5px 16px; border-radius: 50px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;">
                     <i class="fas fa-sparkles" style="margin-right: 8px; color: #f59e0b;"></i> New Student Orientation 2026
@@ -445,12 +542,85 @@
                 </div>
 
                 <!-- Action Button Bar -->
-                <div style="display: flex; gap: 12px; justify-content: center;">
-                    <a href="{{ url_for('about') }}" class="btn" style="background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; padding: 12px 24px; border-radius: 10px; font-weight: 700; text-decoration: none; font-size: 0.92rem; display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: 1;">
-                        <i class="fas fa-university"></i> Explore SBITM Campus
-                    </a>
-                    <button type="button" class="btn" onclick="document.getElementById('admissionModal').classList.remove('active')" style="background: #f1f5f9; color: #475569; border: 1.5px solid #cbd5e1; padding: 12px 24px; border-radius: 10px; font-weight: 700; font-size: 0.92rem; cursor: pointer;">
-                        Close Banner
+                <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                    <button type="button" id="btnEnquireFromInduction" class="btn" style="background: linear-gradient(135deg, var(--accent), #d97706); color: #0f172a; padding: 12px 24px; border-radius: 10px; font-weight: 700; font-size: 0.92rem; border: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: 1.2;">
+                        <i class="fas fa-paper-plane"></i> Apply / Enquire for Admission
+                    </button>
+                    <button type="button" id="btnCloseInduction" class="btn" style="background: #f1f5f9; color: #475569; border: 1.5px solid #cbd5e1; padding: 12px 24px; border-radius: 10px; font-weight: 700; font-size: 0.92rem; cursor: pointer; flex: 1;">
+                        Continue to Portal &rarr;
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Admission Enquiry Form Modal -->
+    <div class="admission-overlay" id="admissionModal">
+        <div class="admission-modal" style="max-width: 540px; border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.5);">
+            <div class="admission-header" style="background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; padding: 25px 30px; text-align: center; position: relative;">
+                <span class="close-admission" id="closeAdmission" style="top: 15px; right: 20px; font-size: 1.6rem; color: white; cursor: pointer;">&times;</span>
+                <div style="display: inline-flex; align-items: center; background: rgba(245, 158, 11, 0.2); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.4); padding: 4px 14px; border-radius: 50px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">
+                    <i class="fas fa-graduation-cap" style="margin-right: 6px;"></i> Admissions Open 2026-27
+                </div>
+                <h2 style="color: var(--accent); margin: 0 0 4px; font-size: 1.65rem; font-weight: 700;">Join SBITM Betul</h2>
+                <p style="margin: 0; color: #cbd5e1; font-size: 0.9rem;">Fill the form below to receive course details & counseling</p>
+            </div>
+            
+            <div class="admission-body" style="padding: 24px 30px; background: #ffffff;">
+                <form id="enquiryForm" class="enquiry-form" method="POST" action="{{ url_for('submit_enquiry') }}" style="display: grid; gap: 14px;">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    
+                    <div class="form-group" style="display: flex; flex-direction: column; gap: 6px;">
+                        <label for="student_name" style="font-size: 0.85rem; font-weight: 600; color: #334155;">Full Name <span style="color: #ef4444;">*</span></label>
+                        <input type="text" id="student_name" name="name" class="form-input" placeholder="Enter student's full name" required style="width: 100%; padding: 10px 14px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem;">
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                        <div class="form-group" style="display: flex; flex-direction: column; gap: 6px;">
+                            <label for="student_phone" style="font-size: 0.85rem; font-weight: 600; color: #334155;">Mobile Number <span style="color: #ef4444;">*</span></label>
+                            <input type="tel" id="student_phone" name="phone" class="form-input" placeholder="+91 XXXXX XXXXX" required style="width: 100%; padding: 10px 14px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem;">
+                        </div>
+                        <div class="form-group" style="display: flex; flex-direction: column; gap: 6px;">
+                            <label for="student_email" style="font-size: 0.85rem; font-weight: 600; color: #334155;">Email Address <span style="color: #ef4444;">*</span></label>
+                            <input type="email" id="student_email" name="email" class="form-input" placeholder="student@gmail.com" required style="width: 100%; padding: 10px 14px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem;">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" style="display: flex; flex-direction: column; gap: 6px;">
+                        <label for="student_course" style="font-size: 0.85rem; font-weight: 600; color: #334155;">Interested Course <span style="color: #ef4444;">*</span></label>
+                        <select id="student_course" name="course" class="form-input" required style="width: 100%; padding: 10px 14px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; background: white;">
+                            <option value="" disabled selected>-- Select a Branch / Course --</option>
+                            <option value="B.Tech - Computer Science & Engineering (CSE)">B.Tech - Computer Science & Engineering (CSE)</option>
+                            <option value="B.Tech - Artificial Intelligence & Data Science (AI-DS)">B.Tech - Artificial Intelligence & Data Science (AI-DS)</option>
+                            <option value="B.Tech - Civil Engineering">B.Tech - Civil Engineering</option>
+                            <option value="B.Tech - Mechanical Engineering">B.Tech - Mechanical Engineering</option>
+                            <option value="B.Tech - Electrical & Electronics Engineering">B.Tech - Electrical & Electronics Engineering</option>
+                            <option value="Polytechnic Diploma">Polytechnic (Diploma Engineering)</option>
+                            <option value="General Admission Enquiry">General Admission Counselling</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group" style="display: flex; flex-direction: column; gap: 6px;">
+                        <label for="student_message" style="font-size: 0.85rem; font-weight: 600; color: #334155;">Any Message / Question (Optional)</label>
+                        <textarea id="student_message" name="message" class="form-input" rows="2" placeholder="Ask anything about fees, scholarships, hostels..." style="width: 100%; padding: 10px 14px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; resize: vertical;"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" id="submitEnquiry" style="width: 100%; padding: 12px; border-radius: 8px; font-weight: 700; font-size: 1rem; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 4px;">
+                        <i class="fas fa-paper-plane"></i> Submit Admission Enquiry
+                    </button>
+                </form>
+                
+                <!-- Instant Success Feedback Screen -->
+                <div id="enquirySuccess" class="enquiry-success" style="display: none; text-align: center; padding: 25px 15px;">
+                    <div style="width: 60px; height: 60px; background: #dcfce7; color: #16a34a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin: 0 auto 16px;">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h3 style="color: #1e293b; font-size: 1.4rem; font-weight: 700; margin: 0 0 8px;">Enquiry Submitted Successfully!</h3>
+                    <p style="color: #64748b; font-size: 0.92rem; line-height: 1.6; margin: 0 0 20px;">
+                        Thank you for your interest in SBITM Betul. Our admission head will contact you shortly on your provided phone number.
+                    </p>
+                    <button type="button" class="btn" onclick="document.getElementById('admissionModal').classList.remove('active'); document.body.style.overflow='';" style="background: var(--primary); color: white; padding: 10px 24px; border-radius: 8px; font-weight: 600; border: none; cursor: pointer;">
+                        Done / Close
                     </button>
                 </div>
             </div>
