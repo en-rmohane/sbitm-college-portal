@@ -557,9 +557,15 @@ def edit_faculty(id):
 @login_required
 def delete_faculty(id):
     faculty_list = utils.load_json('faculty.json')
-    faculty_list = [f for f in faculty_list if str(f.get('id')) != str(id)]
-    utils.save_json('faculty.json', faculty_list)
-    flash('Faculty member deleted.', 'info')
+    if isinstance(faculty_list, list):
+        member = next((f for f in faculty_list if str(f.get('id')) == str(id)), None)
+        if member and member.get('image'):
+            utils.delete_file_safely(member['image'], app.config['UPLOAD_FOLDER'])
+        faculty_list = [f for f in faculty_list if str(f.get('id')) != str(id)]
+        utils.save_json('faculty.json', faculty_list)
+        flash('Faculty member deleted.', 'info')
+    else:
+        flash('Failed to load faculty list.', 'danger')
     return redirect(url_for('manage_faculty'))
 
 # --- News Management ---
@@ -599,9 +605,15 @@ def manage_news():
 @login_required
 def delete_news(id):
     news_list = utils.load_json('news.json')
-    news_list = [n for n in news_list if str(n.get('id')) != str(id)]
-    utils.save_json('news.json', news_list)
-    flash('News item deleted.', 'info')
+    if isinstance(news_list, list):
+        item = next((n for n in news_list if str(n.get('id')) == str(id)), None)
+        if item and item.get('image'):
+            utils.delete_file_safely(item['image'], app.config['NEWS_FOLDER'])
+        news_list = [n for n in news_list if str(n.get('id')) != str(id)]
+        utils.save_json('news.json', news_list)
+        flash('News item deleted.', 'info')
+    else:
+        flash('Failed to load news list.', 'danger')
     return redirect(url_for('manage_news'))
 
 @app.route('/admin/news/edit/<id>', methods=['GET', 'POST'])
@@ -715,9 +727,15 @@ def manage_gallery():
 @login_required
 def delete_gallery(id):
     gallery_list = utils.load_json('gallery.json')
-    gallery_list = [g for g in gallery_list if str(g.get('id')) != str(id)]
-    utils.save_json('gallery.json', gallery_list)
-    flash('Image deleted.', 'info')
+    if isinstance(gallery_list, list):
+        item = next((g for g in gallery_list if str(g.get('id')) == str(id)), None)
+        if item and item.get('image'):
+            utils.delete_file_safely(item['image'], app.config['GALLERY_FOLDER'])
+        gallery_list = [g for g in gallery_list if str(g.get('id')) != str(id)]
+        utils.save_json('gallery.json', gallery_list)
+        flash('Image deleted.', 'info')
+    else:
+        flash('Failed to load gallery list.', 'danger')
     return redirect(url_for('manage_gallery'))
 
 # --- Placement Management ---
@@ -773,7 +791,10 @@ def manage_placements():
 @login_required
 def delete_story(id):
     data = utils.load_json('placements.json')
-    if 'stories' in data:
+    if isinstance(data, dict) and 'stories' in data:
+        story = next((s for s in data['stories'] if str(s.get('id')) == str(id)), None)
+        if story and story.get('image'):
+            utils.delete_file_safely(story['image'], app.config['PLACEMENTS_FOLDER'])
         data['stories'] = [s for s in data['stories'] if str(s.get('id')) != str(id)]
         utils.save_json('placements.json', data)
         flash('Story deleted.', 'info')
@@ -857,9 +878,13 @@ def manage_leadership():
 @login_required
 def delete_leadership(id):
     leadership_list = utils.load_json('leadership.json')
-    leadership_list = [l for l in leadership_list if str(l.get('id')) != str(id)]
-    utils.save_json('leadership.json', leadership_list)
-    flash('Leadership profile deleted.', 'info')
+    if isinstance(leadership_list, list):
+        leader = next((l for l in leadership_list if str(l.get('id')) == str(id)), None)
+        if leader and leader.get('image'):
+            utils.delete_file_safely(leader['image'], app.config['UPLOAD_FOLDER'])
+        leadership_list = [l for l in leadership_list if str(l.get('id')) != str(id)]
+        utils.save_json('leadership.json', leadership_list)
+        flash('Leadership profile deleted.', 'info')
     return redirect(url_for('manage_leadership'))
 
 @app.route('/admin/leadership/edit/<id>', methods=['GET', 'POST'])
@@ -1100,9 +1125,13 @@ def manage_facilities():
 @login_required
 def delete_facility(id):
     facilities = utils.load_json('facilities.json')
-    facilities = [f for f in facilities if str(f.get('id')) != str(id)]
-    utils.save_json('facilities.json', facilities)
-    flash('Facility removed.', 'success')
+    if isinstance(facilities, list):
+        fac = next((f for f in facilities if str(f.get('id')) == str(id)), None)
+        if fac and fac.get('image'):
+            utils.delete_file_safely(fac['image'], app.config['FACILITIES_FOLDER'])
+        facilities = [f for f in facilities if str(f.get('id')) != str(id)]
+        utils.save_json('facilities.json', facilities)
+        flash('Facility removed.', 'success')
     return redirect(url_for('manage_facilities'))
 
 # --- Academics Management ---
@@ -1315,9 +1344,13 @@ def manage_activities():
 @login_required
 def delete_activity(id):
     activities_list = utils.load_json('activities.json')
-    activities_list = [a for a in activities_list if str(a.get('id')) != str(id)]
-    utils.save_json('activities.json', activities_list)
-    flash('Activity deleted successfully!', 'success')
+    if isinstance(activities_list, list):
+        act = next((a for a in activities_list if str(a.get('id')) == str(id)), None)
+        if act and act.get('image'):
+            utils.delete_file_safely(act['image'], app.config['ACTIVITIES_FOLDER'])
+        activities_list = [a for a in activities_list if str(a.get('id')) != str(id)]
+        utils.save_json('activities.json', activities_list)
+        flash('Activity deleted successfully!', 'success')
     return redirect(url_for('manage_activities'))
 
 # --- Governance Management ---
@@ -1363,9 +1396,13 @@ def manage_governance():
 @login_required
 def delete_governance(id):
     governance_list = utils.load_json('governance.json')
-    governance_list = [g for g in governance_list if str(g.get('id')) != str(id)]
-    utils.save_json('governance.json', governance_list)
-    flash('Governing body removed successfully.', 'info')
+    if isinstance(governance_list, list):
+        gov = next((g for g in governance_list if str(g.get('id')) == str(id)), None)
+        if gov and gov.get('logo'):
+            utils.delete_file_safely(gov['logo'], os.path.join('static', 'images', 'governance'))
+        governance_list = [g for g in governance_list if str(g.get('id')) != str(id)]
+        utils.save_json('governance.json', governance_list)
+        flash('Governing body removed successfully.', 'info')
     return redirect(url_for('manage_governance'))
 
 @app.route('/admin/activities/edit/<id>', methods=['GET', 'POST'])
