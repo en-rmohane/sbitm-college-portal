@@ -41,8 +41,9 @@ if not firebase_admin._apps:
                     cred = credentials.Certificate(cred_dict)
 
         if cred:
-            # Construct the most common Firebase RTDB URL format
-            db_url = f'https://{cred.project_id}-default-rtdb.firebaseio.com/'
+            # Construct the most common Firebase RTDB URL format (allow override via env)
+            default_db_url = f'https://{cred.project_id}-default-rtdb.firebaseio.com/'
+            db_url = os.environ.get('FIREBASE_DATABASE_URL', default_db_url)
             
             # Determine the storage bucket (configurable via environment variable)
             default_bucket = f'{cred.project_id}.appspot.com'
