@@ -70,108 +70,109 @@
                 {"sn": 6, "name": "Ms. Apurva Parihar", "role": "Female Student Member", "email": "--"}
             ],
             "anti_ragging": [
-                {"sn": 1, "name": "Dr.P.J.Shah", "role": "Chairman (Head of Institution)"},
-                {"sn": 2, "name": "Mr. Paramjeet Singh Bagga", "role": "Member (NGO Representative )"},
-                {"sn": 3, "name": "Mr. Ajay Lokhande", "role": "Member (Local Media )"},
-                {"sn": 4, "name": "Ms. Meena Sune", "role": "Member"},
-                {"sn": 5, "name": "Mr. Nitesh Barde", "role": "Member"},
-                {"sn": 6, "name": "Mr. Gurudas Vilaytkar", "role": "Member"}
+                {"sn": 1, "name": "Dr. P.J.Shah", "role": "Chairman (Head of Institution)"},
+                {"sn": 2, "name": "Mr. Ajay Lokhande", "role": "Member (Local Media)"},
+                {"sn": 3, "name": "Ms. Deeksha Rathore", "role": "Member (Representative of faculty members)"},
+                {"sn": 4, "name": "Mr. Nitesh Barde", "role": "Member (Representative of faculty members)"},
+                {"sn": 5, "name": "Mr. Gurudas Vilaytkar", "role": "Member (Non Teaching staff)"}
             ],
             "discipline": [
-                {"sn": 1, "name": "Mr. Nilesh Mishra", "role": "Co-coordinator"},
-                {"sn": 2, "name": "Mr. Satish Chadokar", "role": "Executive member"},
-                {"sn": 3, "name": "Mr. Sandeep Karole", "role": "Executive member"},
-                {"sn": 4, "name": "Ms. Kanchan Narware", "role": "Executive member"},
-                {"sn": 5, "name": "Mr. Hemant Dawande", "role": "Executive member"},
-                {"sn": 6, "name": "Mr. Nitesh Barde", "role": "Executive member"},
-                {"sn": 7, "name": "Mr. Brajesh Pandey", "role": "Executive member"}
+                {"sn": 1, "name": "Mr. Ankur Rathore", "role": "Coordinator"},
+                {"sn": 2, "name": "Mr. Hemant Dawande", "role": "Co-coordinator"},
+                {"sn": 3, "name": "Mr. Sourabh Rathore", "role": "Member"},
+                {"sn": 4, "name": "Mr. Krishna Ku. Chouhan", "role": "Member"},
+                {"sn": 5, "name": "Mr. Satish Chadokar", "role": "Member"},
+                {"sn": 6, "name": "Ms. Khusbu Parte", "role": "Member"},
+                {"sn": 7, "name": "Ms. Pushpa Mongarkar", "role": "Member"}
             ],
             "icc": [
-                {"sn": 1, "name": "Ms. Meena Sune", "post": "Incharge", "role": "Presiding Officer – Female Faculty Member"},
+                {"sn": 1, "name": "Ms. Sonali Rathore", "post": "Incharge", "role": "Presiding Officer – Female Faculty Member, AD"},
                 {"sn": 2, "name": "Mr. Vinodkumar Pandey", "post": "Member", "role": "Teaching Faculty"},
-                {"sn": 3, "name": "Mr. Vishnukant Malvi", "post": "Member", "role": "Teaching Faculty"},
-                {"sn": 4, "name": "Mr. Pankaj Waghmare", "post": "Member", "role": "Non-Teaching Employee"},
-                {"sn": 5, "name": "Mr. Gurdas Vilayatkar", "post": "Member", "role": "Non-Teaching Employee"},
+                {"sn": 3, "name": "Mr. Vishnukant Malvi", "post": "Member", "role": "Teaching Faculty, BSH"},
+                {"sn": 4, "name": "Mr. Pankaj Waghmare", "post": "Member", "role": "Non-Teaching Employee (Accountant)"},
+                {"sn": 5, "name": "Mr. Gurudas Vilaytkar", "post": "Member", "role": "Non-Teaching Employee (Accountant)"},
                 {"sn": 6, "name": "Mr. Pranay Solanki", "post": "Member", "role": "Final Year Undergraduate Student"},
                 {"sn": 7, "name": "Miss. Arya Gupta", "post": "Member", "role": "Pre-Final Year Undergraduate Student"},
                 {"sn": 8, "name": "Mr. Nitin Buwade", "post": "Member", "role": "Diploma Student"}
             ],
             "library": [
-                {"sn": 1, "name": "Mr. V. K. Pandey", "post": "Chairman"},
+                {"sn": 1, "name": "Mr. Hemant Badode", "post": "Chairman"},
                 {"sn": 2, "name": "Mr. Prakash Balapure", "post": "Coordinator"},
-                {"sn": 3, "name": "Mr. Rakesh Yadav", "post": "Executive member"},
-                {"sn": 4, "name": "Mr. Alok Nagle", "post": "Executive member"}
+                {"sn": 3, "name": "Mr. Rakesh Yadav", "post": "Co-coordinator"},
+                {"sn": 4, "name": "Mr. Krishna Kumar Chouhan", "post": "Member"},
+                {"sn": 5, "name": "Mr. Mahesh Pal", "post": "Member"}
             ],
             "nss": [
-                {"sn": 1, "name": "Dr. P. J. Shah", "post": "Head"},
-                {"sn": 2, "name": "Mr. Nilesh Mishra", "post": "Coordinator"},
-                {"sn": 3, "name": "Ms. Meena Sune", "post": "NSS SBITM President"},
-                {"sn": 4, "name": "Mr. Kapil Padlak", "post": "Executive member"},
-                {"sn": 5, "name": "Mr. Mahesh Pal", "post": "Executive member"},
-                {"sn": 6, "name": "Mr. Shashank Deshmukh", "post": "Executive member"},
-                {"sn": 7, "name": "Ms. Sonali Rathore", "post": "Executive member"},
-                {"sn": 8, "name": "Ms. Kanchan Narware", "post": "Executive member"}
+                {"sn": 1, "name": "Mr. Nilesh Mishra", "post": "Coordinator"},
+                {"sn": 2, "name": "Mr. Kapil Padlak", "post": "NSS SBITM President"},
+                {"sn": 3, "name": "Mr. Mahesh Pal", "post": "Member"},
+                {"sn": 4, "name": "Mr. Krishna Kumar Chouhan", "post": "Member"},
+                {"sn": 5, "name": "Mrs. Sonali Rathore", "post": "Member"}
             ],
             "exam_degree": [
                 {"sn": 1, "name": "Dr. P. J. Shah", "post": "Senior Superintendent"},
                 {"sn": 2, "name": "Mr. V. K. Malvi", "post": "Examination Superintendent"},
-                {"sn": 3, "name": "Mr. Lalit Arya", "post": "Dy.Examination Superintendent"},
-                {"sn": 4, "name": "Mr. Hemant Badode", "post": "Executive member"},
-                {"sn": 5, "name": "Mr. Satish Chadokar", "post": "Executive member"},
-                {"sn": 6, "name": "Mr. Rajesh Barange", "post": "Executive member"},
-                {"sn": 7, "name": "Mrs. Sonali Rathore", "post": "Executive member"},
-                {"sn": 8, "name": "Mr. Baliram Yadav", "post": "Assistant"},
-                {"sn": 9, "name": "Mr. Om Waghmare", "post": "Assistant"},
-                {"sn": 10, "name": "Mr. Umesh Mohabe", "post": "Peon"}
+                {"sn": 3, "name": "Mr. Satish Chadokar", "post": "Dy. Examination Superintendent"},
+                {"sn": 4, "name": "Mr. Hemant Badode", "post": "Member"},
+                {"sn": 5, "name": "Mr. Kapil Padlak", "post": "Member"},
+                {"sn": 6, "name": "Mrs. Sonali Rathore", "post": "Member"},
+                {"sn": 7, "name": "Mr. Baliram Yadav", "post": "Assistant"},
+                {"sn": 8, "name": "Mr. Om Waghmare", "post": "Assistant"},
+                {"sn": 9, "name": "Mr. Umesh Mohabe", "post": "Peon"}
             ],
             "exam_diploma": [
                 {"sn": 1, "name": "Dr. P. J. Shah", "post": "Examination Superintendent"},
-                {"sn": 2, "name": "Mr. Nitesh Barde", "post": "Dy.Examination Superintendent"},
-                {"sn": 3, "name": "Mr. Mahesh Pal", "post": "Executive member"},
-                {"sn": 4, "name": "Mr. Rakesh Yadav", "post": "Executive member"}
+                {"sn": 2, "name": "Mr. Mahesh Pal", "post": "Dy. Examination Superintendent"},
+                {"sn": 3, "name": "Mr. Nitesh Barde", "post": "Member"},
+                {"sn": 4, "name": "Mr. Rakesh Yadav", "post": "Member"},
+                {"sn": 5, "name": "Mr. Sourabh Rathore", "post": "Member"}
             ],
             "tp_cell": [
                 {"sn": 1, "name": "Mr. Bhavesh Khasdev", "post": "Coordinator"},
-                {"sn": 2, "name": "Mr. Ashish Gawande", "post": "Departmental Coordinator"},
+                {"sn": 2, "name": "Mr. Hemant Dawande", "post": "Co-coordinator"},
                 {"sn": 3, "name": "Mrs. Pramila Gharjale", "post": "Departmental Coordinator"},
-                {"sn": 4, "name": "Mr. Shashank Deshmukh", "post": "Departmental Coordinator"},
-                {"sn": 5, "name": "Mr. Hemant Dawande", "post": "Departmental Coordinator"},
-                {"sn": 6, "name": "Mr. Anirudha Darudkar", "post": "Departmental Coordinator"}
+                {"sn": 4, "name": "Mr. Lalit Arya", "post": "Departmental Coordinator"},
+                {"sn": 5, "name": "Mr. Nilesh Mishra", "post": "Departmental Coordinator"},
+                {"sn": 6, "name": "Mr. Kapil Padlak", "post": "Departmental Coordinator"},
+                {"sn": 7, "name": "Mr. Anirudha Darudkar", "post": "Departmental Coordinator"}
             ],
             "iii_cell": [
                 {"sn": 1, "name": "Mr. Nilesh Mishra", "post": "President"},
-                {"sn": 2, "name": "Mr. Kapil Padlak", "post": "Convernor"},
+                {"sn": 2, "name": "Mr. Kapil Padlak", "post": "Convenor"},
                 {"sn": 3, "name": "Mr. Hemant Kumar Badode", "post": "IPI Coordinator"}
             ],
             "alumni": [
                 {"sn": 1, "name": "Mr. Mahesh Pal", "post": "Coordinator"},
-                {"sn": 2, "name": "Mr. Saurabh Rathore", "post": "Co-coordinator"},
-                {"sn": 3, "name": "Mr. Lalit Arya", "post": "Executive member"},
-                {"sn": 4, "name": "Ms. Meena Sune", "post": "Executive member"},
-                {"sn": 5, "name": "Mr. Om Dhurwey", "post": "Executive member"},
-                {"sn": 6, "name": "Mr. Satish Chadokar", "post": "Executive member"},
-                {"sn": 7, "name": "Mr. Brajesh Pandey", "post": "Executive member"}
+                {"sn": 2, "name": "Mr. Sourabh Rathore", "post": "Co-coordinator"},
+                {"sn": 3, "name": "Mr. Lalit Arya", "post": "Member"},
+                {"sn": 4, "name": "Ms. Tanushree Patel", "post": "Member"},
+                {"sn": 5, "name": "Mr. Om Dhurwey", "post": "Member"},
+                {"sn": 6, "name": "Mr. Satish Chadokar", "post": "Member"},
+                {"sn": 7, "name": "Mr. Brajesh Pandey", "post": "Member"}
             ],
             "sports": [
-                {"sn": 1, "name": "Mr. Sandeep Karole", "post": "Coordinator"},
-                {"sn": 2, "name": "Mr. Anirudha Darudkar", "post": "Co-coordinator"},
-                {"sn": 3, "name": "Mr. Lalit Arya", "post": "Executive member"},
-                {"sn": 4, "name": "Mr. Ankur Rathore", "post": "Executive member"},
-                {"sn": 5, "name": "Mr. Satish Chadokar", "post": "Executive member"},
-                {"sn": 6, "name": "Ms. Meena Sune", "post": "Executive member"},
-                {"sn": 7, "name": "Mrs. Sonali Rathore", "post": "Executive member"}
+                {"sn": 1, "name": "Mr. Sourabh Rathore", "post": "Coordinator"},
+                {"sn": 2, "name": "Mr. Hemant Dawande", "post": "Co-coordinator"},
+                {"sn": 3, "name": "Mr. Sandeep Karole", "post": "Member"},
+                {"sn": 4, "name": "Mr. Hemant Badode", "post": "Member"},
+                {"sn": 5, "name": "Mr. Hansraj Dhadse", "post": "Member"},
+                {"sn": 6, "name": "Mr. Ankit Khasdev", "post": "Member"},
+                {"sn": 7, "name": "Mrs. Deepika Malviya", "post": "Member"},
+                {"sn": 8, "name": "Mr. Brajesh Pandey", "post": "Member"},
+                {"sn": 9, "name": "Mr. Anirudha Darudkar", "post": "Member"},
+                {"sn": 10, "name": "Ms. Pushpa Mongarkar", "post": "Member"}
             ],
             "rd_cell": [
-                {"sn": 1, "name": "Dr. Pankaj Singh sisodiya", "post": "Coordinator"},
-                {"sn": 2, "name": "Mr. Hemant Dawande", "post": "Executive member"},
-                {"sn": 3, "name": "Mr. Hansraj Dhadse", "post": "Executive member"}
+                {"sn": 1, "name": "Dr. Pankaj Singh Sisodiya", "post": "Coordinator"},
+                {"sn": 2, "name": "Mr. Hemant Dawande", "post": "Member"},
+                {"sn": 3, "name": "Mr. Hansraj Dhadse", "post": "Member"}
             ],
             "finance": [
                 {"sn": 1, "name": "Mr. A. J. Thakur", "post": "Chairman"},
                 {"sn": 2, "name": "Mr. Shashank Mane", "post": "Coordinator"},
-                {"sn": 3, "name": "Mr. Nilesh Mishra", "post": "Executive member"},
-                {"sn": 4, "name": "Mr. Pankaj Waghmare", "post": "Executive member"},
-                {"sn": 5, "name": "Mr. Gurudas Vilayatkar", "post": "Executive member"}
+                {"sn": 3, "name": "Mr. Nilesh Mishra", "post": "Member"},
+                {"sn": 4, "name": "Mr. Pankaj Waghmare", "post": "Member"},
+                {"sn": 5, "name": "Mr. Gurudas Vilaytkar", "post": "Member"}
             ],
             "iqac": [
                 {"name": "Dr. Paresh J Shah", "post": "IQAC Chairman", "designation": "Principal, SBITM, Betul"},
