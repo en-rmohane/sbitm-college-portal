@@ -12,7 +12,7 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- CSS -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style_v2.css', v='2.2') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style_v2.css', v='3.5') }}">
     <!-- CSRF Token for AJAX Requests -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <!-- Favicon -->
@@ -65,16 +65,26 @@
         </div>
     </header>
 
-    <!-- Navigation -->
+    <!-- Sticky Side Tab (Admissions Open) like reference design -->
+    <a href="#admissionModal" class="sticky-admission-tab open-admission-modal">
+        <i class="fas fa-graduation-cap"></i> Admissions Open 2026-27
+    </a>
+
+    <!-- Floating WhatsApp Action Button -->
+    <a href="https://wa.me/919479722987?text=Hello%20SBITM%20Team,%20I%20want%20information%20regarding%20admissions" target="_blank" class="floating-whatsapp-btn" title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Desktop & Mobile Main Navigation Bar -->
     <nav class="navbar">
         <div class="container nav-container">
-            <div class="menu-toggle" id="mobile-menu">
-                <span></span>
-                <span></span>
-                <span></span>
+            <div class="brand-mobile-mini">
+                <img loading="lazy" src="{{ url_for('static', filename='images/sbitm_logo.webp') }}" alt="SBITM Logo">
+                <span>SBITM BETUL</span>
             </div>
 
-            <ul class="nav-links">
+            <!-- Desktop Links (Visible on Screens > 992px) -->
+            <ul class="nav-links desktop-nav-links">
                 <li><a href="{{ url_for('index') }}">Home</a></li>
                 <li><a href="{{ url_for('about') }}">About Us</a></li>
                 <li class="dropdown">
@@ -94,7 +104,7 @@
                     <a href="{{ url_for('departments') }}">Departments <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i></a>
                     <ul class="dropdown-menu">
                         <li><a href="{{ url_for('departments') }}">All Departments</a></li>
-                        <li><a href="{{ url_for('library') }}">Library</a></li>
+                        <li><a href="{{ url_for('library') }}">Central Library</a></li>
                     </ul>
                 </li>
                 <li class="dropdown">
@@ -123,7 +133,7 @@
                         <li><a href="{{ url_for('governance') }}">Institutional Governance</a></li>
                         <li><a href="{{ url_for('governance_iqac') }}">IQAC</a></li>
                         <li><a href="{{ url_for('governance_iiit') }}">IIIT Cell</a></li>
-                        <li><a href="{{ url_for('governance_nss') }}">NSS</a></li>
+                        <li><a href="{{ url_for('governance_nss') }}">NSS Unit</a></li>
                         <li><a href="{{ url_for('online_women_redressal') }}" style="color: var(--accent) !important; font-weight: 600;">Online Women Redressal</a></li>
                         <li><a href="{{ url_for('online_grievance') }}" style="color: var(--accent) !important; font-weight: 600;">Online Grievance Redressal</a></li>
                         <li><a href="{{ url_for('feedback') }}" style="color: var(--accent) !important; font-weight: 600;">Feedback Student/Faculty</a></li>
@@ -147,8 +157,133 @@
             <div class="nav-cta">
                 <a href="{{ url_for('contact') }}" class="btn-nav">Contact Us</a>
             </div>
+
+            <!-- Mobile Hamburger Toggle -->
+            <div class="menu-toggle" id="mobile-menu" aria-label="Toggle Navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
         </div>
     </nav>
+
+    <!-- Independent Mobile Side Drawer (Lives at Root Level - 100% Clickable) -->
+    <div class="nav-drawer-backdrop" id="drawerBackdrop"></div>
+    <div class="mobile-side-drawer" id="navDrawer">
+        <!-- Drawer Header -->
+        <div class="drawer-header">
+            <div class="drawer-brand">
+                <img loading="lazy" src="{{ url_for('static', filename='images/sbitm_logo.webp') }}" alt="SBITM Logo">
+                <div>
+                    <h4>SBITM BETUL</h4>
+                    <p>AICTE Approved & RGPV Affiliated</p>
+                </div>
+            </div>
+            <button type="button" class="drawer-close-btn" id="drawerCloseBtn" aria-label="Close Menu">&times;</button>
+        </div>
+
+        <ul class="drawer-nav-list">
+            <li><a href="{{ url_for('index') }}" class="drawer-link">HOME</a></li>
+            <li><a href="{{ url_for('about') }}" class="drawer-link">ABOUT US</a></li>
+            <li class="drawer-dropdown">
+                <div class="drawer-toggle">
+                    <span>ACADEMICS</span>
+                    <i class="fas fa-chevron-right chevron-icon"></i>
+                </div>
+                <ul class="drawer-submenu">
+                    <li><a href="{{ url_for('academics') }}"><i class="fas fa-info-circle"></i> Overview</a></li>
+                    <li><a href="{{ url_for('academic_programs') }}"><i class="fas fa-graduation-cap"></i> Programs</a></li>
+                    <li><a href="{{ url_for('innovative_teaching') }}"><i class="fas fa-lightbulb"></i> Innovative Teaching</a></li>
+                    <li><a href="{{ url_for('academics', sem='odd') }}"><i class="fas fa-calendar-alt"></i> Odd Semester Calendar</a></li>
+                    <li><a href="{{ url_for('academics', sem='even') }}"><i class="fas fa-calendar-check"></i> Even Semester Calendar</a></li>
+                    <li><a href="{{ url_for('examination') }}"><i class="fas fa-file-invoice"></i> Examination</a></li>
+                    <li><a href="{{ url_for('public_timetable') }}"><i class="fas fa-clock"></i> Class Timetable</a></li>
+                    <li><a href="{{ url_for('rules_regulations') }}"><i class="fas fa-file-contract"></i> Rules & Regulations</a></li>
+                </ul>
+            </li>
+            <li class="drawer-dropdown">
+                <div class="drawer-toggle">
+                    <span>DEPARTMENTS</span>
+                    <i class="fas fa-chevron-right chevron-icon"></i>
+                </div>
+                <ul class="drawer-submenu">
+                    <li><a href="{{ url_for('departments') }}"><i class="fas fa-building"></i> All Departments</a></li>
+                    <li><a href="{{ url_for('library') }}"><i class="fas fa-book"></i> Central Library</a></li>
+                </ul>
+            </li>
+            <li class="drawer-dropdown">
+                <div class="drawer-toggle">
+                    <span>FACULTY</span>
+                    <i class="fas fa-chevron-right chevron-icon"></i>
+                </div>
+                <ul class="drawer-submenu">
+                    <li><a href="{{ url_for('faculty') }}"><i class="fas fa-users"></i> All Faculty</a></li>
+                    <li><a href="{{ url_for('faculty', filter='hod') }}"><i class="fas fa-user-tie"></i> HODs</a></li>
+                    <li><a href="{{ url_for('principal_desk') }}"><i class="fas fa-user-graduate"></i> Principal Desk</a></li>
+                    <li><a href="{{ url_for('vice_principal_desk') }}"><i class="fas fa-chalkboard-teacher"></i> Vice-Principal Desk</a></li>
+                </ul>
+            </li>
+            <li class="drawer-dropdown">
+                <div class="drawer-toggle">
+                    <span>PLACEMENTS</span>
+                    <i class="fas fa-chevron-right chevron-icon"></i>
+                </div>
+                <ul class="drawer-submenu">
+                    <li><a href="{{ url_for('placement_overview') }}"><i class="fas fa-briefcase"></i> Introduction</a></li>
+                    <li><a href="{{ url_for('placement') }}"><i class="fas fa-building"></i> Company Visited</a></li>
+                    <li><a href="{{ url_for('placement_edc') }}"><i class="fas fa-rocket"></i> Entrepreneurship (EDC)</a></li>
+                    <li><a href="{{ url_for('placement_alumni') }}"><i class="fas fa-user-friends"></i> Alumni Association</a></li>
+                    <li><a href="{{ url_for('governance_iic') }}"><i class="fas fa-vial"></i> Institution's Innovation (IIC)</a></li>
+                    <li><a href="{{ url_for('placement') }}#gallery"><i class="fas fa-images"></i> Placement Gallery</a></li>
+                </ul>
+            </li>
+            <li class="drawer-dropdown">
+                <div class="drawer-toggle">
+                    <span>GOVERNANCE & COMMITTEES</span>
+                    <i class="fas fa-chevron-right chevron-icon"></i>
+                </div>
+                <ul class="drawer-submenu">
+                    <li><a href="{{ url_for('governance') }}"><i class="fas fa-landmark"></i> Institutional Governance</a></li>
+                    <li><a href="{{ url_for('governance_iqac') }}"><i class="fas fa-award"></i> IQAC Cell</a></li>
+                    <li><a href="{{ url_for('governance_iiit') }}"><i class="fas fa-microchip"></i> IIIT Cell</a></li>
+                    <li><a href="{{ url_for('governance_nss') }}"><i class="fas fa-hands-helping"></i> NSS Unit</a></li>
+                    <li><a href="{{ url_for('online_women_redressal') }}" style="color: var(--accent) !important; font-weight: 600;"><i class="fas fa-female"></i> Online Women Redressal</a></li>
+                    <li><a href="{{ url_for('online_grievance') }}" style="color: var(--accent) !important; font-weight: 600;"><i class="fas fa-bullhorn"></i> Online Grievance Redressal</a></li>
+                    <li><a href="{{ url_for('feedback') }}" style="color: var(--accent) !important; font-weight: 600;"><i class="fas fa-comments"></i> Student/Faculty Feedback</a></li>
+                    <li><a href="{{ url_for('affiliations') }}"><i class="fas fa-certificate"></i> Affiliations & Approvals</a></li>
+                    <li><a href="{{ url_for('mandatory_disclosure') }}" style="color: var(--accent) !important; font-weight: 700;"><i class="fas fa-file-contract"></i> Mandatory Disclosure</a></li>
+                    <li><a href="{{ url_for('public_disclosure') }}"><i class="fas fa-file-alt"></i> Public Disclosure (Old)</a></li>
+                    <li><a href="{{ url_for('committees') }}" style="color: var(--accent) !important; font-weight: 700;"><i class="fas fa-list-check"></i> All Committees List</a></li>
+                </ul>
+            </li>
+            <li class="drawer-dropdown">
+                <div class="drawer-toggle">
+                    <span>ACTIVITIES</span>
+                    <i class="fas fa-chevron-right chevron-icon"></i>
+                </div>
+                <ul class="drawer-submenu">
+                    <li><a href="{{ url_for('activities') }}"><i class="fas fa-running"></i> Campus Activities</a></li>
+                    <li><a href="{{ url_for('news') }}"><i class="fas fa-newspaper"></i> News & Media Cuttings</a></li>
+                </ul>
+            </li>
+            <li><a href="{{ url_for('contact') }}" class="drawer-link">CONTACT US</a></li>
+        </ul>
+
+        <!-- Highlighted Admissions Action in Drawer -->
+        <div class="drawer-admissions-banner">
+            <a href="#admissionModal" class="btn-drawer-admission open-admission-modal">
+                <i class="fas fa-graduation-cap"></i> ADMISSIONS 2026-27
+            </a>
+        </div>
+
+        <!-- Drawer Social Icons -->
+        <div class="drawer-social-icons">
+            <a href="#" class="social-circle fb" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/betulsbitm?igsh=ejh4c2k3YzhnMWw2" target="_blank" class="social-circle ig" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-circle in" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://youtu.be/jKR__PA0Xa4?si=6hoNbVdSDlrh9jqE" target="_blank" class="social-circle yt" title="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+    </div>
 
     <!-- Main Content -->
     <main>
@@ -286,30 +421,81 @@
         setInterval(updateDateTime, 1000);
         updateDateTime();
 
-        // Mobile Menu Toggle
-        const mobileMenu = document.getElementById('mobile-menu');
-        const navLinks = document.querySelector('.nav-links');
+        // Mobile Slide Drawer Toggle & Backdrop
+        var mobileMenu = document.getElementById('mobile-menu');
+        var navDrawer = document.getElementById('navDrawer');
+        var drawerBackdrop = document.getElementById('drawerBackdrop');
+        var drawerCloseBtn = document.getElementById('drawerCloseBtn');
+
+        function openDrawer() {
+            if (navDrawer) navDrawer.classList.add('active');
+            if (drawerBackdrop) drawerBackdrop.classList.add('active');
+            if (mobileMenu) mobileMenu.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDrawer() {
+            if (navDrawer) navDrawer.classList.remove('active');
+            if (drawerBackdrop) drawerBackdrop.classList.remove('active');
+            if (mobileMenu) mobileMenu.classList.remove('active');
+            document.body.style.overflow = '';
+        }
 
         if (mobileMenu) {
-            mobileMenu.addEventListener('click', () => {
-                navLinks.classList.toggle('active');
+            mobileMenu.addEventListener('click', function () {
+                if (navDrawer && navDrawer.classList.contains('active')) {
+                    closeDrawer();
+                } else {
+                    openDrawer();
+                }
             });
         }
 
+        if (drawerCloseBtn) {
+            drawerCloseBtn.addEventListener('click', closeDrawer);
+        }
+
+        if (drawerBackdrop) {
+            drawerBackdrop.addEventListener('click', closeDrawer);
+        }
+
+        // Mobile Drawer Accordion Submenu Toggle
+        var drawerToggles = document.querySelectorAll('.drawer-dropdown .drawer-toggle');
+        drawerToggles.forEach(function (toggleBtn) {
+            toggleBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                var parentItem = toggleBtn.closest('.drawer-dropdown');
+                if (parentItem) {
+                    var isOpen = parentItem.classList.contains('open');
+                    // Close all other open accordions
+                    document.querySelectorAll('.drawer-dropdown.open').forEach(function (openItem) {
+                        if (openItem !== parentItem) {
+                            openItem.classList.remove('open');
+                        }
+                    });
+                    if (!isOpen) {
+                        parentItem.classList.add('open');
+                    } else {
+                        parentItem.classList.remove('open');
+                    }
+                }
+            });
+        });
 
         // Scroll Animation Observer & Fallback
         function initScrollAnimations() {
-            const animatedElements = document.querySelectorAll('.animate-on-scroll');
+            var animatedElements = document.querySelectorAll('.animate-on-scroll');
             if (!animatedElements.length) return;
 
             if ('IntersectionObserver' in window) {
-                const observerOptions = {
+                var observerOptions = {
                     threshold: 0.05,
                     rootMargin: '50px 0px 50px 0px'
                 };
 
-                const observer = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
+                var observer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
                         if (entry.isIntersecting) {
                             entry.target.classList.add('is-visible');
                             observer.unobserve(entry.target);
@@ -317,13 +503,12 @@
                     });
                 }, observerOptions);
 
-                animatedElements.forEach((el) => {
+                animatedElements.forEach(function (el) {
                     observer.observe(el);
-                    // Fallback to ensure element becomes visible quickly
-                    setTimeout(() => { el.classList.add('is-visible'); }, 500);
+                    setTimeout(function () { el.classList.add('is-visible'); }, 500);
                 });
             } else {
-                animatedElements.forEach((el) => { el.classList.add('is-visible'); });
+                animatedElements.forEach(function (el) { el.classList.add('is-visible'); });
             }
         }
 
@@ -333,17 +518,16 @@
             initScrollAnimations();
         }
 
-        // Sequential Modal Logic: Induction Banner -> Admission Enquiry Modal
-        document.addEventListener('DOMContentLoaded', () => {
-            const inductionModal = document.getElementById('inductionModal');
-            const admissionModal = document.getElementById('admissionModal');
-            const closeInductionBtn = document.getElementById('closeInduction');
-            const btnCloseInduction = document.getElementById('btnCloseInduction');
-            const btnEnquireFromInduction = document.getElementById('btnEnquireFromInduction');
-            const closeAdmissionBtn = document.getElementById('closeAdmission');
-            const enquiryForm = document.getElementById('enquiryForm');
-            const enquirySuccess = document.getElementById('enquirySuccess');
-            const submitBtn = document.getElementById('submitEnquiry');
+        // Modal Logic: Freshers Party Poster Popup (Independent) & Admission Modal (Independent)
+        document.addEventListener('DOMContentLoaded', function () {
+            var freshersPosterModal = document.getElementById('freshersPosterModal');
+            var admissionModal = document.getElementById('admissionModal');
+            var closeFreshersPosterBtn = document.getElementById('closeFreshersPoster');
+            var btnDismissPoster = document.getElementById('btnDismissPoster');
+            var closeAdmissionBtn = document.getElementById('closeAdmission');
+            var enquiryForm = document.getElementById('enquiryForm');
+            var enquirySuccess = document.getElementById('enquirySuccess');
+            var submitBtn = document.getElementById('submitEnquiry');
 
             function showModal(modal) {
                 if (modal) {
@@ -359,42 +543,30 @@
                 }
             }
 
-            function transitionInductionToAdmission() {
-                hideModal(inductionModal);
-                setTimeout(() => {
-                    showModal(admissionModal);
-                }, 350);
+            // Auto-open Freshers Party Poster Popup on Homepage load
+            var isHomePage = window.location.pathname === '/' || window.location.pathname === '/index' || window.location.pathname === '';
+            if (isHomePage) {
+                setTimeout(function () {
+                    showModal(freshersPosterModal);
+                }, 800);
             }
 
-            // Show Induction Banner on Homepage
-            const isHomePage = window.location.pathname === '/' || window.location.pathname === '/index' || window.location.pathname === '';
-            const alreadyShown = sessionStorage.getItem('inductionBannerShown');
-
-            if (isHomePage && !alreadyShown) {
-                setTimeout(() => {
-                    showModal(inductionModal);
-                    sessionStorage.setItem('inductionBannerShown', 'true');
-                }, 1200);
+            // Close Freshers Poster purely (no redirect / no admission modal)
+            if (closeFreshersPosterBtn) {
+                closeFreshersPosterBtn.addEventListener('click', function () {
+                    hideModal(freshersPosterModal);
+                });
             }
-
-            // Closing induction banner transitions to admission enquiry
-            if (closeInductionBtn) {
-                closeInductionBtn.addEventListener('click', transitionInductionToAdmission);
-            }
-            if (btnCloseInduction) {
-                btnCloseInduction.addEventListener('click', transitionInductionToAdmission);
-            }
-            if (btnEnquireFromInduction) {
-                btnEnquireFromInduction.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    transitionInductionToAdmission();
+            if (btnDismissPoster) {
+                btnDismissPoster.addEventListener('click', function () {
+                    hideModal(freshersPosterModal);
                 });
             }
 
-            // Outside click on Induction Modal
-            window.addEventListener('click', (e) => {
-                if (e.target === inductionModal) {
-                    transitionInductionToAdmission();
+            // Outside click handling
+            window.addEventListener('click', function (e) {
+                if (e.target === freshersPosterModal) {
+                    hideModal(freshersPosterModal);
                 } else if (e.target === admissionModal) {
                     hideModal(admissionModal);
                 }
@@ -402,14 +574,14 @@
 
             // Close admission modal
             if (closeAdmissionBtn) {
-                closeAdmissionBtn.addEventListener('click', () => {
+                closeAdmissionBtn.addEventListener('click', function () {
                     hideModal(admissionModal);
                 });
             }
 
-            // Global trigger for any button to open Admission Modal
-            document.querySelectorAll('.open-admission-modal, a[href="#admissionModal"]').forEach(el => {
-                el.addEventListener('click', (e) => {
+            // Trigger Admission Modal ONLY on explicit button clicks
+            document.querySelectorAll('.open-admission-modal, a[href="#admissionModal"]').forEach(function (el) {
+                el.addEventListener('click', function (e) {
                     e.preventDefault();
                     showModal(admissionModal);
                 });
@@ -417,43 +589,47 @@
 
             // Handle Admission Form AJAX Submission with instant feedback
             if (enquiryForm) {
-                enquiryForm.addEventListener('submit', async (e) => {
+                enquiryForm.addEventListener('submit', function (e) {
                     e.preventDefault();
                     if (submitBtn) {
                         submitBtn.disabled = true;
                         submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting & Sending Email...';
                     }
 
-                    const formData = new FormData(enquiryForm);
-                    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+                    var formData = new FormData(enquiryForm);
+                    var tokenMeta = document.querySelector('meta[name="csrf-token"]');
+                    var csrfToken = tokenMeta ? tokenMeta.getAttribute('content') : '';
 
-                    try {
-                        const response = await fetch('/submit-enquiry', {
-                            method: 'POST',
-                            headers: {
-                                'X-CSRFToken': csrfToken
-                            },
-                            body: formData
+                    fetch('/submit-enquiry', {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRFToken': csrfToken
+                        },
+                        body: formData
+                    })
+                    .then(function (response) {
+                        return response.json().then(function (result) {
+                            return { ok: response.ok, result: result };
                         });
-
-                        const result = await response.json();
-                        if (response.ok && result.status === 'success') {
+                    })
+                    .then(function (data) {
+                        if (data.ok && data.result.status === 'success') {
                             enquiryForm.style.display = 'none';
                             if (enquirySuccess) {
                                 enquirySuccess.style.display = 'block';
                             }
                         } else {
-                            alert(result.message || 'There was an error submitting your enquiry. Please try again.');
+                            alert(data.result.message || 'There was an error submitting your enquiry. Please try again.');
                             if (submitBtn) {
                                 submitBtn.disabled = false;
                                 submitBtn.innerHTML = 'Submit Admission Enquiry';
                             }
                         }
-                    } catch (err) {
+                    })
+                    .catch(function (err) {
                         console.error('Submission error:', err);
-                        // Fallback: Submit form normally if fetch fails
                         enquiryForm.submit();
-                    }
+                    });
                 });
             }
         });
@@ -469,87 +645,28 @@
         }
     </script>
 
-    <!-- 1. Induction Program 2026 Welcome Banner Modal -->
-    <div class="admission-overlay" id="inductionModal">
-        <div class="admission-modal" style="max-width: 650px; border-radius: 20px; overflow: hidden; border: 2px solid var(--accent); box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.5);">
-            <!-- Banner Header -->
-            <div class="admission-header" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); padding: 28px 32px; border-bottom: 3px solid var(--accent); position: relative; text-align: left;">
-                <span class="close-admission" id="closeInduction" style="top: 15px; right: 20px; font-size: 1.8rem; color: #cbd5e1;" title="Close & Enquire">&times;</span>
-                
-                <div style="display: inline-flex; align-items: center; background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.4); padding: 5px 16px; border-radius: 50px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;">
-                    <i class="fas fa-sparkles" style="margin-right: 8px; color: #f59e0b;"></i> New Student Orientation 2026
+    <!-- 1. Freshers Party 2026 Poster Popup Modal (Purely Independent) -->
+    <div class="admission-overlay" id="freshersPosterModal">
+        <div class="admission-modal" style="max-width: 760px; border-radius: 20px; overflow: hidden; background: #0b1120; border: 2px solid var(--accent); box-shadow: 0 25px 60px -15px rgba(0,0,0,0.85); position: relative;">
+            <!-- Close 'X' Button -->
+            <button type="button" id="closeFreshersPoster" style="position: absolute; top: 12px; right: 15px; z-index: 30; background: rgba(15, 23, 42, 0.9); color: #ffffff; border: 1.5px solid rgba(245, 158, 11, 0.6); width: 40px; height: 40px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; line-height: 1;" title="Close Poster">&times;</button>
+            
+            <!-- Poster Image with SBITM Logo Overlay -->
+            <div style="position: relative; width: 100%; overflow: hidden;">
+                <img loading="lazy" src="{{ url_for('static', filename='images/freshers_party_banner.jpg') }}" alt="Freshers Party 2026 Coming Soon - SBITM Betul" style="width: 100%; height: auto; display: block;">
+                <div style="position: absolute; top: 3.8%; left: 3.5%; width: 7.2%; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; pointer-events: none;">
+                    <img loading="lazy" src="{{ url_for('static', filename='images/sbitm_logo.webp') }}" alt="SBITM Logo" style="width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.9));">
                 </div>
-                
-                <h2 style="color: white; font-size: 1.85rem; font-weight: 700; margin: 0 0 6px; font-family: var(--font-heading); line-height: 1.2;">
-                    Welcome to <span style="color: var(--accent);">SBITM "Deeksharambh"</span>
-                </h2>
-                <p style="color: #cbd5e1; font-size: 0.95rem; margin: 0; opacity: 0.9;">Induction & Orientation Week for Freshers Batch 2026-27</p>
             </div>
 
-            <!-- Banner Body -->
-            <div class="admission-body" style="padding: 26px 30px; background: #ffffff;">
-                <!-- Welcome Message Box -->
-                <div style="background: #f8fafc; padding: 18px 20px; border-radius: 12px; border-left: 4px solid var(--accent); margin-bottom: 20px;">
-                    <h4 style="margin: 0 0 6px; color: var(--primary); font-size: 1.05rem; font-weight: 700;">
-                        🎓 A Warm Welcome to Our New Freshers!
-                    </h4>
-                    <p style="margin: 0; font-size: 0.9rem; color: #475569; line-height: 1.6;">
-                        Shri Balaji Institute of Technology & Management welcomes all newly admitted B.Tech and Polytechnic students to campus life, academics, faculty mentorship, and holistic career growth.
-                    </p>
-                </div>
-
-                <!-- Program Highlights Grid -->
-                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 22px;">
-                    <div style="background: #eff6ff; padding: 12px 15px; border-radius: 10px; border: 1px solid #dbeafe; display: flex; align-items: center; gap: 12px;">
-                        <div style="background: #2563eb; color: white; width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;">
-                            <i class="fas fa-calendar-check"></i>
-                        </div>
-                        <div>
-                            <span style="font-size: 0.72rem; color: #1e40af; text-transform: uppercase; font-weight: 700; display: block;">Dates</span>
-                            <strong style="font-size: 0.88rem; color: #1e293b;">Aug 25 – Sep 01, 2026</strong>
-                        </div>
-                    </div>
-
-                    <div style="background: #fef3c7; padding: 12px 15px; border-radius: 10px; border: 1px solid #fde68a; display: flex; align-items: center; gap: 12px;">
-                        <div style="background: #d97706; color: white; width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;">
-                            <i class="fas fa-map-marker-alt"></i>
-                        </div>
-                        <div>
-                            <span style="font-size: 0.72rem; color: #92400e; text-transform: uppercase; font-weight: 700; display: block;">Venue</span>
-                            <strong style="font-size: 0.88rem; color: #1e293b;">SBITM Auditorium</strong>
-                        </div>
-                    </div>
-
-                    <div style="background: #f0fdf4; padding: 12px 15px; border-radius: 10px; border: 1px solid #bbf7d0; display: flex; align-items: center; gap: 12px;">
-                        <div style="background: #16a34a; color: white; width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;">
-                            <i class="fas fa-chalkboard-teacher"></i>
-                        </div>
-                        <div>
-                            <span style="font-size: 0.72rem; color: #166534; text-transform: uppercase; font-weight: 700; display: block;">Keynote</span>
-                            <strong style="font-size: 0.88rem; color: #1e293b;">Faculty & Industry Experts</strong>
-                        </div>
-                    </div>
-
-                    <div style="background: #faf5ff; padding: 12px 15px; border-radius: 10px; border: 1px solid #e9d5ff; display: flex; align-items: center; gap: 12px;">
-                        <div style="background: #9333ea; color: white; width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;">
-                            <i class="fas fa-icons"></i>
-                        </div>
-                        <div>
-                            <span style="font-size: 0.72rem; color: #6b21a8; text-transform: uppercase; font-weight: 700; display: block;">Activities</span>
-                            <strong style="font-size: 0.88rem; color: #1e293b;">Campus Tour & Culture</strong>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Action Button Bar -->
-                <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-                    <button type="button" id="btnEnquireFromInduction" class="btn" style="background: linear-gradient(135deg, var(--accent), #d97706); color: #0f172a; padding: 12px 24px; border-radius: 10px; font-weight: 700; font-size: 0.92rem; border: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: 1.2;">
-                        <i class="fas fa-paper-plane"></i> Apply / Enquire for Admission
-                    </button>
-                    <button type="button" id="btnCloseInduction" class="btn" style="background: #f1f5f9; color: #475569; border: 1.5px solid #cbd5e1; padding: 12px 24px; border-radius: 10px; font-weight: 700; font-size: 0.92rem; cursor: pointer; flex: 1;">
-                        Continue to Portal &rarr;
-                    </button>
-                </div>
+            <!-- Modal Bottom Control Bar (Purely Close) -->
+            <div style="padding: 12px 20px; background: #0f172a; border-top: 1px solid rgba(245, 158, 11, 0.3); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+                <span style="color: #cbd5e1; font-size: 0.88rem; font-weight: 600;">
+                    <i class="fas fa-sparkles" style="color: #f59e0b; margin-right: 6px;"></i> SBITM Freshers Welcome Bash 2026
+                </span>
+                <button type="button" id="btnDismissPoster" class="btn" style="background: rgba(245, 158, 11, 0.2); color: #f59e0b; border: 1.5px solid rgba(245, 158, 11, 0.5); padding: 8px 22px; border-radius: 8px; font-weight: 700; font-size: 0.9rem; cursor: pointer;">
+                    ✕ Close Poster
+                </button>
             </div>
         </div>
     </div>

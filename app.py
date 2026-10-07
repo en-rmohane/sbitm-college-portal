@@ -171,6 +171,14 @@ def serve_static_files(filename):
     tmp_folder = os.path.join('/tmp', 'static')
     return send_from_directory(tmp_folder, filename)
 
+@app.route('/tmp_images/<path:filename>')
+def serve_tmp_images(filename):
+    from flask import send_from_directory
+    static_images = os.path.join(app.root_path, 'static', 'images')
+    if os.path.exists(os.path.join(static_images, filename)):
+        return send_from_directory(static_images, filename)
+    return send_from_directory(os.path.join('/tmp', 'static', 'images'), filename)
+
 @app.route('/favicon.ico')
 def favicon_ico():
     return app.send_static_file('favicon.ico')

@@ -73,18 +73,7 @@
         "email": "",
         "qualification": "M. Tech "
     },
-    {
-        "id": "637654d1-f0c4-4066-b17c-cbda5db61112",
-        "name": "Kanchan Narware",
-        "department": "Computer Science & Engineering",
-        "role": "Faculty",
-        "designation": "Assistant Professor",
-        "image": "ChatGPT_Image_Jan_20_2026_12_04_13_PM.webp",
-        "bio": "Academic History\r\n\r\nMaster of Technology (M.Tech) in Computer Science and Engineering\r\n\r\nBachelor of Engineering (B.E.) in Information Technology\r\n\r\nTeaching & Academic Experience\r\n\r\nMs. Kanchan Narware holds an M.Tech degree in Computer Science and Engineering and has over three years of teaching experience at the undergraduate level. She has been actively involved in teaching core computer science subjects and mentoring student projects.\r\n\r\nResearch Interests\r\n\r\nComputer Networks, Artificial Intelligence, Machine Learning, Web Application Development, Skill Development\r\n\r\nResearch & Publications\r\n\r\nCongestion Aware Multi-Route Establishment Routing in MANET\r\n\r\nCongestion Control Multiple Route Establishment Routing in MANET\r\n\r\nCongestion Control and Multipath Routing Techniques in MANET: A Survey\r\n\r\nImplementation of Hand Gesture Controlled Game using Machine Learning\r\n\r\nProjects & Technical Work\r\n\r\nA Modern Student Management Platform\r\n\r\nWeb-Based Online Chat Application\r\n\r\nHospital Management System\r\n\r\nDesktop Voice Assistant\r\n\r\nFreelance Web Applications\r\n\r\nProject Handling for Web-Based Applications (Freelance)\r\n\r\nInternship & Industrial Exposure\r\n\r\nSidhi Infotech Pvt. Ltd.\r\nInternship in Information Technology, assisting in technology implementation and IT solutions to support organizational operational and technological growth.\r\n\r\nCertifications & FDPs\r\n\r\nFDP in AWS Cloud Fundamentals and Services\r\n\r\nFDP in AI-Based Research Applications & Advancements in Security\r\n\r\nEntrepreneurship Development Program for Skill Enhancement\r\n\r\nAchievements & Professional Development\r\n\r\nActively participated in Faculty Development Programs, Academic Workshops, and Entrepreneurship Awareness Programs. Holds professional certifications in Python, Web Development, and Data Science, and has received academic excellence recognition for teaching and research contributions.",
-        "experience": "2.8+",
-        "email": "",
-        "qualification": "M. tech"
-    },
+
     {
         "id": "f8a1e0fc-c980-46bb-9580-c1085210ea66",
         "name": "Khushabu Parte",

@@ -1,18 +1,22 @@
 [
     {
-        "id": "induction_2026",
-        "text": "<strong>New Student Induction 2026 is underway!</strong> Welcoming our new students and introducing them to campus life, academics, faculty, and opportunities."
+        "id": "freshers_party_2026",
+        "text": "<strong>🎉 Freshers Party 2026 (Coming Soon):</strong> Get ready for the biggest welcome bash of the year! Stay tuned for full schedule & details."
+    },
+    {
+        "id": "midterm_exam_sep_2026",
+        "text": "<strong>Mid-Term Examination Notice:</strong> Mid-Term Exams for 2nd, 3rd & 4th Year students are commencing from 08th September 2026. Check departmental notice boards for the detailed schedule."
     },
     {
         "id": "1",
-        "text": "<strong>Admission Open 2026-27:</strong> B.Tech Applications are live. Apply before Aug 15th."
+        "text": "<strong>Admission Open 2026-27:</strong> B.Tech & Polytechnic Applications are live. Register online or contact admission cell."
     },
     {
         "id": "3",
-        "text": "<strong>Placement Update:</strong> Campus Drive by TCS scheduled for Sep 25th. Register at TPO cell."
+        "text": "<strong>Placement Update:</strong> Upcoming campus recruitment drives scheduled. Register at the TPO cell."
     },
     {
         "id": "4",
-        "text": "<strong>Event:</strong> Annual TechFest \"Techno-SBITM\" registration closes soon!"
+        "text": "<strong>Event:</strong> Annual TechFest & Skill Enhancement Workshops registrations open."
     }
 ]

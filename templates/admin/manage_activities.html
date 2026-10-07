@@ -81,7 +81,7 @@
                         <div style="display: flex; align-items: center; gap: 16px;">
                             <div class="activity-thumb">
                                 {% if item.image %}
-                                <img loading="lazy" src="{{ url_for('serve_tmp_images', filename='activities/' + item.image) }}" alt="img">
+                                <img loading="lazy" src="{{ url_for('static', filename='images/activities/' + item.image) }}" alt="img">
                                 {% else %}
                                 <div class="initials">{{ item.title[:2]|upper }}</div>
                                 {% endif %}
