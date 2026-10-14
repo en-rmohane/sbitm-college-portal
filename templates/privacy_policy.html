@@ -1,0 +1,405 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<!-- Page Hero Banner -->
+<div class="page-banner" style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.9) 100%), url('{{ url_for('static', filename='images/college_building.webp') }}'); background-size: cover; background-position: center; padding: 60px 0; color: white;">
+    <div class="container">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 0.9rem; color: #cbd5e1;">
+            <a href="{{ url_for('index') }}" style="color: #94a3b8; text-decoration: none;"><i class="fas fa-home"></i> Home</a>
+            <span>/</span>
+            <a href="{{ url_for('about') }}" style="color: #94a3b8; text-decoration: none;">About Us</a>
+            <span>/</span>
+            <span style="color: var(--accent);">Privacy Policy</span>
+        </div>
+        <h1 style="font-size: 2.5rem; font-weight: 700; margin: 0; color: #ffffff;">Institutional Privacy Policy</h1>
+        <p style="margin: 10px 0 0 0; color: #94a3b8; font-size: 1.05rem;">Data protection standards, student information handling, and digital privacy policies</p>
+    </div>
+</div>
+
+<div class="container section-padding">
+    <div style="max-width: 900px; margin: 0 auto;">
+        
+        <!-- Institutional Header with College Logo -->
+        <div class="policy-header-card animate-on-scroll fade-up">
+            <div class="policy-logo-box">
+                <img loading="lazy" src="{{ url_for('static', filename='images/sbitm_logo.webp') }}" alt="SBITM College Logo">
+            </div>
+            <div class="policy-header-info">
+                <span class="policy-badge"><i class="fas fa-user-shield"></i> Data Protection & Privacy</span>
+                <h4 class="policy-inst-society">Gaurav Shikhar Shiksha Evam Samaj Kalyan Seva Samiti</h4>
+                <h2 class="policy-inst-name">Shri Balaji Institute of Technology & Management (SBITM)</h2>
+                <p class="policy-inst-meta">Approved by AICTE, New Delhi & Affiliated to RGPV, Bhopal | Betul (M.P.)</p>
+            </div>
+        </div>
+
+        <!-- Policy Overview Box -->
+        <div class="policy-intro-box animate-on-scroll fade-up">
+            <i class="fas fa-shield-halved policy-intro-icon"></i>
+            <div>
+                <p style="margin: 0; font-weight: 500;">
+                    We are committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website.
+                </p>
+            </div>
+        </div>
+
+        <!-- Clauses List -->
+        <div class="policy-clauses-list animate-on-scroll fade-up">
+            <!-- Clause 1 -->
+            <div class="policy-clause-card">
+                <div class="clause-header">
+                    <span class="clause-num">1</span>
+                    <h3>Information We Collect</h3>
+                </div>
+                <p class="clause-body">
+                    We collect personal details such as name, email, and phone number when you register or make payments.
+                </p>
+            </div>
+
+            <!-- Clause 2 -->
+            <div class="policy-clause-card">
+                <div class="clause-header">
+                    <span class="clause-num">2</span>
+                    <h3>How We Use Your Information</h3>
+                </div>
+                <p class="clause-body">
+                    Your data is used to process payments, improve our services, and communicate important updates.
+                </p>
+            </div>
+
+            <!-- Clause 3 -->
+            <div class="policy-clause-card">
+                <div class="clause-header">
+                    <span class="clause-num">3</span>
+                    <h3>Security</h3>
+                </div>
+                <p class="clause-body">
+                    We implement strict security measures to protect your data from unauthorized access.
+                </p>
+            </div>
+
+            <!-- Clause 4 -->
+            <div class="policy-clause-card">
+                <div class="clause-header">
+                    <span class="clause-num">4</span>
+                    <h3>Cookies</h3>
+                </div>
+                <p class="clause-body">
+                    We use cookies to enhance user experience and analyze website traffic.
+                </p>
+            </div>
+
+            <!-- Clause 5 -->
+            <div class="policy-clause-card">
+                <div class="clause-header">
+                    <span class="clause-num">5</span>
+                    <h3>Third-Party Sharing</h3>
+                </div>
+                <p class="clause-body">
+                    We do not sell, trade, or rent your personal information to others. However, we may share it with trusted third-party service providers as necessary.
+                </p>
+            </div>
+
+            <!-- Clause 6 -->
+            <div class="policy-clause-card">
+                <div class="clause-header">
+                    <span class="clause-num">6</span>
+                    <h3>Changes to This Policy</h3>
+                </div>
+                <p class="clause-body">
+                    We reserve the right to update this Privacy Policy at any time. Changes will be posted on this page.
+                </p>
+            </div>
+
+            <!-- Clause 7 -->
+            <div class="policy-clause-card">
+                <div class="clause-header">
+                    <span class="clause-num">7</span>
+                    <h3>Contact Us</h3>
+                </div>
+                <p class="clause-body">
+                    If you have any questions about this Privacy Policy, you can contact us at <a href="mailto:sbitm0545@gmail.com" class="policy-link">sbitm0545@gmail.com</a>.
+                </p>
+            </div>
+        </div>
+
+        <!-- Contact Support Card -->
+        <div class="policy-contact-card animate-on-scroll fade-up">
+            <div class="policy-contact-header">
+                <i class="fas fa-lock fa-2x" style="color: var(--accent);"></i>
+                <div>
+                    <h4>Privacy & Institutional Governance</h4>
+                    <p style="margin: 0; color: #94a3b8; font-size: 0.95rem;">Shri Balaji Institute of Technology & Management, Betul</p>
+                </div>
+            </div>
+            <div class="policy-contact-details">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <span class="label">Official Email</span>
+                        <a href="mailto:sbitm0545@gmail.com">sbitm0545@gmail.com</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <div>
+                        <span class="label">Helpline Number</span>
+                        <a href="tel:+919479722987">+91 94797-22987</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-university"></i>
+                    <div>
+                        <span class="label">Registered Society</span>
+                        <span>Gaurav Shikhar Shiksha Evam Samaj Kalyan Seva Samiti</span>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-top: 25px; display: flex; gap: 15px; flex-wrap: wrap;">
+                <a href="mailto:sbitm0545@gmail.com?subject=Privacy%20Policy%20Inquiry%20-%20SBITM" class="btn btn-primary">
+                    <i class="fas fa-paper-plane mr-1"></i> Contact Privacy Desk
+                </a>
+                <a href="{{ url_for('about', tab='privacy') }}" class="btn btn-outline" style="border-color: rgba(255,255,255,0.2); color: white;">
+                    <i class="fas fa-external-link-alt mr-1"></i> View in About Us
+                </a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    .policy-header-card {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 22px 25px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    }
+    
+    .policy-logo-box {
+        width: 75px;
+        height: 75px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f8fafc;
+        border-radius: 10px;
+        border: 1px solid #e2e8f0;
+        padding: 6px;
+    }
+    
+    .policy-logo-box img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+    
+    .policy-header-info {
+        flex-grow: 1;
+    }
+    
+    .policy-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(255, 87, 34, 0.1);
+        color: #ff5722;
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 20px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 6px;
+    }
+    
+    .policy-inst-society {
+        margin: 0 0 4px 0;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .policy-inst-name {
+        margin: 0 0 4px 0;
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: #0f172a;
+        line-height: 1.3;
+    }
+    
+    .policy-inst-meta {
+        margin: 0;
+        font-size: 0.85rem;
+        color: #64748b;
+    }
+    
+    .policy-intro-box {
+        display: flex;
+        gap: 15px;
+        align-items: flex-start;
+        background: #fff7ed;
+        border-left: 4px solid #ff5722;
+        padding: 18px 22px;
+        border-radius: 6px;
+        margin-bottom: 30px;
+        color: #9a3412;
+        font-size: 1.05rem;
+        line-height: 1.6;
+    }
+    
+    .policy-intro-icon {
+        font-size: 1.4rem;
+        color: #ff5722;
+        margin-top: 2px;
+        flex-shrink: 0;
+    }
+    
+    .policy-clauses-list {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        margin-bottom: 35px;
+    }
+    
+    .policy-clause-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 22px 24px;
+        border-left: 4px solid #ff5722;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    
+    .policy-clause-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+    }
+    
+    .clause-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 10px;
+    }
+    
+    .clause-num {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #ff6b35 0%, #ff5722 100%);
+        color: white;
+        font-weight: 700;
+        font-size: 0.9rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+    
+    .clause-header h3 {
+        margin: 0;
+        font-size: 1.15rem;
+        font-weight: 600;
+        color: #0f172a;
+    }
+    
+    .clause-body {
+        margin: 0;
+        font-size: 1rem;
+        line-height: 1.7;
+        color: #334155;
+    }
+    
+    .policy-link {
+        color: #ff5722;
+        font-weight: 600;
+        text-decoration: none;
+    }
+    
+    .policy-link:hover {
+        text-decoration: underline;
+    }
+    
+    .policy-contact-card {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        border-radius: 12px;
+        padding: 30px;
+        color: #ffffff;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.15);
+    }
+    
+    .policy-contact-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 22px;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        padding-bottom: 18px;
+    }
+    
+    .policy-contact-header h4 {
+        margin: 0 0 4px 0;
+        font-size: 1.25rem;
+        color: #ffffff;
+    }
+    
+    .policy-contact-details {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+    }
+    
+    .contact-item {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+    }
+    
+    .contact-item i {
+        color: #ff5722;
+        font-size: 1.1rem;
+        margin-top: 4px;
+        flex-shrink: 0;
+    }
+    
+    .contact-item .label {
+        display: block;
+        font-size: 0.78rem;
+        color: #94a3b8;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 3px;
+    }
+    
+    .contact-item a, .contact-item span {
+        color: #f8fafc;
+        font-size: 0.95rem;
+        font-weight: 500;
+        text-decoration: none;
+    }
+    
+    .contact-item a:hover {
+        color: #ff5722;
+    }
+
+    @media (max-width: 768px) {
+        .policy-header-card {
+            flex-direction: column;
+            text-align: center;
+            gap: 15px;
+        }
+        .policy-contact-details {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}

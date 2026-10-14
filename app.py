@@ -879,7 +879,16 @@ def edit_story(id):
 @app.route('/about')
 def about():
     leadership_data = utils.load_json('leadership.json')
-    return render_template('about.html', leadership=leadership_data)
+    initial_tab = request.args.get('tab', 'overview')
+    return render_template('about.html', leadership=leadership_data, initial_tab=initial_tab)
+
+@app.route('/refund-policy')
+def refund_policy():
+    return render_template('refund_policy.html')
+
+@app.route('/privacy-policy')
+def privacy_policy():
+    return render_template('privacy_policy.html')
 
 # --- Leadership Management ---
 @app.route('/admin/leadership', methods=['GET', 'POST'])
