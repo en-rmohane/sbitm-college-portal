@@ -25,6 +25,7 @@
             <div class="form-group">
                 <label class="premium-label">Institutional Role</label>
                 <select name="role" class="premium-input" required>
+                    <option value="Chairperson" {% if leader.role == 'Chairperson' %}selected{% endif %}>Chairperson</option>
                     <option value="Director" {% if leader.role == 'Director' %}selected{% endif %}>Director</option>
                     <option value="Principal" {% if leader.role == 'Principal' %}selected{% endif %}>Principal</option>
                     <option value="Vice Principal" {% if leader.role == 'Vice Principal' %}selected{% endif %}>Vice Principal</option>

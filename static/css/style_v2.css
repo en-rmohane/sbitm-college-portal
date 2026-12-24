@@ -2011,3 +2011,185 @@ img[src*="IMG_20260409_130428769"] {
 .marquee-student-card p {
     font-size: 0.9rem !important;
 }
+
+/* ==========================================================================
+   HOME PAGE COURSES & BRANCHES (B.Tech & Polytechnic)
+   ========================================================================== */
+.course-group {
+    background: var(--bg-light);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    margin-bottom: 36px;
+}
+
+.course-group-poly {
+    margin-bottom: 0;
+    border-top: 4px solid #f59e0b;
+}
+
+.course-group:not(.course-group-poly) {
+    border-top: 4px solid var(--primary);
+}
+
+.course-group-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.course-group-title h3 {
+    margin: 8px 0 0;
+    font-size: 1.55rem;
+    color: var(--primary);
+}
+
+.course-tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
+.course-tag-btech {
+    background: rgba(0, 51, 102, 0.1);
+    color: var(--primary);
+}
+
+.course-tag-poly {
+    background: rgba(245, 158, 11, 0.15);
+    color: #b45309;
+}
+
+.course-count-pill {
+    display: inline-flex;
+    align-items: center;
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 999px;
+}
+
+.course-count-pill-poly {
+    background: #d97706;
+}
+
+.course-branches-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+}
+
+.branch-card {
+    flex: 0 1 calc(33.333% - 16px);
+    min-width: 260px;
+    padding: 26px;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--primary);
+}
+
+.branch-card-poly {
+    border-top-color: #f59e0b;
+}
+
+.branch-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.branch-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background: rgba(0, 51, 102, 0.08);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+}
+
+.branch-icon-poly {
+    background: rgba(245, 158, 11, 0.14);
+    color: #d97706;
+}
+
+.branch-meta-pill {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--bg-off-white);
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+}
+
+.branch-meta-pill-poly {
+    color: #b45309;
+    background: #fffbeb;
+    border-color: #fde68a;
+}
+
+.branch-card h3 {
+    font-size: 1.18rem;
+    margin-bottom: 10px;
+    color: var(--primary);
+}
+
+.branch-card p {
+    font-size: 0.94rem;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+    flex-grow: 1;
+}
+
+.branch-explore-link {
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.92rem;
+    display: inline-block;
+    margin-top: auto;
+}
+
+.branch-explore-link:hover {
+    color: var(--accent-dark);
+    transform: translateX(3px);
+}
+
+@media (max-width: 992px) {
+    .branch-card {
+        flex: 0 1 calc(50% - 12px);
+    }
+}
+
+@media (max-width: 640px) {
+    .course-group {
+        padding: 20px 16px;
+    }
+
+    .branch-card {
+        flex: 1 1 100%;
+    }
+}
+
+.director-img-container,
+.chairperson-img-container {
+    max-width: 420px;
+    margin: 0 auto;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}

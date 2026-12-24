@@ -95,21 +95,20 @@
         <div class="grid-2" style="align-items: center;">
             <div class="animate-on-scroll">
                 <div style="position: relative; text-align: center;">
-                    <!-- Placeholder for Director Image -->
-                    <div class="director-img-container">
-                        <img loading="lazy" src="{{ url_for('static', filename='images/leadership/director_vimla_parihar.webp') }}" 
-                             alt="Mrs. Vimla Parihar - Director" 
+                    <div class="director-img-container chairperson-img-container">
+                        <img loading="lazy" src="{{ url_for('static', filename='images/leadership/chairperson_vimla_parihar.webp') }}" 
+                             alt="Mrs. Vimla Parihar - Chairperson" 
                              style="width: 100%; height: 100%; object-fit: cover;">
                     </div>
                     <div
                         style="background: white; padding: 15px; border-radius: 4px; box-shadow: var(--shadow-md); display: inline-block; position: relative; margin-top: -30px; width: 80%;">
                         <h4 style="margin: 0; color: var(--primary);">Mrs. Vimla Parihar</h4>
-                        <span style="font-size: 0.9rem; color: var(--text-muted);">Director</span>
+                        <span style="font-size: 0.9rem; color: var(--text-muted);">Chairperson</span>
                     </div>
                 </div>
             </div>
             <div class="animate-on-scroll">
-                <h2 style="color: var(--primary); font-size: 2rem; margin-bottom: 20px;">From the Director's Desk</h2>
+                <h2 style="color: var(--primary); font-size: 2rem; margin-bottom: 20px;">From the Chairperson's Desk</h2>
                 <i class="fas fa-quote-left text-accent"
                     style="font-size: 2rem; margin-bottom: 20px; display: block;"></i>
                 <p style="font-size: 1.1rem; line-height: 1.8; font-style: italic; color: #555; margin-bottom: 20px;">
@@ -120,74 +119,171 @@
                 <p style="font-weight: 600; color: var(--primary);">— Building the Nation through Education</p>
             </div>
         </div>
+
+        <!-- Principal's Desk -->
+        <div class="grid-2" style="align-items: center; margin-top: 64px; padding-top: 64px; border-top: 1px solid var(--border);">
+            <div class="animate-on-scroll">
+                <div style="position: relative; text-align: center;">
+                    <div class="chairperson-img-container">
+                        <img loading="lazy" src="{{ url_for('static', filename='images/faculty/dr_paresh_j_shah.webp') }}"
+                             alt="Dr. Paresh J. Shah - Principal"
+                             style="width: 100%; height: 100%; object-fit: cover; object-position: top center;">
+                    </div>
+                    <div
+                        style="background: white; padding: 15px; border-radius: 4px; box-shadow: var(--shadow-md); display: inline-block; position: relative; margin-top: -30px; width: 80%;">
+                        <h4 style="margin: 0; color: var(--primary);">Dr. Paresh J. Shah</h4>
+                        <span style="font-size: 0.9rem; color: var(--text-muted);">Principal</span>
+                    </div>
+                </div>
+            </div>
+            <div class="animate-on-scroll">
+                <h2 style="color: var(--primary); font-size: 2rem; margin-bottom: 20px;">From the Principal's Desk</h2>
+                <i class="fas fa-quote-left text-accent"
+                    style="font-size: 2rem; margin-bottom: 20px; display: block;"></i>
+                <p style="font-size: 1.1rem; line-height: 1.8; font-style: italic; color: #555; margin-bottom: 20px;">
+                    "Our institution stands on the pillars of integrity, innovation, and industry relevance. We are
+                    committed to providing an environment where students don't just learn engineering, but evolve as
+                    leaders who can tackle global challenges."
+                </p>
+                <p style="font-weight: 600; color: var(--primary); margin-bottom: 20px;">— Empowering minds, Shaping futures</p>
+                <a href="{{ url_for('principal_desk') }}" class="btn btn-outline btn-sm">Read Full Message &rarr;</a>
+            </div>
+        </div>
     </div>
 </section>
 
-<!-- Academics / Departments -->
+<!-- Academics / Courses & Branches -->
 <section class="section-padding">
     <div class="container animate-on-scroll">
         <div class="section-title">
-            <h2>Academic Departments</h2>
-            <p>Offering cutting-edge undergraduate and postgraduate programs</p>
+            <h2>Academic Courses &amp; Branches</h2>
+            <p>Offering AICTE approved B.Tech (4 Years) and Polytechnic Diploma (3 Years) programs affiliated to RGPV, Bhopal</p>
         </div>
 
-        <div class="grid-3">
-            <div class="clean-card">
-                <i class="fas fa-laptop-code icon"></i>
-                <h3>Computer Science</h3>
-                <p>Focusing on Algorithms, AI, Web Development, and Software Engineering.</p>
-                <a href="{{ url_for('departments') }}"
-                    style="color: var(--primary); font-weight: 600; margin-top: 15px; display: block;">Explore Course
-                    &rarr;</a>
+        <!-- Course 1: B.Tech (5 Branches) -->
+        <div class="course-group">
+            <div class="course-group-header">
+                <div class="course-group-title">
+                    <span class="course-tag course-tag-btech">Course 1 &bull; 4 Years Degree</span>
+                    <h3>B.Tech (Bachelor of Technology)</h3>
+                </div>
+                <span class="course-count-pill">5 Branches</span>
             </div>
-            <div class="clean-card">
-                <i class="fas fa-brain icon"></i>
-                <h3>AI & Data Science</h3>
-                <p>Advanced curriculum covering Machine Learning, Big Data, and Neural Networks.</p>
-                <a href="{{ url_for('departments') }}"
-                    style="color: var(--primary); font-weight: 600; margin-top: 15px; display: block;">Explore Course
-                    &rarr;</a>
+
+            <div class="course-branches-grid">
+                <div class="clean-card branch-card">
+                    <div class="branch-card-top">
+                        <div class="branch-icon"><i class="fas fa-laptop-code"></i></div>
+                        <span class="branch-meta-pill">90 Seats</span>
+                    </div>
+                    <h3>Computer Science &amp; Engineering</h3>
+                    <p>Focusing on Algorithms, AI, Web Development, and Software Engineering.</p>
+                    <a href="{{ url_for('department_detail', dept_id='cse') }}" class="branch-explore-link">
+                        Explore Branch &rarr;
+                    </a>
+                </div>
+
+                <div class="clean-card branch-card">
+                    <div class="branch-card-top">
+                        <div class="branch-icon"><i class="fas fa-brain"></i></div>
+                        <span class="branch-meta-pill">60 Seats</span>
+                    </div>
+                    <h3>AI &amp; Data Science</h3>
+                    <p>Advanced curriculum covering Machine Learning, Big Data, and Neural Networks.</p>
+                    <a href="{{ url_for('department_detail', dept_id='aids') }}" class="branch-explore-link">
+                        Explore Branch &rarr;
+                    </a>
+                </div>
+
+                <div class="clean-card branch-card">
+                    <div class="branch-card-top">
+                        <div class="branch-icon"><i class="fas fa-building"></i></div>
+                        <span class="branch-meta-pill">30 Seats</span>
+                    </div>
+                    <h3>Civil Engineering</h3>
+                    <p>Structural engineering, sustainable infrastructure, and smart city planning.</p>
+                    <a href="{{ url_for('department_detail', dept_id='civil') }}" class="branch-explore-link">
+                        Explore Branch &rarr;
+                    </a>
+                </div>
+
+                <div class="clean-card branch-card">
+                    <div class="branch-card-top">
+                        <div class="branch-icon"><i class="fas fa-cogs"></i></div>
+                        <span class="branch-meta-pill">30 Seats</span>
+                    </div>
+                    <h3>Mechanical Engineering</h3>
+                    <p>Robotics, Thermodynamics, and Manufacturing technology.</p>
+                    <a href="{{ url_for('department_detail', dept_id='mech') }}" class="branch-explore-link">
+                        Explore Branch &rarr;
+                    </a>
+                </div>
+
+                <div class="clean-card branch-card">
+                    <div class="branch-card-top">
+                        <div class="branch-icon"><i class="fas fa-bolt"></i></div>
+                        <span class="branch-meta-pill">60 Seats</span>
+                    </div>
+                    <h3>Electrical &amp; Electronics Engineering</h3>
+                    <p>Power systems, renewable energy, control systems, and circuit design.</p>
+                    <a href="{{ url_for('department_detail', dept_id='ee') }}" class="branch-explore-link">
+                        Explore Branch &rarr;
+                    </a>
+                </div>
             </div>
-            <div class="clean-card">
-                <i class="fas fa-building icon"></i>
-                <h3>Civil Engineering</h3>
-                <p>Structural engineering, sustainable infrastructure, and smart city planning.</p>
-                <a href="{{ url_for('departments') }}"
-                    style="color: var(--primary); font-weight: 600; margin-top: 15px; display: block;">Explore Course
-                    &rarr;</a>
+        </div>
+
+        <!-- Course 2: Polytechnic (3 Branches) -->
+        <div class="course-group course-group-poly">
+            <div class="course-group-header">
+                <div class="course-group-title">
+                    <span class="course-tag course-tag-poly">Course 2 &bull; 3 Years Diploma</span>
+                    <h3>Polytechnic (Diploma Engineering)</h3>
+                </div>
+                <span class="course-count-pill course-count-pill-poly">3 Branches</span>
             </div>
-            <div class="clean-card">
-                <i class="fas fa-cogs icon"></i>
-                <h3>Mechanical Engg</h3>
-                <p>Robotics, Thermodynamics, and Manufacturing technology.</p>
-                <a href="{{ url_for('departments') }}"
-                    style="color: var(--primary); font-weight: 600; margin-top: 15px; display: block;">Explore Course
-                    &rarr;</a>
+
+            <div class="course-branches-grid">
+                <div class="clean-card branch-card branch-card-poly">
+                    <div class="branch-card-top">
+                        <div class="branch-icon branch-icon-poly"><i class="fas fa-drafting-compass"></i></div>
+                        <span class="branch-meta-pill branch-meta-pill-poly">Diploma</span>
+                    </div>
+                    <h3>Civil Engineering</h3>
+                    <p>Practical training in surveying, construction materials, site supervision, and infrastructure.</p>
+                    <a href="{{ url_for('department_detail', dept_id='poly') }}" class="branch-explore-link">
+                        Explore Branch &rarr;
+                    </a>
+                </div>
+
+                <div class="clean-card branch-card branch-card-poly">
+                    <div class="branch-card-top">
+                        <div class="branch-icon branch-icon-poly"><i class="fas fa-plug"></i></div>
+                        <span class="branch-meta-pill branch-meta-pill-poly">Diploma</span>
+                    </div>
+                    <h3>Electrical Engineering</h3>
+                    <p>Hands-on skills in electrical circuits, machines, power distribution, and maintenance.</p>
+                    <a href="{{ url_for('department_detail', dept_id='poly') }}" class="branch-explore-link">
+                        Explore Branch &rarr;
+                    </a>
+                </div>
+
+                <div class="clean-card branch-card branch-card-poly">
+                    <div class="branch-card-top">
+                        <div class="branch-icon branch-icon-poly"><i class="fas fa-tools"></i></div>
+                        <span class="branch-meta-pill branch-meta-pill-poly">Diploma</span>
+                    </div>
+                    <h3>Mechanical Engineering</h3>
+                    <p>Workshop practices, manufacturing processes, thermal systems, and industrial training.</p>
+                    <a href="{{ url_for('department_detail', dept_id='poly') }}" class="branch-explore-link">
+                        Explore Branch &rarr;
+                    </a>
+                </div>
             </div>
-            <div class="clean-card">
-                <i class="fas fa-bolt icon"></i>
-                <h3>Electrical Engg</h3>
-                <p>Power systems, renewable energy, and circuit design.</p>
-                <a href="{{ url_for('departments') }}"
-                    style="color: var(--primary); font-weight: 600; margin-top: 15px; display: block;">Explore Course
-                    &rarr;</a>
-            </div>
-            <div class="clean-card">
-                <i class="fas fa-graduation-cap icon" style="color: #f59e0b;"></i>
-                <h3>Polytechnic</h3>
-                <p>Practical skill-based training in various engineering streams.</p>
-                <a href="{{ url_for('departments') }}"
-                    style="color: var(--primary); font-weight: 600; margin-top: 15px; display: block;">Explore Course
-                    &rarr;</a>
-            </div>
-            <div class="clean-card">
-                <i class="fas fa-microscope icon" style="color: #64748b;"></i>
-                <h3>Basic Sciences</h3>
-                <p>Developing foundational logic and scientific understanding for engineers.</p>
-                <a href="{{ url_for('departments') }}"
-                    style="color: var(--primary); font-weight: 600; margin-top: 15px; display: block;">Explore Course
-                    &rarr;</a>
-            </div>
+        </div>
+
+        <div class="text-center" style="margin-top: 40px;">
+            <a href="{{ url_for('departments') }}" class="btn btn-outline">Explore All Departments &amp; Labs</a>
         </div>
     </div>
 </section>

@@ -118,8 +118,8 @@
                             {% if leader.image %}
                                 {% if leader.image.startswith('http') %}
                                 <img loading="lazy" src="{{ leader.image }}" alt="{{ leader.name }}">
-                                {% elif 'director' in leader.image.lower() %}
-                                <img loading="lazy" src="{{ url_for('static', filename='images/' + leader.image) }}" alt="{{ leader.name }}">
+                                {% elif 'chairperson' in leader.image.lower() or 'director' in leader.image.lower() %}
+                                <img loading="lazy" src="{{ url_for('static', filename='images/leadership/' + leader.image) }}" alt="{{ leader.name }}">
                                 {% else %}
                                 <img loading="lazy" src="{{ url_for('static', filename='images/faculty/' + leader.image) }}" alt="{{ leader.name }}">
                                 {% endif %}
