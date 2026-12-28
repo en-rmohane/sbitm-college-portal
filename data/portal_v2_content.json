@@ -9,7 +9,11 @@
                 {"name": "B.Tech in Civil Engineering", "seats": 30, "duration": "4 Years"},
                 {"name": "B.Tech in Mechanical Engineering", "seats": 30, "duration": "4 Years"},
                 {"name": "B.Tech in Electrical & Electronics Engineering", "seats": 60, "duration": "4 Years"},
-                {"name": "Diploma (Polytechnic)", "seats": 60, "duration": "3 Years"}
+                {"name": "Polytechnic (Diploma) - Mechanical Engineering", "seats": 60, "duration": "3 Years (Regular)"},
+                {"name": "Polytechnic (Diploma) - Electrical Engineering", "seats": 60, "duration": "3 Years (Regular)"},
+                {"name": "Polytechnic (Diploma) - Civil Engineering", "seats": 30, "duration": "3 Years (Regular)"},
+                {"name": "Polytechnic (Working Professional) - Mechanical Engineering", "seats": 30, "duration": "3 Years"},
+                {"name": "Polytechnic (Working Professional) - Civil Engineering", "seats": 15, "duration": "3 Years"}
             ]
         },
         "teaching_methodologies": {

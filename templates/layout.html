@@ -12,7 +12,7 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- CSS -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style_v2.css', v='3.7') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style_v2.css', v='4.1') }}">
     <!-- CSRF Token for AJAX Requests -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <!-- Favicon -->
@@ -86,7 +86,16 @@
             <!-- Desktop Links (Visible on Screens > 992px) -->
             <ul class="nav-links desktop-nav-links">
                 <li><a href="{{ url_for('index') }}">Home</a></li>
-                <li><a href="{{ url_for('about') }}">About Us</a></li>
+                <li class="dropdown">
+                    <a href="{{ url_for('about') }}">About Us <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="{{ url_for('about') }}"><i class="fas fa-university"></i> SBITM Overview</a></li>
+                        <li><a href="{{ url_for('about', tab='vision') }}"><i class="fas fa-bullseye"></i> Vision &amp; Mission</a></li>
+                        <li><a href="{{ url_for('about', tab='leaders') }}"><i class="fas fa-award"></i> Our Leaders</a></li>
+                        <li><a href="{{ url_for('principal_desk') }}"><i class="fas fa-user-graduate"></i> Principal Desk</a></li>
+                        <li><a href="{{ url_for('vice_principal_desk') }}"><i class="fas fa-chalkboard-teacher"></i> Vice-Principal Desk</a></li>
+                    </ul>
+                </li>
                 <li class="dropdown">
                     <a href="{{ url_for('academics') }}">Academics <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i></a>
                     <ul class="dropdown-menu">
@@ -101,19 +110,51 @@
                     </ul>
                 </li>
                 <li class="dropdown">
-                    <a href="{{ url_for('departments') }}">Departments <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <a href="{{ url_for('departments') }}">Courses <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i></a>
                     <ul class="dropdown-menu">
-                        <li><a href="{{ url_for('departments') }}">All Departments</a></li>
-                        <li><a href="{{ url_for('library') }}">Central Library</a></li>
+                        <li class="dropdown-submenu">
+                            <a href="{{ url_for('academic_programs') }}" class="submenu-parent-link">
+                                <span><i class="fas fa-laptop-code"></i> B.Tech</span>
+                                <i class="fas fa-chevron-right submenu-arrow"></i>
+                            </a>
+                            <ul class="dropdown-menu sub-menu">
+                                <li><a href="{{ url_for('department_detail', dept_id='cse') }}"><i class="fas fa-code"></i> Computer Science &amp; Engg.</a></li>
+                                <li><a href="{{ url_for('department_detail', dept_id='aids') }}"><i class="fas fa-brain"></i> AI &amp; Data Science</a></li>
+                                <li><a href="{{ url_for('department_detail', dept_id='civil') }}"><i class="fas fa-building"></i> Civil Engineering</a></li>
+                                <li><a href="{{ url_for('department_detail', dept_id='mech') }}"><i class="fas fa-cogs"></i> Mechanical Engineering</a></li>
+                                <li><a href="{{ url_for('department_detail', dept_id='ee') }}"><i class="fas fa-bolt"></i> Electrical &amp; Electronics Engg.</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-submenu">
+                            <a href="{{ url_for('department_detail', dept_id='poly') }}" class="submenu-parent-link">
+                                <span><i class="fas fa-graduation-cap"></i> Diploma</span>
+                                <i class="fas fa-chevron-right submenu-arrow"></i>
+                            </a>
+                            <ul class="dropdown-menu sub-menu">
+                                <li><a href="{{ url_for('department_detail', dept_id='poly-civil') }}"><i class="fas fa-drafting-compass"></i> Civil Engineering</a></li>
+                                <li><a href="{{ url_for('department_detail', dept_id='poly-ee') }}"><i class="fas fa-plug"></i> Electrical Engineering</a></li>
+                                <li><a href="{{ url_for('department_detail', dept_id='poly-mech') }}"><i class="fas fa-tools"></i> Mechanical Engineering</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-submenu">
+                            <a href="{{ url_for('admission') }}" class="submenu-parent-link">
+                                <span><i class="fas fa-briefcase"></i> Working Professional</span>
+                                <i class="fas fa-chevron-right submenu-arrow"></i>
+                            </a>
+                            <ul class="dropdown-menu sub-menu">
+                                <li><a href="{{ url_for('department_detail', dept_id='wp-btech-mech') }}"><i class="fas fa-cogs"></i> B.Tech Mechanical (15 Seats)</a></li>
+                                <li><a href="{{ url_for('department_detail', dept_id='wp-poly-mech') }}"><i class="fas fa-tools"></i> Diploma Mechanical (30 Seats)</a></li>
+                                <li><a href="{{ url_for('department_detail', dept_id='wp-poly-civil') }}"><i class="fas fa-hard-hat"></i> Diploma Civil (15 Seats)</a></li>
+                            </ul>
+                        </li>
                     </ul>
                 </li>
+                <li><a href="{{ url_for('library') }}">Central Library</a></li>
                 <li class="dropdown">
                     <a href="{{ url_for('faculty') }}">Faculty <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i></a>
                     <ul class="dropdown-menu">
                         <li><a href="{{ url_for('faculty') }}"><i class="fas fa-users"></i> All Faculty</a></li>
                         <li><a href="{{ url_for('faculty', filter='hod') }}"><i class="fas fa-user-tie"></i> HODs</a></li>
-                        <li><a href="{{ url_for('principal_desk') }}"><i class="fas fa-user-graduate"></i> Principal Desk</a></li>
-                        <li><a href="{{ url_for('vice_principal_desk') }}"><i class="fas fa-chalkboard-teacher"></i> Vice-Principal Desk</a></li>
                     </ul>
                 </li>
                 <li class="dropdown">
@@ -184,7 +225,19 @@
 
         <ul class="drawer-nav-list">
             <li><a href="{{ url_for('index') }}" class="drawer-link">HOME</a></li>
-            <li><a href="{{ url_for('about') }}" class="drawer-link">ABOUT US</a></li>
+            <li class="drawer-dropdown">
+                <div class="drawer-toggle">
+                    <span>ABOUT US</span>
+                    <i class="fas fa-chevron-right chevron-icon"></i>
+                </div>
+                <ul class="drawer-submenu">
+                    <li><a href="{{ url_for('about') }}"><i class="fas fa-university"></i> SBITM Overview</a></li>
+                    <li><a href="{{ url_for('about', tab='vision') }}"><i class="fas fa-bullseye"></i> Vision &amp; Mission</a></li>
+                    <li><a href="{{ url_for('about', tab='leaders') }}"><i class="fas fa-award"></i> Our Leaders</a></li>
+                    <li><a href="{{ url_for('principal_desk') }}"><i class="fas fa-user-graduate"></i> Principal Desk</a></li>
+                    <li><a href="{{ url_for('vice_principal_desk') }}"><i class="fas fa-chalkboard-teacher"></i> Vice-Principal Desk</a></li>
+                </ul>
+            </li>
             <li class="drawer-dropdown">
                 <div class="drawer-toggle">
                     <span>ACADEMICS</span>
@@ -203,14 +256,48 @@
             </li>
             <li class="drawer-dropdown">
                 <div class="drawer-toggle">
-                    <span>DEPARTMENTS</span>
+                    <span>COURSES</span>
                     <i class="fas fa-chevron-right chevron-icon"></i>
                 </div>
                 <ul class="drawer-submenu">
-                    <li><a href="{{ url_for('departments') }}"><i class="fas fa-building"></i> All Departments</a></li>
-                    <li><a href="{{ url_for('library') }}"><i class="fas fa-book"></i> Central Library</a></li>
+                    <li class="drawer-dropdown">
+                        <div class="drawer-toggle drawer-sub-toggle">
+                            <span><i class="fas fa-laptop-code" style="color: var(--accent); margin-right: 8px;"></i> B.Tech</span>
+                            <i class="fas fa-chevron-right chevron-icon"></i>
+                        </div>
+                        <ul class="drawer-submenu drawer-nested-submenu">
+                            <li><a href="{{ url_for('department_detail', dept_id='cse') }}"><i class="fas fa-code"></i> Computer Science &amp; Engg.</a></li>
+                            <li><a href="{{ url_for('department_detail', dept_id='aids') }}"><i class="fas fa-brain"></i> AI &amp; Data Science</a></li>
+                            <li><a href="{{ url_for('department_detail', dept_id='civil') }}"><i class="fas fa-building"></i> Civil Engineering</a></li>
+                            <li><a href="{{ url_for('department_detail', dept_id='mech') }}"><i class="fas fa-cogs"></i> Mechanical Engineering</a></li>
+                            <li><a href="{{ url_for('department_detail', dept_id='ee') }}"><i class="fas fa-bolt"></i> Electrical &amp; Electronics Engg.</a></li>
+                        </ul>
+                    </li>
+                    <li class="drawer-dropdown">
+                        <div class="drawer-toggle drawer-sub-toggle">
+                            <span><i class="fas fa-graduation-cap" style="color: var(--accent); margin-right: 8px;"></i> Diploma</span>
+                            <i class="fas fa-chevron-right chevron-icon"></i>
+                        </div>
+                        <ul class="drawer-submenu drawer-nested-submenu">
+                            <li><a href="{{ url_for('department_detail', dept_id='poly-civil') }}"><i class="fas fa-drafting-compass"></i> Civil Engineering</a></li>
+                            <li><a href="{{ url_for('department_detail', dept_id='poly-ee') }}"><i class="fas fa-plug"></i> Electrical Engineering</a></li>
+                            <li><a href="{{ url_for('department_detail', dept_id='poly-mech') }}"><i class="fas fa-tools"></i> Mechanical Engineering</a></li>
+                        </ul>
+                    </li>
+                    <li class="drawer-dropdown">
+                        <div class="drawer-toggle drawer-sub-toggle">
+                            <span><i class="fas fa-briefcase" style="color: var(--accent); margin-right: 8px;"></i> Working Professional</span>
+                            <i class="fas fa-chevron-right chevron-icon"></i>
+                        </div>
+                        <ul class="drawer-submenu drawer-nested-submenu">
+                            <li><a href="{{ url_for('department_detail', dept_id='wp-btech-mech') }}"><i class="fas fa-cogs"></i> B.Tech Mechanical (15 Seats)</a></li>
+                            <li><a href="{{ url_for('department_detail', dept_id='wp-poly-mech') }}"><i class="fas fa-tools"></i> Diploma Mechanical (30 Seats)</a></li>
+                            <li><a href="{{ url_for('department_detail', dept_id='wp-poly-civil') }}"><i class="fas fa-hard-hat"></i> Diploma Civil (15 Seats)</a></li>
+                        </ul>
+                    </li>
                 </ul>
             </li>
+            <li><a href="{{ url_for('library') }}" class="drawer-link">CENTRAL LIBRARY</a></li>
             <li class="drawer-dropdown">
                 <div class="drawer-toggle">
                     <span>FACULTY</span>
@@ -219,8 +306,6 @@
                 <ul class="drawer-submenu">
                     <li><a href="{{ url_for('faculty') }}"><i class="fas fa-users"></i> All Faculty</a></li>
                     <li><a href="{{ url_for('faculty', filter='hod') }}"><i class="fas fa-user-tie"></i> HODs</a></li>
-                    <li><a href="{{ url_for('principal_desk') }}"><i class="fas fa-user-graduate"></i> Principal Desk</a></li>
-                    <li><a href="{{ url_for('vice_principal_desk') }}"><i class="fas fa-chalkboard-teacher"></i> Vice-Principal Desk</a></li>
                 </ul>
             </li>
             <li class="drawer-dropdown">
@@ -475,12 +560,15 @@
                 var parentItem = toggleBtn.closest('.drawer-dropdown');
                 if (parentItem) {
                     var isOpen = parentItem.classList.contains('open');
-                    // Close all other open accordions
-                    document.querySelectorAll('.drawer-dropdown.open').forEach(function (openItem) {
-                        if (openItem !== parentItem) {
-                            openItem.classList.remove('open');
-                        }
-                    });
+                    // Close only sibling open accordions within the same list level
+                    var parentList = parentItem.parentElement;
+                    if (parentList) {
+                        Array.from(parentList.children).forEach(function (sibling) {
+                            if (sibling !== parentItem && sibling.classList.contains('drawer-dropdown') && sibling.classList.contains('open')) {
+                                sibling.classList.remove('open');
+                            }
+                        });
+                    }
                     if (!isOpen) {
                         parentItem.classList.add('open');
                     } else {

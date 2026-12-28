@@ -89,6 +89,30 @@
                     placeholder="e.g. Cyber Security" class="premium-input">
             </div>
 
+            <div class="form-group">
+                <label class="premium-label">Google Scholar URL</label>
+                <input type="url" name="google_scholar" value="{{ faculty.google_scholar or '' }}"
+                    placeholder="https://scholar.google.co.in/citations?user=..." class="premium-input">
+            </div>
+
+            <div class="form-group">
+                <label class="premium-label">Scopus URL</label>
+                <input type="url" name="scopus" value="{{ faculty.scopus or '' }}"
+                    placeholder="https://www.scopus.com/authid/detail.uri?authorId=..." class="premium-input">
+            </div>
+
+            <div class="form-group">
+                <label class="premium-label">ORCID URL</label>
+                <input type="url" name="orcid" value="{{ faculty.orcid or '' }}"
+                    placeholder="https://orcid.org/0000-0000-0000-0000" class="premium-input">
+            </div>
+
+            <div class="form-group">
+                <label class="premium-label">Vidwan URL</label>
+                <input type="url" name="vidwan" value="{{ faculty.vidwan or '' }}"
+                    placeholder="https://vidwan.inflibnet.ac.in/profile/..." class="premium-input">
+            </div>
+
             <div class="form-group" style="grid-column: span 2;">
                 <label class="premium-label">Update Profile Image</label>
                 <input type="file" name="image" class="premium-input" style="padding: 10px;">
@@ -96,11 +120,28 @@
                     current image. Supported: JPG, PNG, WEBP.</p>
             </div>
 
-            <div class="form-group" style="grid-column: span 2;">
-                <label class="premium-label">Professional Biography</label>
+            <div class="form-group" style="grid-column: 1 / -1;">
+                <label class="premium-label">Professional Biography (Detailed Bio-data)</label>
                 <textarea name="bio" rows="5"
                     placeholder="Write a short summary of the faculty member's achievements and teaching philosophy..."
                     class="premium-input" style="resize: vertical;">{{ faculty.bio }}</textarea>
+            </div>
+
+            <!-- Academic Profile Accordion Sections -->
+            <div class="form-group" style="grid-column: 1 / -1; margin-top: 12px;">
+                <h4 style="font-size: 1rem; font-weight: 700; color: var(--secondary); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);">
+                    Academic Profile Tabs (Subjects, Experience, Ph.D., Projects, Publications, Patents)
+                </h4>
+
+                <div id="facultySectionsEditor" style="display: grid; gap: 16px;"></div>
+
+                <input type="hidden" name="subjects_taught_json" id="subjects_taught_json">
+                <input type="hidden" name="teaching_experience_json" id="teaching_experience_json">
+                <input type="hidden" name="phd_supervised_json" id="phd_supervised_json">
+                <input type="hidden" name="research_projects_json" id="research_projects_json">
+                <input type="hidden" name="consultancy_projects_json" id="consultancy_projects_json">
+                <input type="hidden" name="publications_json" id="publications_json">
+                <input type="hidden" name="patents_json" id="patents_json">
             </div>
         </div>
 
@@ -191,5 +232,212 @@
         background: var(--bg-body);
         color: var(--danger);
     }
+
+    .sec-editor-box {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px;
+        background: #f8fafc;
+    }
+
+    .sec-editor-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+        gap: 10px;
+    }
+
+    .sec-add-btn {
+        background: #005a9c;
+        color: #fff;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .sec-row {
+        display: grid;
+        gap: 8px;
+        margin-bottom: 8px;
+        align-items: center;
+    }
+
+    .sec-del-btn {
+        background: #fee2e2;
+        color: #b91c1c;
+        border: none;
+        border-radius: 6px;
+        padding: 8px 10px;
+        cursor: pointer;
+        font-weight: 700;
+    }
 </style>
+
+<script>
+    (function () {
+        var SECTIONS = [
+            {
+                key: 'subjects_taught',
+                title: 'Subjects Taught',
+                data: {{ (faculty.subjects_taught or []) | tojson }},
+                fields: [
+                    { name: 'level', placeholder: 'Level (U.G. / P.G.)' },
+                    { name: 'subject', placeholder: 'Subject Name' }
+                ]
+            },
+            {
+                key: 'teaching_experience',
+                title: 'Teaching Experience',
+                data: {{ (faculty.teaching_experience or []) | tojson }},
+                fields: [
+                    { name: 'organization', placeholder: 'Organization' },
+                    { name: 'start_date', placeholder: 'Start Date' },
+                    { name: 'end_date', placeholder: 'End Date' },
+                    { name: 'designation', placeholder: 'Designation' },
+                    { name: 'nature_of_work', placeholder: 'Nature of Work' }
+                ]
+            },
+            {
+                key: 'phd_supervised',
+                title: 'Ph.D. Supervised/Ongoing',
+                data: {{ (faculty.phd_supervised or []) | tojson }},
+                fields: [
+                    { name: 'student', placeholder: 'Student Name' },
+                    { name: 'topic', placeholder: 'Topic' },
+                    { name: 'year', placeholder: 'Year / Ongoing' },
+                    { name: 'co_supervisor', placeholder: 'Co-Supervisor' }
+                ]
+            },
+            {
+                key: 'research_projects',
+                title: 'Sponsored Research Projects (Completed/Ongoing)',
+                data: {{ (faculty.research_projects or []) | tojson }},
+                fields: [
+                    { name: 'title', placeholder: 'Title' },
+                    { name: 'agency', placeholder: 'Sponsoring Agency' },
+                    { name: 'duration', placeholder: 'Duration' },
+                    { name: 'amount', placeholder: 'Amount' },
+                    { name: 'co_pi', placeholder: 'Co-PI' }
+                ]
+            },
+            {
+                key: 'consultancy_projects',
+                title: 'Major Consultancy Projects',
+                data: {{ (faculty.consultancy_projects or []) | tojson }},
+                fields: [
+                    { name: 'title', placeholder: 'Title' },
+                    { name: 'agency', placeholder: 'Sponsoring Agency' },
+                    { name: 'duration', placeholder: 'Duration' },
+                    { name: 'amount', placeholder: 'Amount' },
+                    { name: 'remarks', placeholder: 'Remarks' }
+                ]
+            },
+            {
+                key: 'publications',
+                title: 'Publication',
+                data: {{ (faculty.publications or []) | tojson }},
+                fields: [
+                    { name: 'title', placeholder: 'Paper Title' },
+                    { name: 'journal', placeholder: 'Journal / Conference' },
+                    { name: 'year', placeholder: 'Year' },
+                    { name: 'link', placeholder: 'Indexing / URL' }
+                ]
+            },
+            {
+                key: 'patents',
+                title: 'Patents',
+                data: {{ (faculty.patents or []) | tojson }},
+                fields: [
+                    { name: 'title', placeholder: 'Patent Title' },
+                    { name: 'patent_no', placeholder: 'Patent / App. No.' },
+                    { name: 'year', placeholder: 'Year' },
+                    { name: 'status', placeholder: 'Status (Granted/Published)' }
+                ]
+            }
+        ];
+
+        var container = document.getElementById('facultySectionsEditor');
+        if (!container) return;
+
+        function renderRow(sec, rowData, rowsWrap) {
+            var row = document.createElement('div');
+            row.className = 'sec-row';
+            row.style.gridTemplateColumns = 'repeat(' + sec.fields.length + ', minmax(110px, 1fr)) auto';
+
+            sec.fields.forEach(function (f) {
+                var inp = document.createElement('input');
+                inp.type = 'text';
+                inp.className = 'premium-input';
+                inp.style.padding = '8px 10px';
+                inp.dataset.field = f.name;
+                inp.placeholder = f.placeholder;
+                inp.value = (rowData && rowData[f.name]) ? rowData[f.name] : '';
+                row.appendChild(inp);
+            });
+
+            var del = document.createElement('button');
+            del.type = 'button';
+            del.className = 'sec-del-btn';
+            del.innerHTML = '&times;';
+            del.title = 'Remove row';
+            del.addEventListener('click', function () { row.remove(); });
+            row.appendChild(del);
+
+            rowsWrap.appendChild(row);
+        }
+
+        SECTIONS.forEach(function (sec) {
+            var box = document.createElement('div');
+            box.className = 'sec-editor-box';
+            box.dataset.secKey = sec.key;
+
+            var head = document.createElement('div');
+            head.className = 'sec-editor-head';
+            head.innerHTML = '<strong style="font-size:0.9rem;color:#1e293b;">' + sec.title + '</strong>';
+
+            var addBtn = document.createElement('button');
+            addBtn.type = 'button';
+            addBtn.className = 'sec-add-btn';
+            addBtn.textContent = '+ Add Row';
+            head.appendChild(addBtn);
+
+            var rowsWrap = document.createElement('div');
+            rowsWrap.className = 'sec-rows-wrap';
+
+            (sec.data || []).forEach(function (item) { renderRow(sec, item, rowsWrap); });
+            addBtn.addEventListener('click', function () { renderRow(sec, {}, rowsWrap); });
+
+            box.appendChild(head);
+            box.appendChild(rowsWrap);
+            container.appendChild(box);
+        });
+
+        var form = container.closest('form');
+        if (form) {
+            form.addEventListener('submit', function () {
+                SECTIONS.forEach(function (sec) {
+                    var box = container.querySelector('[data-sec-key="' + sec.key + '"]');
+                    var hidden = document.getElementById(sec.key + '_json');
+                    if (!box || !hidden) return;
+                    var out = [];
+                    box.querySelectorAll('.sec-row').forEach(function (r) {
+                        var obj = {};
+                        var hasVal = false;
+                        r.querySelectorAll('input[data-field]').forEach(function (inp) {
+                            var v = inp.value.trim();
+                            obj[inp.dataset.field] = v;
+                            if (v) hasVal = true;
+                        });
+                        if (hasVal) out.push(obj);
+                    });
+                    hidden.value = JSON.stringify(out);
+                });
+            });
+        }
+    })();
+</script>
 {% endblock %}

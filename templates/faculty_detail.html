@@ -1,95 +1,621 @@
 {% extends "layout.html" %}
 
 {% block content %}
-<div class="container section-padding">
-    <div class="glass-card animate-on-scroll zoom-in"
-        style="max-width: 900px; margin: 0 auto; padding: 40px; position: relative; overflow: hidden;">
-        <!-- Decorative Background Element -->
-        <div
-            style="position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; background: {{ 'var(--primary)' if faculty.department == 'Computer Science & Engineering' else ('var(--accent)' if faculty.department == 'AI & Data Science' else ('#ef4444' if faculty.department == 'Mechanical Engineering' else ('#22c55e' if faculty.department == 'Civil Engineering' else '#a855f7'))) }}; filter: blur(100px); opacity: 0.3; border-radius: 50%;">
+<!-- Breadcrumb Strip -->
+<div class="faculty-breadcrumb-bar">
+    <div class="container">
+        <nav class="faculty-breadcrumb" aria-label="Breadcrumb">
+            <a href="{{ url_for('index') }}">Home</a>
+            <span>&raquo;</span>
+            <a href="{{ url_for('faculty') }}">Faculty</a>
+            <span>&raquo;</span>
+            <strong>{{ faculty.name }}</strong>
+        </nav>
+    </div>
+</div>
+
+<div class="container faculty-profile-container">
+    <!-- Top Profile Header (Photo + Details & Research IDs) -->
+    <div class="faculty-profile-header">
+        <div class="faculty-photo-frame">
+            {% if faculty.image %}
+                {% if faculty.image.startswith('http') %}
+                <img loading="lazy" src="{{ faculty.image }}" onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/sbitm_logo.webp') }}'" alt="{{ faculty.name }}">
+                {% else %}
+                <img loading="lazy" src="{{ url_for('static', filename='images/faculty/' + faculty.image) }}"
+                    onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/sbitm_logo.webp') }}'"
+                    alt="{{ faculty.name }}">
+                {% endif %}
+            {% else %}
+            <img loading="lazy" src="{{ url_for('static', filename='images/sbitm_logo.webp') }}" alt="{{ faculty.name }}">
+            {% endif %}
         </div>
 
-        <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: start;">
-            <!-- Image Section -->
-            <div style="flex: 0 0 300px; max-width: 100%; margin: 0 auto;">
-                <div
-                    style="width: 250px; height: 300px; border-radius: 20px; overflow: hidden; border: 5px solid rgba(255,255,255,0.1); box-shadow: 0 20px 50px rgba(0,0,0,0.3); position: relative;">
-                    {% if faculty.image %}
-                        {% if faculty.image.startswith('http') %}
-                        <img loading="lazy" src="{{ faculty.image }}" onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/sbitm_logo.webp') }}'" alt="{{ faculty.name }}" style="width: 100%; height: 100%; object-fit: cover;">
-                        {% else %}
-                        <img loading="lazy" src="{{ url_for('static', filename='images/faculty/' + faculty.image) }}"
-                            onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/sbitm_logo.webp') }}'"
-                            alt="{{ faculty.name }}" style="width: 100%; height: 100%; object-fit: cover;">
-                        {% endif %}
-                    {% else %}
-                    <img loading="lazy" src="{{ url_for('static', filename='images/sbitm_logo.webp') }}" alt="{{ faculty.name }}"
-                        style="width: 100%; height: 100%; object-fit: cover;">
-                    {% endif %}
-                </div>
-            </div>
+        <div class="faculty-header-info">
+            <h1>{{ faculty.name }}</h1>
+            <p class="faculty-header-desig">
+                {{ faculty.designation }}{% if faculty.department %} &bull; {{ faculty.department }}{% endif %}
+            </p>
 
-            <!-- Info Section -->
-            <div style="flex: 1; min-width: 300px;">
-                <span
-                    style="display: inline-block; padding: 5px 15px; border-radius: 20px; background: rgba(255,255,255,0.1); color: var(--text-dim); font-size: 0.9rem; margin-bottom: 15px;">
-                    {{ faculty.department }}
-                </span>
-
-                <h1
-                    style="font-size: 2.5rem; margin-bottom: 5px; background: linear-gradient(to right, #fff, var(--text-dim)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
-                    {{ faculty.name }}
-                </h1>
-
-                <h3
-                    style="color: {{ 'var(--primary)' if faculty.department == 'Computer Science & Engineering' else ('var(--accent)' if faculty.department == 'AI & Data Science' else ('#ef4444' if faculty.department == 'Mechanical Engineering' else ('#22c55e' if faculty.department == 'Civil Engineering' else '#a855f7'))) }}; margin-bottom: 20px; font-weight: 500;">
-                    {{ faculty.designation }}
-                </h3>
-
-                <div style="height: 1px; background: rgba(255,255,255,0.1); margin-bottom: 20px;"></div>
-
-                <div style="margin-bottom: 30px;">
-                    <h4 style="color: var(--text-light); margin-bottom: 10px;">About</h4>
-                    <p style="color: var(--text-dim); line-height: 1.8; font-size: 1.05rem;">
-                        {{ faculty.bio if faculty.bio else "A dedicated educator committed to academic excellence and
-                        student success. Exploring new frontiers in technology and engineering." }}
-                    </p>
-                </div>
-
-                <div class="grid-strict-2" style="gap: 20px; margin-bottom: 30px;">
-                    <div>
-                        <h5
-                            style="color: var(--text-light); margin-bottom: 5px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">
-                            Role</h5>
-                        <p style="color: var(--text-dim);">{{ faculty.role }}</p>
-                    </div>
-                    <div>
-                        <h5
-                            style="color: var(--text-light); margin-bottom: 5px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">
-                            Experience</h5>
-                        <p style="color: var(--text-dim);">{{ faculty.experience if faculty.experience else 'N/A' }}</p>
-                    </div>
-                    <div>
-                        <h5
-                            style="color: var(--text-light); margin-bottom: 5px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">
-                            Email</h5>
-                        <p style="color: var(--text-dim);">{{ faculty.email if faculty.email else 'N/A' }}</p>
-                    </div>
-                    <div>
-                        <h5
-                            style="color: var(--text-light); margin-bottom: 5px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">
-                            Qualification</h5>
-                        <p style="color: var(--text-dim);">{{ faculty.qualification if faculty.qualification else 'N/A'
-                            }}</p>
-                    </div>
-                </div>
-
-                <a href="{{ url_for('faculty') }}" class="btn btn-outline"
-                    style="border-radius: 30px; padding: 10px 30px;">
-                    <i class="fas fa-arrow-left" style="margin-right: 10px;"></i> Back to Faculty
-                </a>
+            <div class="faculty-quick-meta">
+                {% if faculty.qualification %}
+                <p><strong>Qualification:</strong> {{ faculty.qualification }}</p>
+                {% endif %}
+                {% if faculty.specialization %}
+                <p><strong>Specialization:</strong> {{ faculty.specialization }}</p>
+                {% endif %}
+                {% if faculty.experience %}
+                <p><strong>Experience:</strong> {{ faculty.experience }}</p>
+                {% endif %}
+                {% if faculty.email %}
+                <p><strong>Email:</strong> <a href="mailto:{{ faculty.email }}">{{ faculty.email }}</a></p>
+                {% endif %}
+                {% if faculty.google_scholar %}
+                <p><strong>Google Scholar:</strong> <a href="{{ faculty.google_scholar }}" target="_blank" rel="noopener">{{ faculty.google_scholar }}</a></p>
+                {% endif %}
+                {% if faculty.scopus %}
+                <p><strong>Scopus:</strong> <a href="{{ faculty.scopus }}" target="_blank" rel="noopener">{{ faculty.scopus }}</a></p>
+                {% endif %}
+                {% if faculty.orcid %}
+                <p><strong>ORCID:</strong> <a href="{{ faculty.orcid }}" target="_blank" rel="noopener">{{ faculty.orcid }}</a></p>
+                {% endif %}
+                {% if faculty.vidwan %}
+                <p><strong>Vidwan:</strong> <a href="{{ faculty.vidwan }}" target="_blank" rel="noopener">{{ faculty.vidwan }}</a></p>
+                {% endif %}
             </div>
         </div>
     </div>
+
+    <!-- 7 Interactive Accordion Sections -->
+    <div class="faculty-accordions">
+        <!-- 1. Subjects Taught -->
+        <div class="faculty-acc-item open">
+            <button type="button" class="faculty-acc-btn" aria-expanded="true">
+                <span>Subjects Taught</span>
+                <i class="fas fa-chevron-down faculty-acc-chevron"></i>
+            </button>
+            <div class="faculty-acc-panel">
+                <div class="faculty-table-wrap">
+                    <table class="faculty-detail-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 24%;">Level</th>
+                                <th>Subject</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if faculty.subjects_taught and faculty.subjects_taught|length > 0 %}
+                                {% for row in faculty.subjects_taught %}
+                                <tr>
+                                    <td class="level-cell">{{ row.level or 'U.G.' }}</td>
+                                    <td>{{ row.subject }}</td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td class="level-cell">U.G.</td>
+                                    <td>
+                                        {% if faculty.specialization %}
+                                            Core &amp; Elective Courses in {{ faculty.specialization }} ({{ faculty.department }})
+                                        {% else %}
+                                            Core &amp; Elective Courses in {{ faculty.department }}
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Teaching Experience -->
+        <div class="faculty-acc-item">
+            <button type="button" class="faculty-acc-btn" aria-expanded="false">
+                <span>Teaching Experience</span>
+                <i class="fas fa-chevron-down faculty-acc-chevron"></i>
+            </button>
+            <div class="faculty-acc-panel">
+                <div class="faculty-table-wrap">
+                    <table class="faculty-detail-table">
+                        <thead>
+                            <tr>
+                                <th>Organization</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Designation</th>
+                                <th>Nature of Work</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if faculty.teaching_experience and faculty.teaching_experience|length > 0 %}
+                                {% for row in faculty.teaching_experience %}
+                                <tr>
+                                    <td>{{ row.organization }}</td>
+                                    <td>{{ row.start_date or '-' }}</td>
+                                    <td>{{ row.end_date or 'Till Date' }}</td>
+                                    <td>{{ row.designation or faculty.designation }}</td>
+                                    <td>{{ row.nature_of_work or 'Theory & Practical' }}</td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td>Shri Balaji Institute of Technology &amp; Management (SBITM), Betul</td>
+                                    <td>{{ faculty.experience if faculty.experience else '-' }}</td>
+                                    <td>Till Date</td>
+                                    <td>{{ faculty.designation }}</td>
+                                    <td>Theory &amp; Practical</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Ph.D. Supervised/Ongoing -->
+        <div class="faculty-acc-item">
+            <button type="button" class="faculty-acc-btn" aria-expanded="false">
+                <span>Ph.D. Supervised/Ongoing</span>
+                <i class="fas fa-chevron-down faculty-acc-chevron"></i>
+            </button>
+            <div class="faculty-acc-panel">
+                <div class="faculty-table-wrap">
+                    <table class="faculty-detail-table">
+                        <thead>
+                            <tr>
+                                <th>Name of the Student</th>
+                                <th>Topic</th>
+                                <th>Year of Award</th>
+                                <th>Co-Supervisor (if any)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if faculty.phd_supervised and faculty.phd_supervised|length > 0 %}
+                                {% for row in faculty.phd_supervised %}
+                                <tr>
+                                    <td>{{ row.student }}</td>
+                                    <td>{{ row.topic }}</td>
+                                    <td>{{ row.year or 'Ongoing' }}</td>
+                                    <td>{{ row.co_supervisor or 'Nil' }}</td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="4" class="empty-row">No records updated yet.</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Sponsored Research Projects (Completed/Ongoing) -->
+        <div class="faculty-acc-item">
+            <button type="button" class="faculty-acc-btn" aria-expanded="false">
+                <span>Sponsored Research Projects (Completed/Ongoing)</span>
+                <i class="fas fa-chevron-down faculty-acc-chevron"></i>
+            </button>
+            <div class="faculty-acc-panel">
+                <div class="faculty-table-wrap">
+                    <table class="faculty-detail-table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Sponsoring Agency</th>
+                                <th>Duration</th>
+                                <th>Amount</th>
+                                <th>Co-PI (if any)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if faculty.research_projects and faculty.research_projects|length > 0 %}
+                                {% for row in faculty.research_projects %}
+                                <tr>
+                                    <td>{{ row.title }}</td>
+                                    <td>{{ row.agency }}</td>
+                                    <td>{{ row.duration or '-' }}</td>
+                                    <td>{{ row.amount or '-' }}</td>
+                                    <td>{{ row.co_pi or '-' }}</td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="5" class="empty-row">No records updated yet.</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Major Consultancy Projects -->
+        <div class="faculty-acc-item">
+            <button type="button" class="faculty-acc-btn" aria-expanded="false">
+                <span>Major Consultancy Projects</span>
+                <i class="fas fa-chevron-down faculty-acc-chevron"></i>
+            </button>
+            <div class="faculty-acc-panel">
+                <div class="faculty-table-wrap">
+                    <table class="faculty-detail-table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Sponsoring Agency</th>
+                                <th>Duration</th>
+                                <th>Amount</th>
+                                <th>Remarks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if faculty.consultancy_projects and faculty.consultancy_projects|length > 0 %}
+                                {% for row in faculty.consultancy_projects %}
+                                <tr>
+                                    <td>{{ row.title }}</td>
+                                    <td>{{ row.agency }}</td>
+                                    <td>{{ row.duration or '-' }}</td>
+                                    <td>{{ row.amount or '-' }}</td>
+                                    <td>{{ row.remarks or '-' }}</td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="5" class="empty-row">No records updated yet.</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Publication -->
+        <div class="faculty-acc-item">
+            <button type="button" class="faculty-acc-btn" aria-expanded="false">
+                <span>Publication</span>
+                <i class="fas fa-chevron-down faculty-acc-chevron"></i>
+            </button>
+            <div class="faculty-acc-panel">
+                <div class="faculty-table-wrap">
+                    <table class="faculty-detail-table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Journal / Conference</th>
+                                <th>Year</th>
+                                <th>Indexing / Link</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if faculty.publications and faculty.publications|length > 0 %}
+                                {% for row in faculty.publications %}
+                                <tr>
+                                    <td>{{ row.title }}</td>
+                                    <td>{{ row.journal }}</td>
+                                    <td>{{ row.year or '-' }}</td>
+                                    <td>{{ row.link or '-' }}</td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="4" class="empty-row">No records updated yet.</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. Patents -->
+        <div class="faculty-acc-item">
+            <button type="button" class="faculty-acc-btn" aria-expanded="false">
+                <span>Patents</span>
+                <i class="fas fa-chevron-down faculty-acc-chevron"></i>
+            </button>
+            <div class="faculty-acc-panel">
+                <div class="faculty-table-wrap">
+                    <table class="faculty-detail-table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Patent / Application No.</th>
+                                <th>Year</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if faculty.patents and faculty.patents|length > 0 %}
+                                {% for row in faculty.patents %}
+                                <tr>
+                                    <td>{{ row.title }}</td>
+                                    <td>{{ row.patent_no or '-' }}</td>
+                                    <td>{{ row.year or '-' }}</td>
+                                    <td>{{ row.status or '-' }}</td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="4" class="empty-row">No records updated yet.</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detailed Bio-data -->
+    <div class="faculty-biodata-section">
+        <h3>Detailed Bio-data</h3>
+        <div class="faculty-biodata-card">
+            {% if faculty.bio %}
+            <p class="faculty-bio-text">{{ faculty.bio }}</p>
+            {% else %}
+            <p class="faculty-bio-text">A dedicated educator committed to academic excellence, technical mentorship, and student success at Shri Balaji Institute of Technology &amp; Management, Betul.</p>
+            {% endif %}
+        </div>
+
+        <div style="margin-top: 28px;">
+            <a href="{{ url_for('faculty') }}" class="btn btn-outline">
+                <i class="fas fa-arrow-left" style="margin-right: 8px;"></i> Back to Faculty
+            </a>
+        </div>
+    </div>
 </div>
+
+<style>
+    .faculty-breadcrumb-bar {
+        background: #e9ecef;
+        border-bottom: 1px solid #d5dbe2;
+        padding: 12px 0;
+        font-size: 0.9rem;
+        color: #475569;
+    }
+
+    .faculty-breadcrumb {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .faculty-breadcrumb a {
+        color: #334155;
+        font-weight: 500;
+    }
+
+    .faculty-breadcrumb a:hover {
+        color: #005a9c;
+        text-decoration: underline;
+    }
+
+    .faculty-breadcrumb strong {
+        color: #0f172a;
+        font-weight: 600;
+    }
+
+    .faculty-profile-container {
+        padding-top: 40px;
+        padding-bottom: 60px;
+        max-width: 1080px;
+    }
+
+    .faculty-profile-header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 36px;
+        align-items: flex-start;
+        margin-bottom: 36px;
+    }
+
+    .faculty-photo-frame {
+        width: 175px;
+        height: 210px;
+        border: 2px solid #004c8c;
+        background: #ffffff;
+        padding: 3px;
+        flex-shrink: 0;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .faculty-photo-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+    }
+
+    .faculty-header-info {
+        flex: 1;
+        min-width: 260px;
+    }
+
+    .faculty-header-info h1 {
+        font-family: var(--font-body);
+        font-size: 1.55rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 6px;
+    }
+
+    .faculty-header-desig {
+        font-size: 1.05rem;
+        color: #334155;
+        font-weight: 500;
+        margin-bottom: 16px;
+    }
+
+    .faculty-quick-meta p {
+        margin-bottom: 8px;
+        font-size: 0.96rem;
+        color: #334155;
+        line-height: 1.5;
+        word-break: break-word;
+    }
+
+    .faculty-quick-meta a {
+        color: #005a9c;
+    }
+
+    .faculty-quick-meta a:hover {
+        text-decoration: underline;
+    }
+
+    /* Blue Accordion Bars matching reference */
+    .faculty-accordions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 34px;
+    }
+
+    .faculty-acc-item {
+        width: 100%;
+    }
+
+    .faculty-acc-btn {
+        width: 100%;
+        background: #005a9c;
+        color: #ffffff;
+        border: 1px solid #00467a;
+        padding: 13px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: var(--font-body);
+        font-size: 1rem;
+        font-weight: 700;
+        text-align: left;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .faculty-acc-btn:hover {
+        background: #004b84;
+    }
+
+    .faculty-acc-item.open > .faculty-acc-btn {
+        background: #004e8a;
+        box-shadow: inset 0 0 0 2px #0f172a;
+        border-radius: 3px;
+    }
+
+    .faculty-acc-item.open > .faculty-acc-btn span {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    .faculty-acc-chevron {
+        font-size: 0.95rem;
+        transition: transform 0.25s ease;
+    }
+
+    .faculty-acc-item.open > .faculty-acc-btn .faculty-acc-chevron {
+        transform: rotate(180deg);
+    }
+
+    .faculty-acc-panel {
+        display: none;
+        padding: 16px 0 8px;
+    }
+
+    .faculty-acc-item.open > .faculty-acc-panel {
+        display: block;
+    }
+
+    .faculty-table-wrap {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .faculty-detail-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #ffffff;
+        font-size: 0.94rem;
+        border: 1px solid #dbe2ea;
+    }
+
+    .faculty-detail-table thead th {
+        background: #a9d0ff;
+        color: #0f172a;
+        font-weight: 700;
+        text-align: left;
+        padding: 14px 16px;
+        border: 1px solid #cbd5e1;
+        white-space: nowrap;
+    }
+
+    .faculty-detail-table tbody td {
+        padding: 14px 16px;
+        color: #334155;
+        border: 1px solid #e2e8f0;
+        vertical-align: top;
+        line-height: 1.55;
+    }
+
+    .faculty-detail-table tbody td.level-cell {
+        font-weight: 600;
+        color: #1e293b;
+        background: #f8fafc;
+    }
+
+    .faculty-detail-table tbody td.empty-row {
+        text-align: center;
+        color: #64748b;
+        font-style: italic;
+        padding: 18px;
+    }
+
+    .faculty-biodata-section h3 {
+        font-family: var(--font-body);
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 14px;
+    }
+
+    .faculty-biodata-card {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-left: 4px solid #005a9c;
+        border-radius: 6px;
+        padding: 20px 24px;
+    }
+
+    .faculty-bio-text {
+        color: #334155;
+        line-height: 1.75;
+        font-size: 0.96rem;
+        white-space: pre-line;
+        margin: 0;
+    }
+
+    @media (max-width: 640px) {
+        .faculty-profile-header {
+            gap: 20px;
+        }
+        .faculty-photo-frame {
+            margin: 0 auto;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var accButtons = document.querySelectorAll('.faculty-acc-btn');
+        accButtons.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var item = btn.closest('.faculty-acc-item');
+                if (!item) return;
+                var isOpen = item.classList.toggle('open');
+                btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+        });
+    });
+</script>
 {% endblock %}

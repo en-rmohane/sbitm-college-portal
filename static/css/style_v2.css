@@ -343,8 +343,8 @@ img {
 .nav-links a {
     color: rgba(255, 255, 255, 0.9);
     font-weight: 500;
-    font-size: 0.78rem;
-    padding: 0 10px;
+    font-size: 0.74rem;
+    padding: 0 8px;
     height: 100%;
     display: flex;
     align-items: center;
@@ -386,10 +386,52 @@ img {
     z-index: 1000;
 }
 
-.nav-links li.dropdown:hover .dropdown-menu {
+.nav-links li.dropdown:hover > .dropdown-menu {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
+}
+
+/* Nested Submenu Flyout (Courses -> B.Tech / Diploma -> Branches) */
+.dropdown-menu li.dropdown-submenu {
+    position: relative;
+}
+
+.dropdown-menu li.dropdown-submenu > .submenu-parent-link {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+}
+
+.dropdown-menu li.dropdown-submenu > .submenu-parent-link span {
+    display: inline-flex;
+    align-items: center;
+}
+
+.dropdown-menu li.dropdown-submenu > .submenu-parent-link .submenu-arrow {
+    width: auto !important;
+    margin-right: 0 !important;
+    margin-left: 10px;
+    font-size: 0.72rem !important;
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.dropdown-menu li.dropdown-submenu > .sub-menu {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: 270px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(10px);
+    border-left: 2px solid var(--accent);
+}
+
+.dropdown-menu li.dropdown-submenu:hover > .sub-menu,
+.dropdown-menu li.dropdown-submenu:focus-within > .sub-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
 }
 
 /* Enhanced Dropdown with Icons */
@@ -434,15 +476,24 @@ img {
 
 .nav-cta {
     margin-left: auto;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
 }
 
 .btn-nav {
     background: var(--accent);
     color: var(--primary-dark) !important;
-    padding: 8px 20px !important;
+    padding: 8px 16px !important;
     border-radius: var(--radius-sm);
     font-weight: 700 !important;
+    font-size: 0.78rem;
+    line-height: 1.2;
     margin-left: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
 }
 
 .btn-nav:hover {
@@ -1702,6 +1753,26 @@ html, body {
         padding-left: 30px;
     }
 
+    /* Nested Mobile Drawer Sub-Accordion (Courses -> B.Tech / Diploma -> Branches) */
+    .drawer-sub-toggle {
+        padding: 12px 20px 12px 26px !important;
+        font-size: 0.88rem !important;
+        background: #080d1a !important;
+        text-transform: none !important;
+    }
+    .drawer-nested-submenu {
+        background: #04070f !important;
+        border-left: 3px solid rgba(245, 158, 11, 0.55) !important;
+    }
+    .drawer-nested-submenu li a {
+        padding: 11px 20px 11px 38px !important;
+        font-size: 0.84rem !important;
+        background: #04070f !important;
+    }
+    .drawer-nested-submenu li a:hover {
+        padding-left: 42px !important;
+    }
+
     /* Highlighted Admissions Action in Drawer */
     .drawer-admissions-banner {
         display: block;
@@ -2024,11 +2095,16 @@ img[src*="IMG_20260409_130428769"] {
 }
 
 .course-group-poly {
-    margin-bottom: 0;
+    margin-bottom: 36px;
     border-top: 4px solid #f59e0b;
 }
 
-.course-group:not(.course-group-poly) {
+.course-group-wp {
+    margin-bottom: 0;
+    border-top: 4px solid #0ea5e9;
+}
+
+.course-group:not(.course-group-poly):not(.course-group-wp) {
     border-top: 4px solid var(--primary);
 }
 
@@ -2069,6 +2145,11 @@ img[src*="IMG_20260409_130428769"] {
     color: #b45309;
 }
 
+.course-tag-wp {
+    background: rgba(14, 165, 233, 0.14);
+    color: #0369a1;
+}
+
 .course-count-pill {
     display: inline-flex;
     align-items: center;
@@ -2082,6 +2163,10 @@ img[src*="IMG_20260409_130428769"] {
 
 .course-count-pill-poly {
     background: #d97706;
+}
+
+.course-count-pill-wp {
+    background: #0284c7;
 }
 
 .course-branches-grid {
@@ -2101,6 +2186,10 @@ img[src*="IMG_20260409_130428769"] {
 
 .branch-card-poly {
     border-top-color: #f59e0b;
+}
+
+.branch-card-wp {
+    border-top-color: #0ea5e9;
 }
 
 .branch-card-top {
@@ -2127,6 +2216,11 @@ img[src*="IMG_20260409_130428769"] {
     color: #d97706;
 }
 
+.branch-icon-wp {
+    background: rgba(14, 165, 233, 0.14);
+    color: #0284c7;
+}
+
 .branch-meta-pill {
     font-size: 0.78rem;
     font-weight: 700;
@@ -2141,6 +2235,12 @@ img[src*="IMG_20260409_130428769"] {
     color: #b45309;
     background: #fffbeb;
     border-color: #fde68a;
+}
+
+.branch-meta-pill-wp {
+    color: #0369a1;
+    background: #f0f9ff;
+    border-color: #bae6fd;
 }
 
 .branch-card h3 {
@@ -2182,6 +2282,18 @@ img[src*="IMG_20260409_130428769"] {
 
     .branch-card {
         flex: 1 1 100%;
+    }
+}
+
+@media (max-width: 1240px) and (min-width: 993px) {
+    .nav-links a {
+        font-size: 0.69rem;
+        padding: 0 6px;
+    }
+
+    .btn-nav {
+        padding: 7px 12px !important;
+        font-size: 0.72rem;
     }
 }
 

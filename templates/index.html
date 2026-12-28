@@ -237,21 +237,21 @@
         <div class="course-group course-group-poly">
             <div class="course-group-header">
                 <div class="course-group-title">
-                    <span class="course-tag course-tag-poly">Course 2 &bull; 3 Years Diploma</span>
+                    <span class="course-tag course-tag-poly">Course 2 &bull; 3 Years Diploma &bull; Total Intake: 195 Seats</span>
                     <h3>Polytechnic (Diploma Engineering)</h3>
                 </div>
-                <span class="course-count-pill course-count-pill-poly">3 Branches</span>
+                <span class="course-count-pill course-count-pill-poly">150 Regular + 45 Working Prof.</span>
             </div>
 
             <div class="course-branches-grid">
                 <div class="clean-card branch-card branch-card-poly">
                     <div class="branch-card-top">
                         <div class="branch-icon branch-icon-poly"><i class="fas fa-drafting-compass"></i></div>
-                        <span class="branch-meta-pill branch-meta-pill-poly">Diploma</span>
+                        <span class="branch-meta-pill branch-meta-pill-poly">30 Reg. + 15 WP</span>
                     </div>
                     <h3>Civil Engineering</h3>
-                    <p>Practical training in surveying, construction materials, site supervision, and infrastructure.</p>
-                    <a href="{{ url_for('department_detail', dept_id='poly') }}" class="branch-explore-link">
+                    <p><strong>Regular:</strong> 30 Seats &bull; <strong>Working Prof.:</strong> 15 Seats. Practical training in surveying, construction materials, and infrastructure.</p>
+                    <a href="{{ url_for('department_detail', dept_id='poly-civil') }}" class="branch-explore-link">
                         Explore Branch &rarr;
                     </a>
                 </div>
@@ -259,11 +259,11 @@
                 <div class="clean-card branch-card branch-card-poly">
                     <div class="branch-card-top">
                         <div class="branch-icon branch-icon-poly"><i class="fas fa-plug"></i></div>
-                        <span class="branch-meta-pill branch-meta-pill-poly">Diploma</span>
+                        <span class="branch-meta-pill branch-meta-pill-poly">60 Regular Seats</span>
                     </div>
                     <h3>Electrical Engineering</h3>
-                    <p>Hands-on skills in electrical circuits, machines, power distribution, and maintenance.</p>
-                    <a href="{{ url_for('department_detail', dept_id='poly') }}" class="branch-explore-link">
+                    <p><strong>Regular:</strong> 60 Seats. Hands-on skills in electrical circuits, machines, power distribution, and maintenance.</p>
+                    <a href="{{ url_for('department_detail', dept_id='poly-ee') }}" class="branch-explore-link">
                         Explore Branch &rarr;
                     </a>
                 </div>
@@ -271,12 +271,61 @@
                 <div class="clean-card branch-card branch-card-poly">
                     <div class="branch-card-top">
                         <div class="branch-icon branch-icon-poly"><i class="fas fa-tools"></i></div>
-                        <span class="branch-meta-pill branch-meta-pill-poly">Diploma</span>
+                        <span class="branch-meta-pill branch-meta-pill-poly">60 Reg. + 30 WP</span>
                     </div>
                     <h3>Mechanical Engineering</h3>
-                    <p>Workshop practices, manufacturing processes, thermal systems, and industrial training.</p>
-                    <a href="{{ url_for('department_detail', dept_id='poly') }}" class="branch-explore-link">
+                    <p><strong>Regular:</strong> 60 Seats &bull; <strong>Working Prof.:</strong> 30 Seats. Workshop practices, manufacturing, thermal systems, and industrial training.</p>
+                    <a href="{{ url_for('department_detail', dept_id='poly-mech') }}" class="branch-explore-link">
                         Explore Branch &rarr;
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Working Professional Programs (3 Branches) -->
+        <div class="course-group course-group-wp">
+            <div class="course-group-header">
+                <div class="course-group-title">
+                    <span class="course-tag course-tag-wp">Special Batch &bull; Working Professionals</span>
+                    <h3>Working Professional Programs</h3>
+                </div>
+                <span class="course-count-pill course-count-pill-wp">3 Programs &bull; 60 Seats</span>
+            </div>
+
+            <div class="course-branches-grid">
+                <div class="clean-card branch-card branch-card-wp">
+                    <div class="branch-card-top">
+                        <div class="branch-icon branch-icon-wp"><i class="fas fa-briefcase"></i></div>
+                        <span class="branch-meta-pill branch-meta-pill-wp">15 Seats</span>
+                    </div>
+                    <h3>B.Tech Mechanical Engineering</h3>
+                    <p>Flexible undergraduate degree batch tailored for working professionals in industry.</p>
+                    <a href="{{ url_for('department_detail', dept_id='wp-btech-mech') }}" class="branch-explore-link">
+                        Explore Program &rarr;
+                    </a>
+                </div>
+
+                <div class="clean-card branch-card branch-card-wp">
+                    <div class="branch-card-top">
+                        <div class="branch-icon branch-icon-wp"><i class="fas fa-user-tie"></i></div>
+                        <span class="branch-meta-pill branch-meta-pill-wp">30 Seats</span>
+                    </div>
+                    <h3>Diploma Mechanical Engineering</h3>
+                    <p>Polytechnic diploma batch designed for employed technicians and professionals.</p>
+                    <a href="{{ url_for('department_detail', dept_id='wp-poly-mech') }}" class="branch-explore-link">
+                        Explore Program &rarr;
+                    </a>
+                </div>
+
+                <div class="clean-card branch-card branch-card-wp">
+                    <div class="branch-card-top">
+                        <div class="branch-icon branch-icon-wp"><i class="fas fa-hard-hat"></i></div>
+                        <span class="branch-meta-pill branch-meta-pill-wp">15 Seats</span>
+                    </div>
+                    <h3>Diploma Civil Engineering</h3>
+                    <p>Polytechnic civil diploma batch built for working site supervisors and engineers.</p>
+                    <a href="{{ url_for('department_detail', dept_id='wp-poly-civil') }}" class="branch-explore-link">
+                        Explore Program &rarr;
                     </a>
                 </div>
             </div>

@@ -222,10 +222,12 @@
         ],
         "diploma": [
             {"program": "Civil Engineering", "intake": 30, "year": 2012, "aicte": "Yes", "nba": "No"},
+            {"program": "Electrical Engineering", "intake": 60, "year": 2012, "aicte": "Yes", "nba": "No"},
             {"program": "Mechanical Engineering", "intake": 60, "year": 2012, "aicte": "Yes", "nba": "No"}
         ],
         "diploma_wp": [
-            {"program": "Mechanical Engineering", "intake": 30, "year": 2024, "aicte": "Yes", "nba": "No"}
+            {"program": "Mechanical Engineering", "intake": 30, "year": 2024, "aicte": "Yes", "nba": "No"},
+            {"program": "Civil Engineering", "intake": 15, "year": 2024, "aicte": "Yes", "nba": "No"}
         ]
     },
     "fees": [

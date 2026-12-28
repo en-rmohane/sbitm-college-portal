@@ -582,6 +582,28 @@ def edit_faculty(id):
         faculty_member['email'] = request.form.get('email')
         faculty_member['qualification'] = request.form.get('qualification')
         faculty_member['specialization'] = request.form.get('specialization')
+        faculty_member['google_scholar'] = (request.form.get('google_scholar') or '').strip()
+        faculty_member['scopus'] = (request.form.get('scopus') or '').strip()
+        faculty_member['orcid'] = (request.form.get('orcid') or '').strip()
+        faculty_member['vidwan'] = (request.form.get('vidwan') or '').strip()
+
+        for section_key in (
+            'subjects_taught',
+            'teaching_experience',
+            'phd_supervised',
+            'research_projects',
+            'consultancy_projects',
+            'publications',
+            'patents',
+        ):
+            raw_val = request.form.get(f'{section_key}_json')
+            if raw_val is not None:
+                try:
+                    parsed = json.loads(raw_val)
+                    if isinstance(parsed, list):
+                        faculty_member[section_key] = parsed
+                except (ValueError, TypeError):
+                    pass
         
         # Handle Image Upload - Only update if a new file is provided
         if 'image' in request.files:
@@ -976,18 +998,129 @@ def departments():
 def department_detail(dept_id):
     departments_list = utils.load_json('departments.json')
     dept = next((d for d in departments_list if d['id'] == dept_id), None)
+
+    # Support dedicated Diploma (Polytechnic) branch pages
+    diploma_branches = {
+        'poly-civil': {
+            'name': 'Diploma in Civil Engineering (Polytechnic)',
+            'icon': 'fas fa-drafting-compass',
+            'tagline': '"Practical Infrastructure & Construction Excellence"',
+            'intake': '45 Seats (30 Regular + 15 Working Prof.)',
+            'description': (
+                'The Diploma in Civil Engineering (Polytechnic) offers 3-year hands-on technical education '
+                'with 30 Regular seats and 15 Working Professional seats. Students gain practical proficiency '
+                'in surveying, construction materials testing, structural drafting, and sustainable site supervision.'
+            ),
+            'related_dept_id': 'civil',
+        },
+        'poly-ee': {
+            'name': 'Diploma in Electrical Engineering (Polytechnic)',
+            'icon': 'fas fa-plug',
+            'tagline': '"Powering Industry with Practical Electrical Skills"',
+            'intake': '60 Regular Seats',
+            'description': (
+                'The Diploma in Electrical Engineering (Polytechnic) provides 3-year practical training '
+                'with 60 Regular seats, focusing on electrical machines, circuits, power distribution, '
+                'industrial automation, and maintenance engineering.'
+            ),
+            'related_dept_id': 'ee',
+        },
+        'poly-mech': {
+            'name': 'Diploma in Mechanical Engineering (Polytechnic)',
+            'icon': 'fas fa-tools',
+            'tagline': '"Hands-On Workshop & Manufacturing Excellence"',
+            'intake': '90 Seats (60 Regular + 30 Working Prof.)',
+            'description': (
+                'The Diploma in Mechanical Engineering (Polytechnic) delivers 3-year skill-oriented education '
+                'with 60 Regular seats and 30 Working Professional seats, covering workshop technology, '
+                'manufacturing processes, thermodynamics, CAD fundamentals, and automobile systems.'
+            ),
+            'base_dept_id': 'poly',
+            'related_dept_id': 'mech',
+            'faculty_dept': 'Polytechnic (Diploma)',
+        },
+        'wp-btech-mech': {
+            'name': 'B.Tech in Mechanical Engineering (Working Professional)',
+            'icon': 'fas fa-briefcase',
+            'tagline': '"Flexible Degree Program for Working Professionals"',
+            'intake': '15 Seats',
+            'description': (
+                'The B.Tech in Mechanical Engineering (Working Professional) program is a specialized '
+                'AICTE-approved batch with 15 seats designed for working professionals seeking to advance '
+                'their careers in manufacturing, thermodynamics, CAD/CAM, and industrial engineering.'
+            ),
+            'base_dept_id': 'mech',
+            'related_dept_id': 'mech',
+            'faculty_dept': 'Mechanical Engineering',
+        },
+        'wp-poly-mech': {
+            'name': 'Diploma in Mechanical Engineering (Working Professional)',
+            'icon': 'fas fa-user-tie',
+            'tagline': '"Skill Upgradation for Industry Professionals"',
+            'intake': '30 Seats',
+            'description': (
+                'The Diploma in Mechanical Engineering (Working Professional) batch offers 30 seats '
+                'with flexible scheduling for working technicians and industry personnel to earn an '
+                'AICTE-approved Polytechnic diploma while continuing their employment.'
+            ),
+            'base_dept_id': 'poly',
+            'related_dept_id': 'mech',
+            'faculty_dept': 'Polytechnic (Diploma)',
+        },
+        'wp-poly-civil': {
+            'name': 'Diploma in Civil Engineering (Working Professional)',
+            'icon': 'fas fa-hard-hat',
+            'tagline': '"Advancing Infrastructure Careers for Working Professionals"',
+            'intake': '15 Seats',
+            'description': (
+                'The Diploma in Civil Engineering (Working Professional) batch offers 15 seats '
+                'tailored for working site supervisors and construction professionals looking to earn '
+                'an AICTE-approved Polytechnic qualification in civil engineering.'
+            ),
+            'base_dept_id': 'poly',
+            'related_dept_id': 'civil',
+            'faculty_dept': 'Polytechnic (Diploma)',
+        },
+    }
+
+    if not dept and dept_id in diploma_branches:
+        branch_meta = diploma_branches[dept_id]
+        base_dept = next((d for d in departments_list if d['id'] == branch_meta.get('base_dept_id', 'poly')), None)
+        related_dept = next((d for d in departments_list if d['id'] == branch_meta['related_dept_id']), None)
+        if base_dept:
+            if related_dept and related_dept['id'] != base_dept['id']:
+                merged_labs = list(related_dept.get('labs', [])) + list(base_dept.get('labs', []))
+            else:
+                merged_labs = list(base_dept.get('labs', []))
+            dept = {
+                **base_dept,
+                'id': dept_id,
+                'name': branch_meta['name'],
+                'icon': branch_meta['icon'],
+                'tagline': branch_meta['tagline'],
+                'intake': branch_meta['intake'],
+                'description': branch_meta['description'],
+                'labs': merged_labs,
+            }
+
     if not dept:
         flash('Department not found.', 'danger')
         return redirect(url_for('departments'))
-    
+
     # Get faculty for this department
     faculty_list = utils.load_json('faculty.json')
-    dept_faculty = [f for f in faculty_list if f.get('department') == dept['name'] or f.get('department') == dept['id'].upper()]
-    
+    if dept_id in diploma_branches:
+        target_dept_name = diploma_branches[dept_id].get('faculty_dept', dept['name'])
+    elif dept_id.startswith('poly'):
+        target_dept_name = 'Polytechnic (Diploma)'
+    else:
+        target_dept_name = dept['name']
+    dept_faculty = [f for f in faculty_list if f.get('department') == target_dept_name or f.get('department') == dept['id'].upper()]
+
     # Get placement stories for this department (filtering by branch matching)
     placement_data = utils.load_json('placements.json')
-    dept_placements = [s for s in placement_data.get('stories', []) if s.get('branch') == dept['id'].upper() or s.get('branch') == dept['name']]
-    
+    dept_placements = [s for s in placement_data.get('stories', []) if s.get('branch') == dept['id'].upper() or s.get('branch') == dept['name'] or s.get('branch') == target_dept_name]
+
     return render_template('department_detail.html', dept=dept, faculty=dept_faculty, placements=dept_placements)
 
 @app.route('/departments/<dept_id>/labs')
