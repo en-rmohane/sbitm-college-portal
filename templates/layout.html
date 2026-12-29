@@ -189,8 +189,9 @@
                 <li class="dropdown">
                     <a href="{{ url_for('activities') }}">Activities <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i></a>
                     <ul class="dropdown-menu">
-                        <li><a href="{{ url_for('activities') }}">Campus Activities</a></li>
-                        <li><a href="{{ url_for('news') }}">News & Media Cuttings</a></li>
+                        <li><a href="{{ url_for('activities') }}"><i class="fas fa-running"></i> Campus Activities</a></li>
+                        <li><a href="{{ url_for('news') }}"><i class="fas fa-newspaper"></i> News & Media Cuttings</a></li>
+                        <li><a href="https://sbitm-cbp.vercel.app/" target="_blank" rel="noopener" style="color: var(--accent) !important; font-weight: 700;"><i class="fas fa-user-plus"></i> CBP Registration</a></li>
                     </ul>
                 </li>
             </ul>
@@ -349,6 +350,7 @@
                 <ul class="drawer-submenu">
                     <li><a href="{{ url_for('activities') }}"><i class="fas fa-running"></i> Campus Activities</a></li>
                     <li><a href="{{ url_for('news') }}"><i class="fas fa-newspaper"></i> News & Media Cuttings</a></li>
+                    <li><a href="https://sbitm-cbp.vercel.app/" target="_blank" rel="noopener" style="color: var(--accent) !important; font-weight: 700;"><i class="fas fa-user-plus"></i> CBP Registration</a></li>
                 </ul>
             </li>
             <li><a href="{{ url_for('contact') }}" class="drawer-link">CONTACT US</a></li>
@@ -613,12 +615,9 @@
             initScrollAnimations();
         }
 
-        // Modal Logic: Freshers Party Poster Popup (Independent) & Admission Modal (Independent)
+        // Modal Logic: Admission Modal
         document.addEventListener('DOMContentLoaded', function () {
-            var freshersPosterModal = document.getElementById('freshersPosterModal');
             var admissionModal = document.getElementById('admissionModal');
-            var closeFreshersPosterBtn = document.getElementById('closeFreshersPoster');
-            var btnDismissPoster = document.getElementById('btnDismissPoster');
             var closeAdmissionBtn = document.getElementById('closeAdmission');
             var enquiryForm = document.getElementById('enquiryForm');
             var enquirySuccess = document.getElementById('enquirySuccess');
@@ -638,31 +637,9 @@
                 }
             }
 
-            // Auto-open Freshers Party Poster Popup on Homepage load
-            var isHomePage = window.location.pathname === '/' || window.location.pathname === '/index' || window.location.pathname === '';
-            if (isHomePage) {
-                setTimeout(function () {
-                    showModal(freshersPosterModal);
-                }, 800);
-            }
-
-            // Close Freshers Poster purely (no redirect / no admission modal)
-            if (closeFreshersPosterBtn) {
-                closeFreshersPosterBtn.addEventListener('click', function () {
-                    hideModal(freshersPosterModal);
-                });
-            }
-            if (btnDismissPoster) {
-                btnDismissPoster.addEventListener('click', function () {
-                    hideModal(freshersPosterModal);
-                });
-            }
-
             // Outside click handling
             window.addEventListener('click', function (e) {
-                if (e.target === freshersPosterModal) {
-                    hideModal(freshersPosterModal);
-                } else if (e.target === admissionModal) {
+                if (e.target === admissionModal) {
                     hideModal(admissionModal);
                 }
             });
@@ -740,33 +717,7 @@
         }
     </script>
 
-    <!-- 1. Freshers Party 2026 Poster Popup Modal (Purely Independent) -->
-    <div class="admission-overlay" id="freshersPosterModal">
-        <div class="admission-modal" style="max-width: 760px; border-radius: 20px; overflow: hidden; background: #0b1120; border: 2px solid var(--accent); box-shadow: 0 25px 60px -15px rgba(0,0,0,0.85); position: relative;">
-            <!-- Close 'X' Button -->
-            <button type="button" id="closeFreshersPoster" style="position: absolute; top: 12px; right: 15px; z-index: 30; background: rgba(15, 23, 42, 0.9); color: #ffffff; border: 1.5px solid rgba(245, 158, 11, 0.6); width: 40px; height: 40px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; line-height: 1;" title="Close Poster">&times;</button>
-            
-            <!-- Poster Image with SBITM Logo Overlay -->
-            <div style="position: relative; width: 100%; overflow: hidden;">
-                <img loading="lazy" src="{{ url_for('static', filename='images/freshers_party_banner.jpg') }}" alt="Freshers Party 2026 Coming Soon - SBITM Betul" style="width: 100%; height: auto; display: block;">
-                <div style="position: absolute; top: 3.8%; left: 3.5%; width: 7.2%; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; pointer-events: none;">
-                    <img loading="lazy" src="{{ url_for('static', filename='images/sbitm_logo.webp') }}" alt="SBITM Logo" style="width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.9));">
-                </div>
-            </div>
-
-            <!-- Modal Bottom Control Bar (Purely Close) -->
-            <div style="padding: 12px 20px; background: #0f172a; border-top: 1px solid rgba(245, 158, 11, 0.3); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
-                <span style="color: #cbd5e1; font-size: 0.88rem; font-weight: 600;">
-                    <i class="fas fa-sparkles" style="color: #f59e0b; margin-right: 6px;"></i> SBITM Freshers Welcome Bash 2026
-                </span>
-                <button type="button" id="btnDismissPoster" class="btn" style="background: rgba(245, 158, 11, 0.2); color: #f59e0b; border: 1.5px solid rgba(245, 158, 11, 0.5); padding: 8px 22px; border-radius: 8px; font-weight: 700; font-size: 0.9rem; cursor: pointer;">
-                    ✕ Close Poster
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- 2. Admission Enquiry Form Modal -->
+    <!-- Admission Enquiry Form Modal -->
     <div class="admission-overlay" id="admissionModal">
         <div class="admission-modal" style="max-width: 540px; border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.5);">
             <div class="admission-header" style="background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; padding: 25px 30px; text-align: center; position: relative;">
